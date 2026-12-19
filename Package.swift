@@ -33,7 +33,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-6890", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Bearer"]),
         .package(url: "https://github.com/rule-codes/upstash", branch: "main"),
         .package(url: "https://github.com/rule-interfaces/upstash-qstash", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
