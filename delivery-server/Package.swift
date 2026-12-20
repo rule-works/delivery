@@ -124,6 +124,7 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "SQL", package: "sql"),
             ]
         ),
     ],

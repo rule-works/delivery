@@ -15,7 +15,7 @@ extension Delivery.Ledger.Seen: SQL.Transaction {
         let message = Delivery.Message.Record.all.of(id).of(owner)
         let found = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) -> (Delivery.Message.Record, [Delivery.Attempt.Record])? in
             guard let record = try message.fetch.one(connection) else { return nil }
-            return (record, try Delivery.Attempt.Record.all.of(message.select { $0.id }).order { $0.number }.fetch.all(connection))
+            return (record, try Delivery.Attempt.Record.all.of(message.select { $0.id }).order { $0.number }.limit(record.attempts).fetch.all(connection))
         }
         return found.map { record, attempts in Delivery.Message.Detail(message: .init(record), attempts: attempts.map(Delivery.Attempt.init)) }
     }

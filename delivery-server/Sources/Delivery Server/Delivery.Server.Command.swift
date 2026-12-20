@@ -14,6 +14,7 @@ import ISO_9075_Call_Level_Interface
 import ISO_9945_Kernel_Time
 import Path
 import PostgreSQL
+import SQL
 import SQLite
 import Time
 
@@ -84,6 +85,12 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
     public mutating func run() async throws(Failure) {
         let port = port.isEmpty ? "8080" : port
         guard let number = Swift.Int(port), let bound = Swift.UInt16(exactly: number) else { throw .unreadable("--port \(port)") }
+        let host: IETF.RFC.`3986`.URI.Host
+        do throws(IETF.RFC.`3986`.URI.Host.Error) {
+            host = try IETF.RFC.`3986`.URI.Host(bind)
+        } catch {
+            throw .unreadable("--bind \(bind)")
+        }
         let secret = Self.set(Self.secret)
         let configuration: PostgreSQL.Configuration?
         do throws(PostgreSQL.Configuration.Error) {
@@ -92,6 +99,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             throw .unreadable(database == nil ? "\(Self.variable) or \(Self.addon)" : "--database")
         }
         let served: Delivery.Server.Served
+        var logging: SQL.Observation.Subscription?
         if let configuration {
             guard let secret else { throw .missing(Self.secret) }
             let database: PostgreSQL.Database
@@ -100,6 +108,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             } catch {
                 throw .unserved("the database could not be opened: \(error.kind)")
             }
+            logging = database.log(over: PostgreSQL.Database.Bound()) { line in Self.note(line) }
             served = try await Self.served(over: database, secret: secret)
         } else {
             let database = try Self.sqlite(local)
@@ -111,7 +120,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
         let failure = await withTaskGroup(of: Failure?.self) { group in
             group.addTask {
                 do throws(HTTP.Server.Responder.Error) {
-                    try await served.responder.serve(host: bind, port: IETF.RFC.`3986`.URI.Port(bound))
+                    try await served.responder.serve(host: host, port: IETF.RFC.`3986`.URI.Port(bound))
                     return nil
                 } catch .unbound(_, _, let reason) {
                     return .unserved("delivery-server could not run on \(bind) port \(number): \(reason). If another server holds that port, stop it or pass --port <port>.")
@@ -127,6 +136,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             group.cancelAll()
             return first
         }
+        logging?.cancel()
         if let failure { throw failure }
     }
 }

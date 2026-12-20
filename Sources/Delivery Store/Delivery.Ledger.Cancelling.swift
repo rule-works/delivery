@@ -22,7 +22,7 @@ extension Delivery.Ledger.Cancelling: SQL.Transaction {
             throw try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in try message.fetch.exists(connection) } ? .settled : .notFound
         }
         let attempts = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            try Delivery.Attempt.Record.all.of(message.select { $0.id }).order { $0.number }.fetch.all(connection)
+            try Delivery.Attempt.Record.all.of(message.select { $0.id }).order { $0.number }.limit(cancelled.attempts).fetch.all(connection)
         }
         return Delivery.Message.Detail(message: .init(cancelled), attempts: attempts.map(Delivery.Attempt.init))
     }
