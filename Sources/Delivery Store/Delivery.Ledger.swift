@@ -1,6 +1,6 @@
 import Byte
 import Delivery
-import FIPS_180_4
+import NIST_FIPS_180_4
 import Time
 
 extension Delivery {
