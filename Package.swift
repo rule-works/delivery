@@ -24,6 +24,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/operation", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -144,7 +145,10 @@ let package = Package(
         .target(
             name: "Delivery Dispatch",
             dependencies: [
-                .target(name: "Delivery")
+                .target(name: "Delivery"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Operation", package: "operation"),
             ]
         ),
         .target(
@@ -181,6 +185,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Operation", package: "operation"),
                 .product(name: "Upstash", package: "upstash"),
                 .product(name: "Upstash QStash", package: "upstash-qstash"),
                 .product(name: "HTTP", package: "http"),

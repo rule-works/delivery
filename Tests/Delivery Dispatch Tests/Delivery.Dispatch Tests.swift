@@ -97,4 +97,30 @@ struct `Delivery.Dispatch Tests` {
             ]
         )
     }
+
+    @Test
+    func `a pass is a program that names each call of the queue and the sender, in order`() async throws {
+        let first = try Self.leased("first")
+        let base = Delivery.Dispatch.Base(
+            queue: Delivery.Queue(
+                lease: { _ in [first] },
+                record: { input in
+                    Delivery.Attempt(message: input.message, number: input.number, at: Self.moment, outcome: input.outcome, next: nil)
+                }
+            ),
+            sender: Delivery.Sender(send: { _ in .answered(status: 200) })
+        )
+        var trace: [Delivery.Dispatch.Base.Call] = []
+
+        let attempts = try await Delivery.Dispatch.program(limit: Cardinal(1 as UInt)).run(on: base) { trace.append($0) }
+
+        #expect(attempts.map(\.outcome) == [.answered(status: 200)])
+        #expect(
+            trace == [
+                .queue(.lease(limit: Cardinal(1 as UInt))),
+                .sender(.send(leased: first)),
+                .queue(.record(message: first.message.id, number: first.number, outcome: .answered(status: 200))),
+            ]
+        )
+    }
 }
