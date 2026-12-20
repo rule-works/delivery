@@ -25,7 +25,7 @@ extension Upstash.QStash.Unserved {
         for field in options {
             let name = field.name.description.lowercased()
             if Self.options.contains(name) || families.contains(where: name.hasPrefix) {
-                return "Upstash-" + field.name.description
+                return Upstash.QStash.Header.prefix + field.name.description
             }
         }
         return nil

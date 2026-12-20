@@ -68,13 +68,13 @@ extension Upstash.QStash.Messages {
             throw .refused(Upstash.QStash.Error(error: "\(name) is not served"), .badRequest)
         }
         guard (input.retries?.count ?? 0) <= Upstash.QStash.Unserved.retries else {
-            throw .refused(Upstash.QStash.Error(error: "Upstash-Retries is over \(Upstash.QStash.Unserved.retries)"), .badRequest)
+            throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.retries) is over \(Upstash.QStash.Unserved.retries)"), .badRequest)
         }
         guard input.delay.map({ Swift.Int(clamping: $0.seconds) }) ?? 0 <= Upstash.QStash.Unserved.delay else {
-            throw .refused(Upstash.QStash.Error(error: "Upstash-Delay is over \(Upstash.QStash.Unserved.delay) seconds"), .badRequest)
+            throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.delay) is over \(Upstash.QStash.Unserved.delay) seconds"), .badRequest)
         }
         guard (input.notBefore?.seconds ?? 0) <= Upstash.QStash.Unserved.moment else {
-            throw .refused(Upstash.QStash.Error(error: "Upstash-Not-Before is over \(Upstash.QStash.Unserved.moment)"), .badRequest)
+            throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.notBefore) is over \(Upstash.QStash.Unserved.moment)"), .badRequest)
         }
         let destination: Delivery.Destination
         do throws(Delivery.Destination.Refusal) {

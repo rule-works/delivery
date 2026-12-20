@@ -1,5 +1,6 @@
 public import Delivery
 import IETF_RFC_3986
+import IETF_RFC_9110
 public import Time
 public import Upstash
 public import Upstash_QStash
@@ -19,9 +20,9 @@ extension Upstash.QStash.Signature {
         )
         guard let signature = Upstash.QStash.Signature(claims, key: key) else { return nil }
         return [
-            Delivery.Header(name: "Upstash-Signature", value: signature.token),
-            Delivery.Header(name: "Upstash-Message-Id", value: message.id.text),
-            Delivery.Header(name: "Upstash-Retried", value: "\(leased.number.subtract.saturating(1))"),
+            Delivery.Header(name: Upstash.QStash.Header.signature.description, value: signature.token),
+            Delivery.Header(name: Upstash.QStash.Header.messageID.description, value: message.id.text),
+            Delivery.Header(name: Upstash.QStash.Header.retried.description, value: "\(leased.number.subtract.saturating(1))"),
         ]
     }
 }
