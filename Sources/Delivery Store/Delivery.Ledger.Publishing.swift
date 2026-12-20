@@ -31,7 +31,7 @@ extension Delivery.Ledger.Publishing: SQL.Transaction {
         let kept = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
             try Delivery.Message.Record.insert {
                 Delivery.Message.Record(message, of: owner)
-            } onConflict: {
+            } existing: {
                 $0.id
             }.changed(connection)
         }

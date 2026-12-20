@@ -27,7 +27,7 @@ extension Delivery.Ledger.Opening: SQL.Transaction {
         let opened = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
             try Delivery.Account.Record.insert {
                 record
-            } onConflict: {
+            } existing: {
                 $0.owner
             }.changed(connection)
         }
