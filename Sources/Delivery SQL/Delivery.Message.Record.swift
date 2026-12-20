@@ -58,7 +58,7 @@ extension Delivery.Message {
     }
 }
 
-extension Delivery.Message.Record.TableColumns {
+extension Delivery.Message.Record.Definition {
     package var made: SQL.Where<Delivery.Attempt.Record> { Delivery.Attempt.Record.where { $0.message.eq(id) } }
 
     package var number: some SQL.Query.Expression<Swift.Int> { made.count() + 1 }

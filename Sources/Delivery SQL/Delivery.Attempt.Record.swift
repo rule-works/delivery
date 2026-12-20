@@ -38,7 +38,7 @@ extension Delivery.Attempt {
     }
 }
 
-extension Delivery.Attempt.Record.TableColumns {
+extension Delivery.Attempt.Record.Definition {
     package var last: some SQL.Query.Expression<Swift.Bool> { next.is(nil) }
 
     package var refused: some SQL.Query.Expression<Swift.Bool> {
