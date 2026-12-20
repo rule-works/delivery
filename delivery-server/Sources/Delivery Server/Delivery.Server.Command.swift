@@ -177,11 +177,19 @@ extension Delivery.Server.Command {
     }
 
     static func configuration(given: Swift.String?, environment: [Swift.String?]) throws(PostgreSQL.Configuration.Error) -> PostgreSQL.Configuration? {
-        if let given { return try PostgreSQL.Configuration(url: given) }
+        if let given { return try PostgreSQL.Configuration(Self.uri(given)) }
         for address in environment {
-            if let address, !address.isEmpty { return try PostgreSQL.Configuration(url: address, defaultMode: .required) }
+            if let address, !address.isEmpty { return try PostgreSQL.Configuration(Self.uri(address), defaultMode: .required) }
         }
         return nil
+    }
+
+    static func uri(_ text: Swift.String) throws(PostgreSQL.Configuration.Error) -> IETF.RFC.`3986`.URI {
+        do throws(IETF.RFC.`3986`.Error) {
+            return try IETF.RFC.`3986`.URI(text)
+        } catch {
+            throw .invalidURI(error)
+        }
     }
 
     static func set(_ name: Swift.String) -> Swift.String? {
