@@ -7,11 +7,6 @@ import Synchronization
 import Testing
 import Time
 
-private enum Step: Equatable, Sendable {
-    case queue(Delivery.Queue.Call)
-    case sender(Delivery.Sender.Call)
-}
-
 @Suite
 struct `Delivery.Dispatch Tests` {
     static let moment = Time.Instant(secondsSinceUnixEpoch: 0)
@@ -45,7 +40,7 @@ struct `Delivery.Dispatch Tests` {
             }
         )
         let sender = Delivery.Sender(send: { input in input.leased == first ? .answered(status: 200) : .unreachable })
-        let steps = Mutex<[Step]>([])
+        let steps = Mutex<[Delivery.Dispatch.Base.Call]>([])
         let dispatch = Delivery.Dispatch(
             queue: Delivery.Queue(answering: Interface.Recorded(queue) { call in steps.withLock { $0.append(.queue(call)) } }),
             sender: Delivery.Sender(answering: Interface.Recorded(sender) { call in steps.withLock { $0.append(.sender(call)) } })
@@ -84,7 +79,7 @@ struct `Delivery.Dispatch Tests` {
             record: { _ throws(Delivery.Refusal) in throw .unavailable }
         )
         let sender = Delivery.Sender(send: { _ in .unreachable })
-        let steps = Mutex<[Step]>([])
+        let steps = Mutex<[Delivery.Dispatch.Base.Call]>([])
         let dispatch = Delivery.Dispatch(
             queue: Delivery.Queue(answering: Interface.Recorded(queue) { call in steps.withLock { $0.append(.queue(call)) } }),
             sender: Delivery.Sender(answering: Interface.Recorded(sender) { call in steps.withLock { $0.append(.sender(call)) } })
