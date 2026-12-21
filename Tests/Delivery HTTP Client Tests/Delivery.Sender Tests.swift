@@ -12,7 +12,7 @@ import IP_Address
 import Testing
 import Time
 
-@Suite struct `Delivery.Sender Tests` {
+@Suite(.timeLimit(.minutes(1))) struct `Delivery.Sender Tests` {
     struct Stub: DNS.Resolver.`Protocol` {
         struct Unknown: Swift.Error {}
 

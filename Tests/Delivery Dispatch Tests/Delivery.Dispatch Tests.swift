@@ -7,7 +7,7 @@ import Synchronization
 import Testing
 import Time
 
-@Suite
+@Suite(.timeLimit(.minutes(1)))
 struct `Delivery.Dispatch Tests` {
     static let moment = Time.Instant(secondsSinceUnixEpoch: 0)
 
