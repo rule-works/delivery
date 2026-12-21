@@ -17,12 +17,13 @@ extension Delivery.Ledger.Leasing: SQL.Transaction {
         let now = Delivery.Ledger.seconds(moment)
         let due = Delivery.Message.Record.all.due(at: now).order { ($0.due, $0.id) }.limit(Swift.Int(clamping: limit)).select { $0.id }
         let leased = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            try Delivery.Message.Record.all.free(at: now).where { $0.id.in(due) }
+            let taken = try Delivery.Message.Record.all.free(at: now).where { $0.id.in(due) }
                 .lease(until: now + Delivery.Ledger.hold)
-                .returning { ($0, $0.number) }
+                .returning { $0.id }
                 .fetch.all(connection)
+            return try Delivery.Message.Record.numbered(taken).fetch.all(connection, maximum: limit)
         }
-        return leased.sorted { ($0.0.due, $0.0.id) < ($1.0.due, $1.0.id) }.map { record, number in
+        return leased.map { record, number in
             Delivery.Message.Leased(message: .init(record), owner: .init(record.owner), number: Cardinal(Swift.UInt(clamping: number)))
         }
     }

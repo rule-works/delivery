@@ -103,3 +103,9 @@ extension SQL.Where where From == Delivery.Message.Record {
         self.where { $0.made.where { $0.last && $0.refused }.exists() }
     }
 }
+
+extension Delivery.Message.Record {
+    package static func numbered(_ ids: [Swift.String]) -> some SQL.Statement<(Delivery.Message.Record, Swift.Int)> {
+        Self.where { $0.id.in(ids) }.order { ($0.due, $0.id) }.select { ($0, $0.number) }
+    }
+}
