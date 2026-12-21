@@ -2,6 +2,7 @@ import Delivery
 import Delivery_Store
 import Delivery_Test_Support
 import SQLite
+import SQLite_SQL
 import Testing
 
 @Suite(.timeLimit(.minutes(1))) struct `Delivery.Store Tests` {
