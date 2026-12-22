@@ -186,9 +186,12 @@ struct `Server Tests` {
 
     @Test
     func `without a database address there is no PostgreSQL configuration`() throws {
-        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [nil, ""]) == nil)
-        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [nil, "postgres://user@db.example/delivery"])?.tls.mode == .required)
-        #expect(try Delivery.Server.Command.configuration(given: "postgres://user@db.example/delivery", environment: [])?.tls.mode == .disabled)
-        #expect(throws: Delivery.Server.Failure.unreadable("--database")) { try Delivery.Server.Command.configuration(given: "", environment: []) }
+        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [Delivery.Server.Command.addon: ""]) == nil)
+        for variable in [Delivery.Server.Command.variable, Delivery.Server.Command.addon] {
+            let named = [variable: "postgres://user@db.example/delivery"]
+            #expect(try Delivery.Server.Command.configuration(given: nil, environment: named)?.tls.mode == .required)
+        }
+        #expect(try Delivery.Server.Command.configuration(given: "postgres://user@db.example/delivery", environment: [:])?.tls.mode == .disabled)
+        #expect(throws: Delivery.Server.Failure.unreadable("--database")) { try Delivery.Server.Command.configuration(given: "", environment: [:]) }
     }
 }
