@@ -87,7 +87,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
         let secret = Environment.Name(rawValue: Self.secret).flatMap { Environment.read.nonempty($0) }
         let served: Delivery.Server.Served
         var logging: SQL.Observation.Subscription?
-        if let configuration = try Self.configuration(given: database, environment: [Environment.read(Self.variable), Environment.read(Self.addon)]) {
+        if let configuration = try Self.configuration(given: database) {
             guard let secret else { throw .missing(Self.secret) }
             let database: PostgreSQL.Database
             do throws(PostgreSQL.Error) {
@@ -140,12 +140,13 @@ extension Delivery.Server.Command {
         )
     }
 
-    static func configuration(given: Swift.String?, environment: [Swift.String?]) throws(Failure) -> PostgreSQL.Configuration? {
+    static func configuration(
+        given: Swift.String?,
+        environment: [Swift.String: Swift.String]? = nil
+    ) throws(Failure) -> PostgreSQL.Configuration? {
         do throws(PostgreSQL.Configuration.Error) {
-            if let given { return try PostgreSQL.Configuration.first(of: [given]).configuration }
-            return try PostgreSQL.Configuration.first(of: environment, defaultMode: .required).configuration
+            return try PostgreSQL.Configuration(given: given, variables: [Self.variable, Self.addon], environment: environment)
         } catch {
-            if given == nil, error == .noAddress { return nil }
             throw .unreadable(given == nil ? "\(Self.variable) or \(Self.addon)" : "--database")
         }
     }
