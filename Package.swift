@@ -55,6 +55,7 @@ let package = Package(
             name: "Delivery",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
+                .product(name: "Time", package: "time"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
@@ -73,7 +74,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Time", package: "time"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
