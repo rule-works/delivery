@@ -63,7 +63,6 @@ let package = Package(
                 .product(name: "IETF RFC 6890", package: "ietf-rfc-6890"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
-                .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
             ]
         ),
@@ -255,7 +254,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Time", package: "time"),
             ]
         ),
         .testTarget(
