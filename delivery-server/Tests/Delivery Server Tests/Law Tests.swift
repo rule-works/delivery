@@ -2,6 +2,7 @@ import Delivery
 import Delivery_Store
 import Delivery_Test_Support
 import PostgreSQL
+import PostgreSQL_SQL
 import PostgreSQL_Test_Support
 import Testing
 

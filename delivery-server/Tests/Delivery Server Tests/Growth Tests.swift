@@ -2,6 +2,7 @@ import Cardinal
 import Delivery
 import Delivery_Store
 import PostgreSQL
+import PostgreSQL_SQL
 import PostgreSQL_Test_Support
 import SQL
 import Synchronization
