@@ -18,7 +18,7 @@ extension Delivery.Message {
             headers: IETF.RFC.`9110`.Message.Headers = [],
             body: [Byte] = [],
             due: Time.Instant? = nil,
-            limit: Cardinal = 4
+            limit: Cardinal = Delivery.Message.Draft.limit
         ) {
             self.destination = destination
             self.method = method
@@ -28,4 +28,8 @@ extension Delivery.Message {
             self.limit = limit
         }
     }
+}
+
+extension Delivery.Message.Draft {
+    public static let limit: Cardinal = 4
 }

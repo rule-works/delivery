@@ -127,7 +127,7 @@ import Upstash_QStash
 
     @Test func `a waiting message is read as QStash gives it, and a cancelled one is not found`() async throws {
         let (_, serve) = Self.service(on: try await Self.database())
-        _ = await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Forward-X-Customer", "c1"), ("Upstash-Retries", "2")]))
+        _ = await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Forward-X-Customer", "c1"), ("Upstash-Forward-X-Customer", "c2"), ("Upstash-Retries", "2")]))
         let client = Upstash.QStash.API(sending: serve)
         let message = try await client.messages.get(id: "msg_1")
         #expect(
@@ -136,7 +136,7 @@ import Upstash_QStash
                     id: "msg_1",
                     destination: "https://example.com/hook",
                     method: "POST",
-                    header: ["X-Customer": ["c1"]],
+                    header: ["X-Customer": ["c1", "c2"]],
                     body: "{}",
                     maxRetries: 2,
                     notBefore: 1_000_000,

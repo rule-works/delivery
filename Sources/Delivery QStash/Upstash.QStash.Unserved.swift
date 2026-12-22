@@ -1,5 +1,7 @@
+public import Cardinal
 public import HTTP
 public import IETF_RFC_9110
+public import Time
 public import Upstash
 public import Upstash_QStash
 
@@ -15,11 +17,11 @@ extension Upstash.QStash.Unserved {
 
     public static let served: Swift.Set<IETF.RFC.`9110`.Method> = [.get, .post, .put, .patch, .delete]
 
-    public static let retries = 100
+    public static let retries: Cardinal = 100
 
-    public static let delay = 31_536_000
+    public static let delay: Cardinal = 31_536_000
 
-    public static let moment = 253_402_300_799
+    public static let moment = Time.Instant(secondsSinceUnixEpoch: 253_402_300_799)
 
     public static let families: [Swift.String] = ["callback-", "failure-callback-"]
 

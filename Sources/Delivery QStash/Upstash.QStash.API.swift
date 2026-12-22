@@ -37,7 +37,7 @@ extension Upstash.QStash.API {
                 with: { (account: Delivery.Account) in
                     Upstash.QStash.API(
                         over: messages(account.owner),
-                        keys: Upstash.QStash.Signature.Keys(current: .init(rawValue: account.signing.current), next: .init(rawValue: account.signing.next)),
+                        keys: Upstash.QStash.Signature.Keys(current: .init(account.signing.current), next: .init(account.signing.next)),
                         now: now
                     )
                 }

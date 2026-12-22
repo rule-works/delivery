@@ -125,7 +125,7 @@ import Upstash_QStash
         #expect(try await service.dispatch.pass(limit: 10).count == 1)
         let request = try #require(service.sent.requests.withLock { $0.first })
         let claims = Upstash.QStash.Signature.Claims(destination: "https://example.com/hook?a=b", body: Self.bytes("hello"), moment: Self.moment.seconds, id: "msg_1.1")
-        let token = try #require(Upstash.QStash.Signature(claims, key: .init(rawValue: second.signing.current))).token
+        let token = try #require(Upstash.QStash.Signature(claims, key: .init(second.signing.current))).token
         #expect(request.headers[.init(unchecked: "Upstash-Signature")].map(\.description) == [token])
         let day = Time.Instant(secondsSinceUnixEpoch: 86_400 * 20_000)
         #expect(try await service.accounts.usage(owner: .init("acct_2"), from: day, to: day + .seconds(86_400)) == Delivery.Usage(attempts: 1))
@@ -135,7 +135,7 @@ import Upstash_QStash
             request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer \(second.token.text)")))
             return await service.serve(request)
         }).keys.get()
-        #expect(keys == Upstash.QStash.Signature.Keys(current: .init(rawValue: second.signing.current), next: .init(rawValue: second.signing.next)))
+        #expect(keys == Upstash.QStash.Signature.Keys(current: .init(second.signing.current), next: .init(second.signing.next)))
     }
 
     @Test func `the headers of a publish that carry a credential reach the destination only as an Upstash-Forward field, and never the token or a cookie`() async throws {

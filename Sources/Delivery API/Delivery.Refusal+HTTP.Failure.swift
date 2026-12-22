@@ -20,15 +20,15 @@ extension Delivery.Refusal: HTTP.Failure {
                 }
             },
             writing: { refusal in
-                let (status, text): (HTTP.Status, Swift.String) =
+                let status: HTTP.Status =
                     switch refusal {
-                    case .notFound: (.notFound, "not found")
-                    case .unreadable(let reason): (.badRequest, reason)
-                    case .settled: (.conflict, "settled")
-                    case .exhausted: (.tooManyRequests, "the daily message limit is reached")
-                    case .unavailable: (.serviceUnavailable, "the service is not available")
+                    case .notFound: .notFound
+                    case .unreadable: .badRequest
+                    case .settled: .conflict
+                    case .exhausted: .tooManyRequests
+                    case .unavailable: .serviceUnavailable
                     }
-                return (status, .init(error: text))
+                return (status, .init(error: refusal.text))
             }
         )
     }
