@@ -10,7 +10,7 @@ extension Delivery.Account {
     @Table("accounts")
     public struct Record: SQL::SQL.Table, Swift.Equatable, Swift.Sendable {
         public let owner: Swift.String
-        public let token: NIST.FIPS.`180`.`4`.Digest
+        public let token: NIST.FIPS.`180-4`.Digest
         @Column(as: Delivery.Account.Signing.Key.RawRepresentation.self)
         public let current: Delivery.Account.Signing.Key
         @Column(as: Delivery.Account.Signing.Key.RawRepresentation.self)
