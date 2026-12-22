@@ -67,14 +67,14 @@ extension Upstash.QStash.Messages {
         if let name = Upstash.QStash.Unserved.first(in: input.options) {
             throw .refused(Upstash.QStash.Error(error: "\(name) is not served"), .badRequest)
         }
-        guard (input.retries?.count ?? 0) <= Upstash.QStash.Unserved.retries else {
+        guard input.retries ?? .zero <= Upstash.QStash.Unserved.retries else {
             throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.retries) is over \(Upstash.QStash.Unserved.retries)"), .badRequest)
         }
-        guard input.delay.map({ Swift.Int(clamping: $0.seconds) }) ?? 0 <= Upstash.QStash.Unserved.delay else {
+        guard input.delay?.seconds ?? .zero <= Upstash.QStash.Unserved.delay else {
             throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.delay) is over \(Upstash.QStash.Unserved.delay) seconds"), .badRequest)
         }
-        guard (input.notBefore?.seconds ?? 0) <= Upstash.QStash.Unserved.moment else {
-            throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.notBefore) is over \(Upstash.QStash.Unserved.moment)"), .badRequest)
+        guard input.notBefore.map({ $0.instant <= Upstash.QStash.Unserved.moment }) ?? true else {
+            throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.notBefore) is over \(Upstash.QStash.Unserved.moment.seconds)"), .badRequest)
         }
         let method = input.method ?? .post
         guard Upstash.QStash.Unserved.served.contains(method) else {
@@ -88,7 +88,7 @@ extension Upstash.QStash.Messages {
         }
         let type = input.type.map { [HTTP.Field(name: .contentType, value: .init(unchecked: $0.description))] } ?? []
         let due =
-            input.notBefore.map { Time.Instant(secondsSinceUnixEpoch: Swift.Int64($0.seconds)) }
+            input.notBefore?.instant
             ?? input.delay.map { now() + .seconds(Swift.Int(clamping: $0.seconds)) }
         return Delivery.Message.Draft(
             destination: destination,
@@ -96,7 +96,7 @@ extension Upstash.QStash.Messages {
             headers: .init(type + input.forward),
             body: input.body,
             due: due,
-            limit: Cardinal(Swift.UInt(clamping: (input.retries?.count ?? 3) + 1))
+            limit: (input.retries ?? 3) + .one
         )
     }
 }
