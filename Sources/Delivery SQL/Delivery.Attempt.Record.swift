@@ -73,3 +73,5 @@ extension Delivery.Attempt.Record {
         Self.all.of(messages).order { ($0.message, $0.number) }
     }
 }
+
+extension Delivery.Attempt.Record: Swift.Hashable {}

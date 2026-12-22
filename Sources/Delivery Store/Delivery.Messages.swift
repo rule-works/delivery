@@ -31,12 +31,10 @@ extension Delivery.Messages {
                 let moment = now()
                 let (cancelled, exists) = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) -> (Delivery.Message.Detail?, Swift.Bool) in
                     let message = Delivery.Message.Record.all.of(input.id).of(owner)
-                    guard let cancelled = try message.open().cancel(at: moment).returning({ $0 }).fetch.one(connection) else {
+                    guard try message.open().cancel(at: moment).changed(connection) > 0 else {
                         return (nil, try message.fetch.exists(connection))
                     }
-                    let attempts = try Delivery.Attempt.Record.history(of: message.select { $0.id })
-                        .fetch.all(connection, maximum: cancelled.attempts)
-                    return (Delivery.Message.Detail(message: .init(cancelled), attempts: attempts.map(Delivery.Attempt.init)), true)
+                    return (try Delivery.Ledger.Detail(id: input.id, owner: owner).run(connection), true)
                 }
                 guard let cancelled else { throw exists ? .settled : .notFound }
                 return cancelled
@@ -49,7 +47,10 @@ extension Delivery.Messages {
                     let count = try Delivery.Attempt.Record.all.of(ids).fetch.count(connection)
                     let made = try Delivery.Attempt.Record.history(of: ids).fetch.all(connection, maximum: count)
                     let attempts = Swift.Dictionary(grouping: made, by: \.message)
-                    return records.map { Delivery.Message.Detail(message: .init($0), attempts: (attempts[$0.id] ?? []).map(Delivery.Attempt.init)) }
+                    return records.map { record in
+                        let own = if let found = attempts[record.id] { found } else { [Delivery.Attempt.Record]() }
+                        return Delivery.Message.Detail(message: .init(record), attempts: own.map(Delivery.Attempt.init))
+                    }
                 }
             },
             resend: { input throws(Delivery.Refusal) in

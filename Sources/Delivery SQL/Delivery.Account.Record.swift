@@ -51,3 +51,5 @@ extension SQL.Where where From == Delivery.Account.Record {
         update { $0.token = #bind(token.digest) }
     }
 }
+
+extension Delivery.Account.Record: Swift.Hashable {}

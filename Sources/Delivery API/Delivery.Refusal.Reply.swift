@@ -54,3 +54,6 @@ extension Delivery.Refusal.Reply: Coding {
         try HTTP.Reply.JSON(Delivery.Refusal.Reason.coder).serialize(.init(error: text), into: &buffer)
     }
 }
+
+extension Delivery.Refusal.Reply: Swift.Equatable {}
+extension Delivery.Refusal.Reply: Swift.Hashable {}

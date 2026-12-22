@@ -121,3 +121,5 @@ extension Delivery.Message.Record {
         Self.where { $0.id.in(ids) }.order { ($0.due, $0.id) }.select { ($0, $0.number) }
     }
 }
+
+extension Delivery.Message.Record: Swift.Hashable {}

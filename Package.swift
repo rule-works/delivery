@@ -289,6 +289,8 @@ let package = Package(
                 .target(name: "Delivery"),
                 .target(name: "Delivery Store"),
                 .target(name: "Delivery Test Support"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Time", package: "time"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
             ]

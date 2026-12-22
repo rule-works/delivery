@@ -62,6 +62,19 @@ import Time
         )
     }
 
+    @Test func `a sender made without a signing sends the message unsigned`() async throws {
+        let sender = Delivery.Sender(
+            over: HTTP.Client.Public(
+                connect: { _ in .answered(by: { _ in IETF.RFC.`9110`.Message.Response(status: .ok) }) },
+                resolver: Self.resolver,
+                redirects: 0,
+                size: 0,
+                media: []
+            )
+        )
+        #expect(await sender.send(leased: try Self.leased("https://example.com/hook")) == .answered(status: 200))
+    }
+
     @Test func `a message is sent as it was accepted, with the headers of the signing, and the status is the outcome`() async throws {
         let leased = try Self.leased("https://example.com/hook?a=b", headers: [Self.field("Content-Type", "application/json")], method: .put)
         let sender = Self.sender(

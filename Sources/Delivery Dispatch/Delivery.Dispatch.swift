@@ -19,7 +19,7 @@ extension Delivery.Dispatch {
     public static func program(limit: Cardinal) -> Program<[Delivery.Attempt]> {
         .call(queue, Delivery.Queue.Lease.self, .init(limit: limit)) { leased in
             do throws(Delivery.Refusal) {
-                return attempts(of: try leased()[...], after: [])
+                return attempts(of: ArraySlice(try leased()), after: [])
             } catch {
                 return .failed(error)
             }

@@ -31,10 +31,10 @@ extension Delivery.Accounts {
                 let token = try secret()
                 guard !token.text.isEmpty else { throw .unreadable("an account has an owner and a token") }
                 let renewed = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    try Delivery.Account.Record.all.of(input.owner).renew(token).returning { $0 }.fetch.one(connection)
+                    try Delivery.Account.Record.all.of(input.owner).renew(token).returning { ($0.current, $0.next) }.fetch.one(connection)
                 }
                 guard let renewed else { throw .notFound }
-                return .init(token: token, signing: Delivery.Account(renewed).signing)
+                return .init(token: token, signing: .init(current: renewed.0, next: renewed.1))
             },
             limit: { input throws(Delivery.Refusal) in
                 let changed = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
