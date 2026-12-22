@@ -23,7 +23,6 @@ let package = Package(
         .library(name: "Delivery Test Support", targets: ["Delivery Test Support"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/operation", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
@@ -125,7 +124,7 @@ let package = Package(
         .target(
             name: "Delivery Schema",
             dependencies: [
-                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "SQL", package: "sql"),
                 .product(name: "SQL Macros", package: "sql"),
                 .product(name: "SQL Migrations", package: "sql"),
