@@ -258,11 +258,7 @@ let package = Package(
                 .target(name: "Delivery Dispatch"),
                 .product(name: "Time Test Support", package: "time"),
                 .product(name: "Byte Test Support", package: "byte"),
-                .product(name: "SQL", package: "sql"),
-                .product(name: "SQL Macros", package: "sql"),
-                .product(name: "SQL Migrations", package: "sql"),
                 .product(name: "SQL Test Support", package: "sql"),
-                .target(name: "Delivery Schema"),
             ]
         ),
         .testTarget(

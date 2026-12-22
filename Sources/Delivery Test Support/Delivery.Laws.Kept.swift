@@ -1,9 +1,5 @@
 public import Delivery
-import Delivery_Schema
 public import Delivery_Store
-import SQL
-import SQL_Macros
-import SQL_Migrations
 public import SQL_Test_Support
 
 extension Delivery.Laws {
@@ -32,36 +28,16 @@ extension Delivery.Laws.Kept {
         let form = forms[index % forms.count]
         return Self(id: "msg_\(index)", headers: form.headers, lines: form.lines, body: form.body.map(Byte.init(bitPattern:)), text: form.text)
     }
-
-    static func written(_ rows: [Self]) -> [SQL.Expression<Void>] {
-        rows.map { row in
-            #sql(
-                #"""
-                INSERT INTO "messages" ("id", "owner", "destination", "method", "headers", "body", "due", "attempts", "accepted", "cancelled", "lease")
-                VALUES (\#(bind: row.id), 'migrated', 'https://example.com/hook', 'POST', \#(bind: row.lines), \#(bind: row.text), 50, 4, 40, NULL, 0)
-                """#,
-                as: Void.self
-            )
-        }
-    }
 }
 
 extension Delivery.Laws {
     public static func violations<Database>(migrating store: Delivery.Store<Database>) async -> [SQL_Test_Support::Laws.Violation] {
         let laws = SQL_Test_Support::Laws.Collector()
         let rows = Kept.all
-        await laws.attempt("rows of the first version are written, and the second migrates them") { () async throws(SQL.Migrator<Database>.Error) in
-            let migrator = Delivery_Schema.migrator(for: Database.self)
-            try await migrator.migrate(store.database, before: "Delivery 2")
-            do throws(ISO.`9075`.Error) {
-                try await store.database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.Error) in
-                    for statement in Kept.written(rows) { try statement.execute(connection) }
-                }
-            } catch {
-                throw .database(error)
-            }
-            try await migrator.migrate(store.database)
+        await laws.attempt("rows of the first version are written") {
+            try await Delivery.Store.seed(store, messages: rows.map { ($0.id, $0.lines, $0.text) }, of: .init("migrated"))
         }
+        await laws.attempt("the second migration runs over them") { try await Delivery.Store.install(store) }
         let messages = Delivery.Messages(store.database, owner: .init("migrated"), now: { SQL_Test_Support::Laws.instant(100) }, name: { .init("") })
         for row in rows {
             let message = await laws.attempt("a message of the first version is found after the second") { () async throws(Delivery.Refusal) in

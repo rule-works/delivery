@@ -1,8 +1,8 @@
-import SQL
+package import SQL
 import SQL_Macros
 
 extension Delivery_Schema {
-    enum Version1 {}
+    package enum Version1 {}
 }
 
 extension Delivery_Schema.Version1 {
@@ -71,5 +71,17 @@ extension Delivery_Schema.Version1 {
                 as: Void.self
             ),
         ]
+    }
+}
+
+extension Delivery_Schema.Version1 {
+    package static func message(_ id: Swift.String, of owner: Swift.String, headers: Swift.String, body: Swift.String) -> SQL.Expression<Void> {
+        #sql(
+            #"""
+            INSERT INTO "messages" ("id", "owner", "destination", "method", "headers", "body", "due", "attempts", "accepted", "cancelled", "lease")
+            VALUES (\#(bind: id), \#(bind: owner), 'https://example.com/hook', 'POST', \#(bind: headers), \#(bind: body), 50, 4, 40, NULL, 0)
+            """#,
+            as: Void.self
+        )
     }
 }

@@ -37,6 +37,7 @@ struct World {
     }
 
     final class Sent: Swift.Sendable {
+        // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
         let requests = Mutex<[IETF.RFC.`9110`.Message.Request<[Byte]>]>([])
     }
 
@@ -65,7 +66,9 @@ struct `Server Tests` {
     static func world() async throws -> World {
         let (arrivals, arrived) = AsyncStream<Void>.makeStream()
         let sent = World.Sent()
+        // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
         let made = Mutex(0)
+        // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
         let named = Mutex(0)
         let served = try await Delivery.Server.Served(
             database: try SQLite.Database(),

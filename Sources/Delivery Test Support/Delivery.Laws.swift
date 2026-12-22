@@ -2,8 +2,6 @@ import Byte_Test_Support
 public import Delivery
 import Delivery_Dispatch
 public import Delivery_Store
-import SQL
-import SQL_Migrations
 public import SQL_Test_Support
 import Synchronization
 import Time_Test_Support
@@ -18,7 +16,7 @@ extension Delivery.Laws {
     ) async throws(Delivery.Refusal) -> [SQL_Test_Support::Laws.Violation] {
         let laws = SQL_Test_Support::Laws.Collector()
         let database = store.database
-        guard await laws.attempt("the schema installs", { () async throws(SQL.Migrator<Database>.Error) in try await Delivery.Store.install(store) }) != nil else { return laws.violations }
+        guard await laws.attempt("the schema installs", { try await Delivery.Store.install(store) }) != nil else { return laws.violations }
         let backoff: Throttle.Backoff
         do throws(Throttle.Error) {
             backoff = try Throttle.Backoff(first: .seconds(10), ceiling: .seconds(25))

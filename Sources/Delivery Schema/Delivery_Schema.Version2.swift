@@ -11,27 +11,22 @@ extension Delivery_Schema {
 extension Delivery_Schema.Version2 {
     static let page: Cardinal = 20
 
-    static func up(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(ISO.`9075`.Error) {
-        for statement in before { try statement.execute(connection) }
-        var last = ""
-        while true {
-            let bodies = try #sql(
-                #"SELECT "id", "body" FROM "messages1" WHERE "id" > \#(bind: last) ORDER BY "id" LIMIT \#(raw: page)"#,
-                as: (Swift.String, Swift.String).self
-            )
-            .fetch.all(connection, maximum: page)
-            for (id, body) in bodies { try moving(id, body: [Byte](base64Encoded: body) ?? []).execute(connection) }
-            guard Cardinal(Swift.UInt(bodies.count)) == page, let end = bodies.last else { break }
-            last = end.0
-        }
-        for statement in after { try statement.execute(connection) }
+    static var ids: SQL.Expression<Swift.String> {
+        #sql(#"SELECT "id" FROM "messages1" ORDER BY "id""#, as: Swift.String.self)
     }
 
-    static func moving(_ id: Swift.String, body: [Byte]) -> SQL.Expression<Void> {
+    static func bodies(from first: Swift.String, to last: Swift.String) -> SQL.Expression<(Swift.String, Swift.String)> {
+        #sql(
+            #"SELECT "id", "body" FROM "messages1" WHERE "id" >= \#(bind: first) AND "id" <= \#(bind: last)"#,
+            as: (Swift.String, Swift.String).self
+        )
+    }
+
+    static func moving(_ id: Swift.String, body: Swift.String) -> SQL.Expression<Void> {
         #sql(
             #"""
             INSERT INTO "messages" ("id", "owner", "destination", "method", "headers", "body", "due", "attempts", "accepted", "cancelled", "lease")
-            SELECT "id", "owner", "destination", "method", "headers", \#(ISO.`9075`.Value.blob(body)), "due", "attempts", "accepted", "cancelled", "lease"
+            SELECT "id", "owner", "destination", "method", "headers", \#(ISO.`9075`.Value.blob([Byte](base64Encoded: body) ?? [])), "due", "attempts", "accepted", "cancelled", "lease"
             FROM "messages1" WHERE "id" = \#(bind: id)
             """#,
             as: Void.self
