@@ -41,7 +41,7 @@ extension Delivery.Laws {
         ]
         let body: [Byte] = [Swift.UInt8]([0x7B, 0x7D, 0x00, 0xFF]).map { Byte(bitPattern: $0) }
 
-        laws.expect("an owner with no messages has none that failed", try await messages(100).failed(limit: 10, skip: 0), [])
+        laws.expect("an owner with no messages has none that failed", try await messages(100).failed(limit: 10, after: nil), [])
         laws.expect("an empty queue leases nothing", try await queue(100).lease(limit: 10), [])
 
         let first = try await messages(100, name: "m1").publish(draft: .init(destination: destination, headers: headers, body: body, limit: 3))
@@ -112,11 +112,11 @@ extension Delivery.Laws {
         let three = try await queue(601).record(message: first.id, number: 3, outcome: .answered(status: 500))
         laws.expect("the last attempt allowed sets no next moment", three.next, nil)
         laws.expect("a message whose last attempt failed has failed", try await messages(602).message(id: first.id).standing, .failed(at: SQL_Test_Support::Laws.instant(601)))
-        laws.expect("a failed message is listed with its attempts, oldest first", try await messages(602).failed(limit: 10, skip: 0).map(\.attempts), [[one, two, three]])
-        laws.expect("another owner's failed messages are not listed", try await messages(602, "b").failed(limit: 10, skip: 0), [])
+        laws.expect("a failed message is listed with its attempts, oldest first", try await messages(602).failed(limit: 10, after: nil).map(\.attempts), [[one, two, three]])
+        laws.expect("another owner's failed messages are not listed", try await messages(602, "b").failed(limit: 10, after: nil), [])
         laws.expect("a failed message is not leased", try await queue(700).lease(limit: 10).map(\.message.id), [later.id])
-        laws.expect("a failed list holds no more than the limit asked", try await messages(602).failed(limit: 0, skip: 0), [])
-        laws.expect("a failed list skips the messages asked", try await messages(602).failed(limit: 10, skip: 1), [])
+        laws.expect("a failed list holds no more than the limit asked", try await messages(602).failed(limit: 0, after: nil), [])
+        laws.expect("a failed list starts after the message asked", try await messages(602).failed(limit: 10, after: first.id), [])
         laws.expect("a failed message cannot be cancelled", await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(700).cancel(id: first.id) }, "settled")
         laws.expect(
             "an attempt after the last one is refused",
@@ -127,7 +127,7 @@ extension Delivery.Laws {
         let done = try await queue(701).record(message: later.id, number: 1, outcome: .answered(status: 204))
         laws.expect("a success sets no next moment", done.next, nil)
         laws.expect("a message that met success is delivered", try await messages(702).message(id: later.id).standing, .delivered(at: SQL_Test_Support::Laws.instant(701)))
-        laws.expect("a delivered message has not failed", try await messages(702).failed(limit: 10, skip: 0).map(\.message.id), [first.id])
+        laws.expect("a delivered message has not failed", try await messages(702).failed(limit: 10, after: nil).map(\.message.id), [first.id])
         laws.expect(
             "a delivered message cannot be sent again",
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(702, name: "m9").resend(id: later.id) },
@@ -173,7 +173,7 @@ extension Delivery.Laws {
             try await messages(913).message(id: ended.id).standing,
             .cancelled(at: SQL_Test_Support::Laws.instant(911))
         )
-        laws.expect("a cancelled message is not listed as failed", try await messages(913).failed(limit: 10, skip: 0).map(\.message.id), [first.id])
+        laws.expect("a cancelled message is not listed as failed", try await messages(913).failed(limit: 10, after: nil).map(\.message.id), [first.id])
         laws.expect(
             "a cancelled message cannot be sent again",
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(913, name: "m9").resend(id: ended.id) },
@@ -193,6 +193,23 @@ extension Delivery.Laws {
             ]
         )
         laws.expect("a pass with nothing due makes no attempt", try await Delivery.Dispatch(queue: queue(1011), sender: sender).pass(limit: 10), [])
+
+        for (name, at) in [("c1", 1100), ("c2", 1101), ("c3", 1101)] as [(Swift.String, Swift.Int64)] {
+            let message = try await messages(at, "c", name: name).publish(draft: .init(destination: destination, limit: 1))
+            _ = try await queue(at).record(message: message.id, number: 1, outcome: .unreachable)
+        }
+        laws.expect("a failed list is newest first, by id where the moments are equal", try await messages(1102, "c").failed(limit: 2, after: nil).map(\.message.id), [.init("c3"), .init("c2")])
+        laws.expect(
+            "the next page of a failed list starts after the last message of the one before",
+            try await messages(1102, "c").failed(limit: 2, after: .init("c2")).map(\.message.id),
+            [.init("c1")]
+        )
+        laws.expect("a message with the same moment as the last one is on the next page", try await messages(1102, "c").failed(limit: 1, after: .init("c3")).map(\.message.id), [.init("c2")])
+        laws.expect(
+            "a failed list does not start after another owner's message",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(1102, "c").failed(limit: 10, after: first.id) },
+            "notFound"
+        )
         return laws.violations + (try await accounts(of: store)) + (try await leases(of: store))
     }
 }

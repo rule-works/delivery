@@ -50,7 +50,7 @@ struct `Growth Tests` {
         func measure(cancelling open: Swift.String) async throws -> [Cardinal] {
             var listed: [Swift.String] = []
             let measured = [
-                try await rows.read { listed = try await messages(2_000, "growth").failed(limit: 1, skip: 0).map(\.message.id.text) },
+                try await rows.read { listed = try await messages(2_000, "growth").failed(limit: 1, after: nil).map(\.message.id.text) },
                 try await rows.read { _ = try await messages(2_000, "growth").message(id: .init("growth_answer")) },
                 try await rows.read { _ = try await messages(2_000, "growth").cancel(id: .init(open)) },
             ]

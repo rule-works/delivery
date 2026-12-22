@@ -140,7 +140,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `publish(draft:)`
 - `message(id:)`
 - `cancel(id:)`
-- `failed(limit:skip:)`
+- `failed(limit:after:)`
 - `resend(id:)`
 
 ### `Delivery.Queue`

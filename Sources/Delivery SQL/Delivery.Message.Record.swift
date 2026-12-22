@@ -103,6 +103,15 @@ extension SQL.Where where From == Delivery.Message.Record {
     package func failed() -> Self {
         self.where { $0.cancelled.is(nil) && $0.made.where { $0.last && $0.refused }.exists() }
     }
+
+    package func after(_ last: Delivery.Message.ID?, of owner: Delivery.Owner) -> Self {
+        self.where {
+            if let last {
+                let at = Delivery.Message.Record.all.of(last).of(owner).failed().select { $0.latest }
+                $0.latest <= at && ($0.latest < at || $0.id < last.text)
+            }
+        }
+    }
 }
 
 extension Delivery.Message.Record {
@@ -113,8 +122,8 @@ extension Delivery.Message.Record {
         return Self.all.free(at: now).where { $0.id.in(due) }.lease(until: until)
     }
 
-    package static func failures(of owner: Delivery.Owner, limit: Cardinal, skip: Cardinal) -> SQL.SelectOf<Self> {
-        Self.all.of(owner).failed().order { ($0.latest.desc(), $0.id.desc()) }.limit(Swift.Int(clamping: limit)).offset(Swift.Int(clamping: skip))
+    package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
+        Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }.limit(Swift.Int(clamping: limit))
     }
 
     package static func numbered(_ ids: [Swift.String]) -> some SQL.Statement<(Delivery.Message.Record, Cardinal)> {

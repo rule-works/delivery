@@ -40,8 +40,11 @@ extension Delivery.Messages {
                 return cancelled
             },
             failed: { input throws(Delivery.Refusal) in
-                try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) -> [Delivery.Message.Detail] in
-                    let page = Delivery.Message.Record.failures(of: owner, limit: input.limit, skip: input.skip)
+                let listed = try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) -> [Delivery.Message.Detail]? in
+                    if let last = input.after {
+                        guard try Delivery.Message.Record.all.of(last).of(owner).failed().fetch.exists(connection) else { return nil }
+                    }
+                    let page = Delivery.Message.Record.failures(of: owner, after: input.after, limit: input.limit)
                     let records = try page.fetch.all(connection, maximum: input.limit)
                     let ids = page.select { $0.id }
                     let count = try Delivery.Attempt.Record.all.of(ids).fetch.count(connection)
@@ -52,6 +55,8 @@ extension Delivery.Messages {
                         return Delivery.Message.Detail(record, attempts: own)
                     }
                 }
+                guard let listed else { throw .notFound }
+                return listed
             },
             resend: { input throws(Delivery.Refusal) in
                 let (moment, id) = (now(), try name())
