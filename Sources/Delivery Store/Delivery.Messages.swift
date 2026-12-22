@@ -29,10 +29,10 @@ extension Delivery.Messages {
             },
             cancel: { input throws(Delivery.Refusal) in
                 let moment = now()
-                let (cancelled, exists) = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
+                let (cancelled, exists) = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) -> (Delivery.Message.Detail?, Swift.Bool) in
                     let message = Delivery.Message.Record.all.of(input.id).of(owner)
                     guard let cancelled = try message.open().cancel(at: Delivery.Ledger.seconds(moment)).returning({ $0 }).fetch.one(connection) else {
-                        return (nil as Delivery.Message.Detail?, try message.fetch.exists(connection))
+                        return (nil, try message.fetch.exists(connection))
                     }
                     let attempts = try Delivery.Attempt.Record.history(of: message.select { $0.id }, limit: cancelled.attempts)
                         .fetch.all(connection, maximum: Cardinal(Swift.UInt(clamping: cancelled.attempts)))
@@ -42,7 +42,7 @@ extension Delivery.Messages {
                 return cancelled
             },
             failed: { input throws(Delivery.Refusal) in
-                try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
+                try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) -> [Delivery.Message.Detail] in
                     let (limit, skip) = (Swift.Int(clamping: input.limit), Swift.Int(clamping: input.skip))
                     let page = Delivery.Message.Record.page(of: owner, limit: limit, skip: skip)
                     let records = try Delivery.Message.Record.failures(of: owner, limit: limit, skip: skip).fetch.all(connection, maximum: input.limit)
@@ -54,7 +54,7 @@ extension Delivery.Messages {
             },
             resend: { input throws(Delivery.Refusal) in
                 let (moment, id) = (now(), try name())
-                return try await database.write(lifting: Delivery.Refusal.self) { connection throws(Delivery.Refusal) in
+                return try await database.write(lifting: Delivery.Refusal.self) { connection throws(Delivery.Refusal) -> Delivery.Message in
                     let detail = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
                         try Delivery.Ledger.Detail(id: input.id, owner: owner).run(connection)
                     }

@@ -100,6 +100,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "SQLite", package: "sqlite"),
+                .product(name: "SQLite SQL", package: "sqlite"),
             ]
         ),
         .target(
@@ -234,6 +235,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "SQLite", package: "sqlite"),
+                .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
             ]
@@ -265,6 +267,7 @@ let package = Package(
                 .product(name: "SQL Migrations", package: "sql"),
                 .product(name: "SQL Test Support", package: "sql"),
                 .product(name: "SQLite", package: "sqlite"),
+                .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "ISO 9075 Information Schema", package: "iso-9075"),
             ],
@@ -277,6 +280,7 @@ let package = Package(
                 .target(name: "Delivery Store"),
                 .target(name: "Delivery Test Support"),
                 .product(name: "SQLite", package: "sqlite"),
+                .product(name: "SQLite SQL", package: "sqlite"),
             ]
         ),
     ],

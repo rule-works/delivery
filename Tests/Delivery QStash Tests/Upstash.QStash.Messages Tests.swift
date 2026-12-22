@@ -7,7 +7,7 @@ import Time
 import Upstash
 import Upstash_QStash
 
-@Suite
+@Suite(.timeLimit(.minutes(1)))
 struct `Upstash.QStash.Messages Tests` {
     static let unavailable = Delivery.Messages(
         publish: { _ throws(Delivery.Refusal) in throw .unavailable },

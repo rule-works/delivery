@@ -16,6 +16,7 @@ import IETF_RFC_9110
 import IETF_RFC_9110_Additional_Status_Codes
 import IP_Address
 import SQLite
+import SQLite_SQL
 import Synchronization
 import Testing
 import Time
@@ -33,6 +34,7 @@ import Upstash_QStash
     }
 
     final class Sent: Swift.Sendable {
+        // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let requests = Mutex<[IETF.RFC.`9110`.Message.Request<[Byte]>]>([])
     }
 
@@ -60,23 +62,17 @@ import Upstash_QStash
         let database = try SQLite.Database()
         try await Delivery.Store(database).install()
         let now: @Sendable () -> Time.Instant = { moment }
-        let secrets = Mutex(0)
-        let names = Mutex(0)
+        let secrets = Atomic<Int>(0)
+        let names = Atomic<Int>(0)
         let accounts = Delivery.Accounts(database, now: now) {
-            secrets.withLock {
-                $0 += 1
-                return "secret_\($0)"
-            }
+            "secret_\(secrets.add(1, ordering: .sequentiallyConsistent).newValue)"
         }
         let admission = Delivery.Admission(database)
         let serve = Upstash.QStash.API.answer(
             over: admission,
             messages: { owner in
                 Delivery.Messages(database, owner: owner, now: now) {
-                    names.withLock {
-                        $0 += 1
-                        return .init("msg_\($0)")
-                    }
+                    .init("msg_\(names.add(1, ordering: .sequentiallyConsistent).newValue)")
                 }
             },
             now: now

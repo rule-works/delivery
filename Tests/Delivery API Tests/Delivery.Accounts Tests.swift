@@ -8,6 +8,7 @@ import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
 import SQLite
+import SQLite_SQL
 import Synchronization
 import Testing
 import Time
@@ -29,15 +30,12 @@ import Time
         let database = try SQLite.Database()
         try await Delivery.Store(database).install()
         let now: @Sendable () -> Time.Instant = { moment }
-        let made = Mutex(0)
+        let made = Atomic<Int>(0)
         let accounts = Delivery.Accounts(
             database,
             now: now,
             secret: {
-                made.withLock {
-                    $0 += 1
-                    return "made_\($0)"
-                }
+                "made_\(made.add(1, ordering: .sequentiallyConsistent).newValue)"
             }
         )
         return Side(

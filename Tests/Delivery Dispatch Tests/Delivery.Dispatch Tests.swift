@@ -7,7 +7,7 @@ import Synchronization
 import Testing
 import Time
 
-@Suite
+@Suite(.timeLimit(.minutes(1)))
 struct `Delivery.Dispatch Tests` {
     static let moment = Time.Instant(secondsSinceUnixEpoch: 0)
 
@@ -40,6 +40,7 @@ struct `Delivery.Dispatch Tests` {
             }
         )
         let sender = Delivery.Sender(send: { input in input.leased == first ? .answered(status: 200) : .unreachable })
+        // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let steps = Mutex<[Delivery.Dispatch.Base.Call]>([])
         let dispatch = Delivery.Dispatch(
             queue: Delivery.Queue(answering: Interface.Recorded(queue) { call in steps.withLock { $0.append(.queue(call)) } }),
@@ -79,6 +80,7 @@ struct `Delivery.Dispatch Tests` {
             record: { _ throws(Delivery.Refusal) in throw .unavailable }
         )
         let sender = Delivery.Sender(send: { _ in .unreachable })
+        // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let steps = Mutex<[Delivery.Dispatch.Base.Call]>([])
         let dispatch = Delivery.Dispatch(
             queue: Delivery.Queue(answering: Interface.Recorded(queue) { call in steps.withLock { $0.append(.queue(call)) } }),

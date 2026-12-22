@@ -6,6 +6,7 @@ import SQL_Macros
 import SQL_Migrations
 import SQL_Test_Support
 import SQLite
+import SQLite_SQL
 import Testing
 
 @Suite(.timeLimit(.minutes(1))) struct `Delivery_Schema Tests` {
