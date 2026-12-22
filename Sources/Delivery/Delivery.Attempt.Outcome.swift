@@ -8,9 +8,11 @@ extension Delivery.Attempt {
 }
 
 extension Delivery.Attempt.Outcome {
+    package static let successes: Swift.Range<Swift.Int> = 200..<300
+
     public static func delivered(_ outcome: Self) -> Swift.Bool {
         switch outcome {
-        case .answered(let status): status.isSuccessful
+        case .answered(let status): successes.contains(status.code)
         case .unreachable: false
         }
     }

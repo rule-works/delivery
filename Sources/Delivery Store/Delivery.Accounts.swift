@@ -14,7 +14,7 @@ extension Delivery.Accounts {
         self.init(
             open: { input throws(Delivery.Refusal) in
                 let moment = now()
-                let credentials = Delivery.Account.Credentials(token: try secret(), signing: .init(current: try secret().text, next: try secret().text))
+                let credentials = Delivery.Account.Credentials(token: try secret(), signing: .init(current: .init(try secret().text), next: .init(try secret().text)))
                 guard !input.owner.name.isEmpty, !credentials.token.text.isEmpty else { throw .unreadable("an account has an owner and a token") }
                 let record = Delivery.Account.Record(owner: input.owner, credentials: credentials, allowance: input.allowance, opened: moment)
                 let opened = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in

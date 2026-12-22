@@ -131,7 +131,7 @@ struct `Server Tests` {
         let published = try await Self.send(world, .post, "/v2/publish/https://example.com/hook?a=b", bearer: credentials.token.text, body: "hello")
         #expect(published.status == .ok)
         #expect(published.content == Swift.Array(#"{"messageId":"msg_1"}"#.utf8).map { Byte(bitPattern: $0) })
-        #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.signing.current, body: "hello").status == .unauthorized)
+        #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.signing.current.text, body: "hello").status == .unauthorized)
 
         #expect(try await world.served.dispatch.pass(limit: 10).count == 1)
         let request = try #require(world.sent.requests.withLock { $0.first })
@@ -143,7 +143,7 @@ struct `Server Tests` {
             moment: World.moment.seconds,
             id: "msg_1.1"
         )
-        let token = try #require(Upstash.QStash.Signature(claims, key: .init(rawValue: credentials.signing.current))).token
+        let token = try #require(Upstash.QStash.Signature(claims, key: .init(rawValue: credentials.signing.current.text))).token
         let signed = request.headers[.init(unchecked: "Upstash-Signature")].map(\.description) == [token]
         #expect(signed)
         #expect(request.headers[.init(unchecked: "Upstash-Message-Id")].map(\.description) == ["msg_1"])
