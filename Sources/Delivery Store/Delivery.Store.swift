@@ -18,8 +18,4 @@ extension Delivery.Store {
     public static func install(_ store: Self) async throws(SQL.Migrator<Database>.Error) {
         try await Delivery_Schema.migrator(for: Database.self).migrate(store.database)
     }
-
-    public func install() async throws(SQL.Migrator<Database>.Error) {
-        try await Self.install(self)
-    }
 }

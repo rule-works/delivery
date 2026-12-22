@@ -2,7 +2,9 @@ public import Delivery
 public import HTTP
 public import HTTP_Router
 import HTTP_Router_Interface
+import IETF_RFC_6750
 public import IETF_RFC_9110
+import Secret
 public import Time
 public import Upstash
 public import Upstash_QStash
@@ -20,35 +22,26 @@ extension Upstash.QStash.API {
         now: @escaping @Sendable () -> Time.Instant
     ) -> @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response {
         { request in
-            let account: Delivery.Account
-            do throws(Delivery.Refusal) {
-                guard let token = bearer(of: request) else { return refusal("unauthorized", .unauthorized) }
-                account = try await admission.holder(token: token)
-            } catch {
-                switch error {
-                case .notFound: return refusal("unauthorized", .unauthorized)
-                default: return refusal("the service is not available", .serviceUnavailable)
+            await HTTP.answer(
+                request,
+                admitting: { (bearer: IETF.RFC.`6750`.Bearer?) async throws(Upstash.QStash.Failure) -> Delivery.Account in
+                    let unauthorized = Upstash.QStash.Failure.refused(Upstash.QStash.Error(error: "unauthorized"), .unauthorized)
+                    guard let bearer else { throw unauthorized }
+                    do throws(Delivery.Refusal) {
+                        return try await admission.holder(token: Secret.Token(bearer.token))
+                    } catch {
+                        throw error == .notFound ? unauthorized : Upstash.QStash.Failure(error)
+                    }
+                },
+                refusing: Upstash.QStash.Failure.Refusal(),
+                with: { (account: Delivery.Account) in
+                    Upstash.QStash.API(
+                        over: messages(account.owner),
+                        keys: Upstash.QStash.Signature.Keys(current: .init(rawValue: account.signing.current), next: .init(rawValue: account.signing.next)),
+                        now: now
+                    )
                 }
-            }
-            let keys = Upstash.QStash.Signature.Keys(current: .init(rawValue: account.signing.current), next: .init(rawValue: account.signing.next))
-            return await HTTP.answer(request, with: Upstash.QStash.API(over: messages(account.owner), keys: keys, now: now))
+            )
         }
-    }
-
-    static func bearer(of request: HTTP.Router.Request) -> Swift.String? {
-        guard let value = request.headers[.init(unchecked: "Authorization")].first?.description else { return nil }
-        let parts = value.split(separator: " ", omittingEmptySubsequences: true)
-        guard parts.count == 2, parts[0].lowercased() == "bearer" else { return nil }
-        return Swift.String(parts[1])
-    }
-
-    static func refusal(_ text: Swift.String, _ status: IETF.RFC.`9110`.Status) -> HTTP.Router.Response {
-        var response = HTTP.Router.Response(status: status)
-        do throws(HTTP.Router.Error) {
-            try Upstash.QStash.Failure.Refusal().serialize(.refused(Upstash.QStash.Error(error: text), status), into: &response)
-        } catch {
-            response.content = nil
-        }
-        return response
     }
 }

@@ -12,14 +12,14 @@ Every other path is 404. A request body is at most 1 MiB.
 
 - **The worker.** The process runs `Delivery.Dispatch.pass` in a loop beside the server: up to 16 messages a pass, the next pass at once while a pass is full, else after one second. A pass that the database refuses is tried again after one second and writes nothing; `/health` shows a database that cannot be read. SIGTERM ends the server and the worker together.
 - **Sending.** A message goes out through http-client's public client over the network transport and the system's resolver: no redirect is followed, no address that is not globally reachable is sent to, and an exchange gets 30 seconds. Each attempt is signed with the current signing key of the message's owner.
-- **Secrets.** A token and a signing key are 32 bytes from the operating system's random source (`Random.fill`, `arc4random` on Darwin and `getrandom` on Linux), written as 43 characters of Base64url. A message id is `msg_` and 18 such bytes. When the source fails, the call is refused as `unavailable`; nothing weaker is used.
-- **The log.** No secret is printed or logged: the server writes one line per request, with the path and without its query, and a failure names a variable, never its value. The destination of a publish can hold a secret in its path, so that line shows `/v2/publish/…`.
+- **Secrets.** A token and a signing key are each a `Secret` of the package secret: 32 bytes from Swift's `SystemRandomNumberGenerator`, the operating system's random source, written as 43 characters of Base64url. A message id is `msg_` and 18 such bytes.
+- **The log.** No secret is printed or logged: the server writes one line per request, with the path and without its query, and a failure names a variable, never its value. The destination of a publish can hold a secret in its path, so that line shows `/v2/publish/<redacted>`.
 
 ## Targets
 
 | Target | Holds |
 | --- | --- |
-| `Delivery Server` | The composition. `Delivery.Server.Command` reads the options and the environment and runs the server and the worker. `Delivery.Server.Served` migrates the database and holds the three answers and the dispatch. `Delivery.Server.Secret` makes secrets and message ids. |
+| `Delivery Server` | The composition. `Delivery.Server.Command` reads the options and the environment and runs the server and the worker. `Delivery.Server.Served` migrates the database and holds the three answers and the dispatch. `Delivery.Message.ID.random()` makes a message id. |
 | `delivery-server` | The executable. |
 
 ## Environment

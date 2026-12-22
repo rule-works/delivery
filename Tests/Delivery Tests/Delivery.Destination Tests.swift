@@ -24,10 +24,11 @@ import Testing
         #expect(Self.refusal("https://exa mple.com") == .unreadable)
     }
 
-    @Test func `this machine and private networks are refused`() {
+    @Test func `this machine, private networks, a name that never resolves and an address with user information are refused`() {
         for text in [
             "http://localhost/", "https://app.LOCALHOST:8443/", "http://127.0.0.1/", "http://10.1.2.3/", "http://192.168.1.1/", "http://172.16.0.9/", "http://169.254.169.254/latest",
             "http://0.0.0.0/", "http://[::1]/", "http://[fd00::1]/", "http://[fe80::1]/", "http://[::ffff:10.0.0.1]/",
+            "https://user:password@example.com/", "https://host.invalid/",
         ] {
             #expect(Self.refusal(text) == .unreachable, "\(text)")
         }

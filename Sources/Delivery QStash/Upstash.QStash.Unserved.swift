@@ -13,6 +13,8 @@ extension Upstash.QStash.Unserved {
         "flow-control-key", "flow-control-value", "label", "redact-fields", "cron", "schedule-id",
     ]
 
+    public static let served: Swift.Set<IETF.RFC.`9110`.Method> = [.get, .post, .put, .patch, .delete]
+
     public static let retries = 100
 
     public static let delay = 31_536_000

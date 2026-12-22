@@ -11,7 +11,7 @@ import Testing
 
 @Suite(.timeLimit(.minutes(1))) struct `Delivery_Schema Tests` {
     @Test func `the migrator holds one migration per version, in order`() {
-        #expect(Delivery_Schema.migrator(for: SQLite.Database.self).names == ["Delivery 1"])
+        #expect(Delivery_Schema.migrator(for: SQLite.Database.self).names == ["Delivery 1", "Delivery 2"])
     }
 
     @Test func `a fresh SQLite database holds the recorded schema`() async throws {
@@ -35,10 +35,13 @@ import Testing
         #expect(violations.isEmpty, "Migrations.lock should read:\n\(lock)")
     }
 
-    @Test func `migrating twice changes nothing`() async throws {
-        let database = try SQLite.Database()
-        try await Delivery_Schema.migrator().migrate(database)
-        try await Delivery_Schema.migrator().migrate(database)
+    @Test func `the migrator keeps the laws of an installed migrator`() async throws {
+        let violations = try await SQL_Test_Support::Laws.violations(
+            installing: Delivery_Schema.migrator(),
+            on: try SQLite.Database(),
+            schema: { database throws(ISO.`9075`.Error) in try await database.schema() }
+        )
+        #expect(violations == [])
     }
 
     static var root: Swift.String {

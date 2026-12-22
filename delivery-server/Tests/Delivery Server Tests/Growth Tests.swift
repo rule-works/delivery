@@ -30,7 +30,7 @@ struct `Growth Tests` {
         let rows = Rows()
         let database = try PostgreSQL.Database(configuration: PostgreSQL.Test.Database.database.configuration, observer: { rows.add($0) })
         let store = Delivery.Store(database)
-        try await store.install()
+        try await Delivery.Store.install(store)
         let destination = try Delivery.Destination("https://example.com/hook")
         func messages(_ seconds: Swift.Int64, _ owner: Swift.String, _ name: Swift.String = "") -> Delivery.Messages {
             Delivery.Messages(database, owner: .init(owner), now: { Self.moment(seconds) }, name: { .init(name) })

@@ -1,9 +1,10 @@
-import Byte
 public import Coder
 public import Delivery
 public import HTTP
 public import HTTP_Router
+import HTTP_Router_JSON
 public import IETF_RFC_9110
+import IETF_RFC_9110_Additional_Status_Codes
 import JSON
 
 extension Delivery.Refusal {
@@ -36,46 +37,20 @@ extension Delivery.Refusal.Reply: Coding {
         case .notFound: .notFound
         case .badRequest: .unreadable(stated?.error ?? "")
         case .conflict: .settled
-        case Self.exhausted: .exhausted
+        case .tooManyRequests: .exhausted
         default: .unavailable
         }
     }
 
     public func serialize(_ output: Delivery.Refusal, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
+        let text: Swift.String
         switch output {
-        case .notFound:
-            buffer.status = .notFound
-            try Self.write("not found", into: &buffer)
-
-        case .unreadable(let text):
-            buffer.status = .badRequest
-            try Self.write(text, into: &buffer)
-
-        case .settled:
-            buffer.status = .conflict
-            try Self.write("settled", into: &buffer)
-
-        case .exhausted:
-            buffer.status = Self.exhausted
-            try Self.write("the daily message limit is reached", into: &buffer)
-
-        case .unavailable:
-            buffer.status = .serviceUnavailable
-            try Self.write("the service is not available", into: &buffer)
+        case .notFound: (buffer.status, text) = (.notFound, "not found")
+        case .unreadable(let reason): (buffer.status, text) = (.badRequest, reason)
+        case .settled: (buffer.status, text) = (.conflict, "settled")
+        case .exhausted: (buffer.status, text) = (.tooManyRequests, "the daily message limit is reached")
+        case .unavailable: (buffer.status, text) = (.serviceUnavailable, "the service is not available")
         }
-    }
-
-    static let exhausted = IETF.RFC.`9110`.Status(429)
-
-    static func write(_ text: Swift.String, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
-        var bytes: [Swift.UInt8] = []
-        do throws(JSON.Error) {
-            try Delivery.Refusal.Reason.coder.serialize(Delivery.Refusal.Reason(error: text), into: &bytes)
-        } catch {
-            throw .unprintable
-        }
-        buffer.headers.remove(.contentType)
-        buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-        buffer.content = bytes.map(Byte.init(bitPattern:))
+        try HTTP.Reply.JSON(Delivery.Refusal.Reason.coder).serialize(.init(error: text), into: &buffer)
     }
 }

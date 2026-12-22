@@ -2,6 +2,7 @@ import Byte
 public import Delivery
 import IETF_RFC_3986
 import IETF_RFC_4648
+import IETF_RFC_9110
 import Time
 public import Upstash
 public import Upstash_QStash
@@ -10,7 +11,7 @@ extension Upstash.QStash.Message {
     public init(_ message: Delivery.Message) {
         var header: [Swift.String: [Swift.String]] = [:]
         for field in message.headers {
-            header[field.name, default: []].append(field.value)
+            header[field.name.description, default: []].append(field.value.text)
         }
         let text = Swift.String(validating: message.body.map(\.bitPattern), as: Swift.UTF8.self)
         self.init(

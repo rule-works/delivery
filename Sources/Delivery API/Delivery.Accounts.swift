@@ -7,10 +7,7 @@ public import Time
 
 extension Delivery.Accounts {
     public static var allowance: some HTTP.Router.`Protocol`<Cardinal?> {
-        HTTP.Query.Field<Swift.UInt>.Optional("allowance").map(
-            to: { $0.map { Cardinal($0) } },
-            from: { $0.map { Swift.UInt(Swift.Int(clamping: $0)) } }
-        )
+        HTTP.Query.Field<Cardinal>.Optional("allowance")
     }
 
     public static func moment(_ name: Swift.String) -> some HTTP.Router.`Protocol`<Time.Instant> {

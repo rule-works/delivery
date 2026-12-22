@@ -32,7 +32,11 @@ import Time
 
     static func bytes(_ text: Swift.String) -> [Byte] { Swift.Array(text.utf8).map { Byte(bitPattern: $0) } }
 
-    static func leased(_ address: Swift.String, headers: [Delivery.Header] = [], method: Delivery.Method = .post) throws -> Delivery.Message.Leased {
+    static func field(_ name: Swift.String, _ value: Swift.String) -> IETF.RFC.`9110`.Field {
+        IETF.RFC.`9110`.Field(name: .init(unchecked: name), value: .init(unchecked: value))
+    }
+
+    static func leased(_ address: Swift.String, headers: IETF.RFC.`9110`.Message.Headers = [], method: IETF.RFC.`9110`.Method = .post) throws -> Delivery.Message.Leased {
         let moment = Time.Instant(secondsSinceUnixEpoch: 100)
         let message = Delivery.Message(
             id: .init("m1"),
@@ -50,7 +54,7 @@ import Time
 
     static func sender(
         answering answer: @escaping @Sendable (IETF.RFC.`9110`.Message.Request<[Byte]>) async -> IETF.RFC.`9110`.Message.Response<[Byte]>,
-        signing: @escaping @Sendable (Delivery.Message.Leased) async -> [Delivery.Header]? = { _ in [] }
+        signing: @escaping @Sendable (Delivery.Message.Leased) async -> IETF.RFC.`9110`.Message.Headers? = { _ in [] }
     ) -> Delivery.Sender {
         Delivery.Sender(
             over: HTTP.Client.Public(connect: { _ in .answered(by: answer) }, resolver: resolver, redirects: 0, size: 0, media: []),
@@ -59,7 +63,7 @@ import Time
     }
 
     @Test func `a message is sent as it was accepted, with the headers of the signing, and the status is the outcome`() async throws {
-        let leased = try Self.leased("https://example.com/hook?a=b", headers: [.init(name: "Content-Type", value: "application/json")], method: .put)
+        let leased = try Self.leased("https://example.com/hook?a=b", headers: [Self.field("Content-Type", "application/json")], method: .put)
         let sender = Self.sender(
             answering: { request in
                 let asked =
@@ -70,7 +74,7 @@ import Time
                     && request.content == Self.bytes("{}")
                 return IETF.RFC.`9110`.Message.Response(status: asked ? .noContent : .badRequest)
             },
-            signing: { leased in [.init(name: "X-Signature", value: "attempt \(leased.number)")] }
+            signing: { leased in [Self.field("X-Signature", "attempt \(leased.number)")] }
         )
         #expect(await sender.send(leased: leased) == .answered(status: 204))
     }
@@ -101,11 +105,6 @@ import Time
         #expect(await sender.send(leased: try Self.leased("https://nowhere.example.org/hook")) == .unreachable)
     }
 
-    @Test func `a header that is no field is not sent`() async throws {
-        let sender = Self.sender(answering: { _ in IETF.RFC.`9110`.Message.Response(status: .ok) })
-        #expect(await sender.send(leased: try Self.leased("https://example.com/hook", headers: [.init(name: "Bad Name", value: "x")])) == .unreachable)
-    }
-
     @Test func `a message whose signing gives nothing is not sent`() async throws {
         let sender = Self.sender(answering: { _ in IETF.RFC.`9110`.Message.Response(status: .ok) }, signing: { _ in nil })
         #expect(await sender.send(leased: try Self.leased("https://example.com/hook")) == .unreachable)
@@ -117,9 +116,9 @@ import Time
                 let sent = request.headers[.init(unchecked: "X-Signature")].map(\.description)
                 return IETF.RFC.`9110`.Message.Response(status: sent == ["ours"] ? .ok : .badRequest)
             },
-            signing: { _ in [.init(name: "X-Signature", value: "ours")] }
+            signing: { _ in [Self.field("X-Signature", "ours")] }
         )
-        let leased = try Self.leased("https://example.com/hook", headers: [.init(name: "x-signature", value: "theirs")])
+        let leased = try Self.leased("https://example.com/hook", headers: [Self.field("x-signature", "theirs")])
         #expect(await sender.send(leased: leased) == .answered(status: 200))
     }
 }

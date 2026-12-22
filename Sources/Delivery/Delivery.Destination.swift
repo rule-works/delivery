@@ -1,6 +1,7 @@
+import HTTP
+import HTTP_Client
+import HTTP_Client_Public
 public import IETF_RFC_3986
-import IETF_RFC_4007
-import IETF_RFC_6890
 
 extension Delivery {
     public struct Destination: Swift.Hashable, Swift.Sendable {
@@ -13,30 +14,20 @@ extension Delivery {
             } catch {
                 throw .unreadable
             }
-            guard let scheme = uri.scheme, scheme.rawValue == "http" || scheme.rawValue == "https" else { throw .scheme }
-            guard let host = uri.host else { throw .host }
-            guard Self.reaches(host) else { throw .unreachable }
+            do throws(HTTP.Client.Public.Error) {
+                try HTTP.Client.Public.admit(uri)
+            } catch {
+                switch error {
+                case .scheme: throw .scheme
+                case .malformed: throw .host
+                default: throw .unreachable
+                }
+            }
             self.uri = uri
         }
 
-        package init(kept text: Swift.String) {
-            self.uri = IETF.RFC.`3986`.URI(unchecked: text)
-        }
-    }
-}
-
-extension Delivery.Destination {
-    static func reaches(_ host: IETF.RFC.`3986`.URI.Host) -> Swift.Bool {
-        switch host {
-        case .ipv4(let address):
-            return IETF.RFC.`6890`.IPv4.isGloballyReachable(address)
-
-        case .ipv6(let scoped):
-            return scoped.zone == nil && IETF.RFC.`6890`.IPv6.isGloballyReachable(scoped.address)
-
-        case .registeredName(let name):
-            let lowered = name.lowercased()
-            return !lowered.isEmpty && lowered != "localhost" && !lowered.hasSuffix(".localhost")
+        package init(kept uri: IETF.RFC.`3986`.URI) {
+            self.uri = uri
         }
     }
 }

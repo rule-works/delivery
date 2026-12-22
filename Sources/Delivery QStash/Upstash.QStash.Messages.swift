@@ -76,21 +76,24 @@ extension Upstash.QStash.Messages {
         guard (input.notBefore?.seconds ?? 0) <= Upstash.QStash.Unserved.moment else {
             throw .refused(Upstash.QStash.Error(error: "\(Upstash.QStash.Header.notBefore) is over \(Upstash.QStash.Unserved.moment)"), .badRequest)
         }
+        let method = input.method ?? .post
+        guard Upstash.QStash.Unserved.served.contains(method) else {
+            throw .refused(Upstash.QStash.Error(error: "the method \(method.rawValue) is not served"), .badRequest)
+        }
         let destination: Delivery.Destination
         do throws(Delivery.Destination.Refusal) {
             destination = try Delivery.Destination(input.destination.description)
         } catch {
             throw .refused(Upstash.QStash.Error(error: "the destination is not a public http or https address"), .badRequest)
         }
-        let type = input.type.map { [Delivery.Header(name: "Content-Type", value: $0.description)] } ?? []
-        let forward = input.forward.map { Delivery.Header(name: $0.name.description, value: $0.value.text) }
+        let type = input.type.map { [HTTP.Field(name: .contentType, value: .init(unchecked: $0.description))] } ?? []
         let due =
             input.notBefore.map { Time.Instant(secondsSinceUnixEpoch: Swift.Int64($0.seconds)) }
             ?? input.delay.map { now() + .seconds(Swift.Int(clamping: $0.seconds)) }
         return Delivery.Message.Draft(
             destination: destination,
-            method: Delivery.Method(rawValue: (input.method ?? .post).description) ?? .post,
-            headers: type + forward,
+            method: method,
+            headers: .init(type + input.forward),
             body: input.body,
             due: due,
             limit: Cardinal(Swift.UInt(clamping: (input.retries?.count ?? 3) + 1))

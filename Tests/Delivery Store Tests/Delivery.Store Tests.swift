@@ -10,4 +10,8 @@ import Testing
         let violations = try await Delivery.Laws.violations(of: Delivery.Store(try SQLite.Database()))
         #expect(violations == [])
     }
+
+    @Test func `the second migration keeps every stored message's body and headers on SQLite`() async throws {
+        #expect(await Delivery.Laws.violations(migrating: Delivery.Store(try SQLite.Database())) == [])
+    }
 }

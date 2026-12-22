@@ -13,8 +13,11 @@ import HTTP_Server_Hummingbird
 import IETF_RFC_1035
 import IETF_RFC_9110
 import IP_Address
+import PostgreSQL
+import PostgreSQL_SQL
 import SQLite
 import SQLite_SQL
+import Secret
 import Synchronization
 import Testing
 import Time
@@ -66,7 +69,7 @@ struct `Server Tests` {
         let named = Mutex(0)
         let served = try await Delivery.Server.Served(
             database: try SQLite.Database(),
-            secret: World.secret,
+            secret: .init(World.secret),
             client: HTTP.Client.Public(
                 connect: { _ in
                     .answered { request in
@@ -84,7 +87,7 @@ struct `Server Tests` {
             make: {
                 made.withLock {
                     $0 += 1
-                    return "made_\($0)"
+                    return .init("made_\($0)")
                 }
             },
             name: {
@@ -122,7 +125,7 @@ struct `Server Tests` {
         let world = try await Self.world()
         let owner = Delivery.Owner("acct_1")
         let credentials = try await world.seller.open(owner: owner, allowance: nil)
-        let published = try await Self.send(world, .post, "/v2/publish/https://example.com/hook?a=b", bearer: credentials.token, body: "hello")
+        let published = try await Self.send(world, .post, "/v2/publish/https://example.com/hook?a=b", bearer: credentials.token.text, body: "hello")
         #expect(published.status == .ok)
         #expect(published.content == Swift.Array(#"{"messageId":"msg_1"}"#.utf8).map { Byte(bitPattern: $0) })
         #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.signing.current, body: "hello").status == .unauthorized)
@@ -144,8 +147,8 @@ struct `Server Tests` {
 
         #expect(try await world.seller.usage(owner: owner, from: World.day, to: World.day + .seconds(86_400)) == Delivery.Usage(attempts: 1))
         let renewed = try await world.seller.renew(owner: owner)
-        #expect(try await Self.send(world, .get, "/v2/keys", bearer: credentials.token).status == .unauthorized)
-        #expect(try await Self.send(world, .get, "/v2/keys", bearer: renewed.token).status == .ok)
+        #expect(try await Self.send(world, .get, "/v2/keys", bearer: credentials.token.text).status == .unauthorized)
+        #expect(try await Self.send(world, .get, "/v2/keys", bearer: renewed.token.text).status == .ok)
     }
 
     @Test
@@ -153,7 +156,7 @@ struct `Server Tests` {
         let world = try await Self.world()
         let owner = Delivery.Owner("acct_1")
         let credentials = try await world.seller.open(owner: owner, allowance: nil)
-        #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.token, body: "hello").status == .ok)
+        #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.token.text, body: "hello").status == .ok)
         let served = world.served
         let worker = Task { await served.work(every: .milliseconds(1), on: ContinuousClock()) }
         for await _ in world.arrivals { break }
@@ -164,30 +167,25 @@ struct `Server Tests` {
     }
 
     @Test
-    func `a secret is 32 bytes from the system's random source as text, and never the same twice`() throws {
-        let first = try Delivery.Server.Secret.text()
-        let second = try Delivery.Server.Secret.text()
-        let lengths = [first.count, second.count]
-        #expect(lengths == [43, 43])
-        let differ = first != second
-        #expect(differ)
-        let names = [try Delivery.Server.Secret.name().text, try Delivery.Server.Secret.name().text]
-        let named = names[0] != names[1] && names.allSatisfy { $0.hasPrefix("msg_") && $0.count == 28 }
-        #expect(named)
+    func `a message's name is 18 random bytes as text, and never the same twice`() {
+        let names = [Delivery.Message.ID.random().text, Delivery.Message.ID.random().text]
+        #expect(names[0] != names[1])
+        #expect(names.allSatisfy { $0.hasPrefix("msg_") && $0.count == 28 })
     }
 
     @Test
     func `the log shows no destination of a publish, which can hold a secret, and every other path as it is`() {
-        let published = Delivery.Server.Served.logged(.answered(method: "POST", path: "/v2/publish/https://example.com/hooks/hidden", status: 200, after: .zero))
-        #expect(published == .answered(method: "POST", path: "/v2/publish/…", status: 200, after: .zero))
-        #expect(Delivery.Server.Served.logged(.cut(method: "POST", path: "/v2/publish/https://example.com/hooks/hidden", after: .zero)) == .cut(method: "POST", path: "/v2/publish/…", after: .zero))
+        let published = HTTP.Server.Event.answered(method: "POST", path: "/v2/publish/https://example.com/hooks/hidden", status: 200, after: .zero)
+        #expect(Delivery.Server.Served.redaction.redacted(published) == .answered(method: "POST", path: "/v2/publish/<redacted>", status: 200, after: .zero))
         let read = HTTP.Server.Event.answered(method: "GET", path: "/v2/messages/msg_1", status: 200, after: .zero)
-        #expect(Delivery.Server.Served.logged(read) == read)
+        #expect(Delivery.Server.Served.redaction.redacted(read) == read)
     }
 
     @Test
     func `without a database address there is no PostgreSQL configuration`() throws {
         #expect(try Delivery.Server.Command.configuration(given: nil, environment: [nil, ""]) == nil)
-        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [nil, "postgres://user@db.example/delivery"]) != nil)
+        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [nil, "postgres://user@db.example/delivery"])?.tls.mode == .required)
+        #expect(try Delivery.Server.Command.configuration(given: "postgres://user@db.example/delivery", environment: [])?.tls.mode == .disabled)
+        #expect(throws: Delivery.Server.Failure.unreadable("--database")) { try Delivery.Server.Command.configuration(given: "", environment: []) }
     }
 }

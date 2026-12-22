@@ -10,6 +10,7 @@ import HTTP_Client_Public
 import HTTP_Server
 import HTTP_Server_Hummingbird
 import IETF_RFC_3986
+import IETF_RFC_791
 import ISO_9075_Call_Level_Interface
 import ISO_9945_Kernel_Time
 import Path
@@ -18,14 +19,15 @@ import PostgreSQL_SQL
 import SQL
 import SQLite
 import SQLite_SQL
+import Secret
 import Time
 
 extension Delivery.Server {
     public struct Command: Swift.Sendable {
         var database: Swift.String?
-        var local: Swift.String?
-        var bind: Swift.String = "127.0.0.1"
-        var port: Swift.String = "8080"
+        var local: Path::Path?
+        var bind: IETF.RFC.`3986`.URI.Host = .ipv4(.loopback)
+        var port: IETF.RFC.`3986`.URI.Port = 8080
 
         public init() {}
     }
@@ -37,8 +39,6 @@ extension Delivery.Server.Command {
     public static let addon = "POSTGRESQL_ADDON_URI"
 
     public static let secret = "DELIVERY_ACCOUNTS_SECRET"
-
-    public static let extra = "DELIVERY_FLAGS"
 }
 
 extension Delivery.Server.Command: Command::Command.`Protocol` {
@@ -78,31 +78,35 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
                 name: .long(.literal("local")),
                 placeholder: "file",
                 help: .init(abstract: "The SQLite file to keep everything in when no database address is given (default: in memory).")
-            )
-            Command::Command.Option(\.bind, name: .long(.literal("bind")), placeholder: "address", help: .init(abstract: "The address to listen on (default: 127.0.0.1)."))
-            Command::Command.Option(\.port, name: .long(.literal("port")), placeholder: "port", help: .init(abstract: "The port to listen on (default: PORT, else 8080)."), environment: "PORT")
+            ) { text throws(Command::Command.Error) in
+                do throws(Path::Path.Error) { return try Path::Path(validating: text) } catch { throw .validationFailed(reason: "\(text) is not a path") }
+            }
+            Command::Command.Option(
+                \.bind,
+                name: .long(.literal("bind")),
+                placeholder: "address",
+                help: .init(abstract: "The address to listen on (default: 127.0.0.1).")
+            ) { text throws(Command::Command.Error) in
+                do throws(IETF.RFC.`3986`.URI.Host.Error) { return try .init(text) } catch { throw .validationFailed(reason: "\(text) is not a host") }
+            }
+            Command::Command.Option(
+                \.port,
+                name: .long(.literal("port")),
+                placeholder: "port",
+                help: .init(abstract: "The port to listen on (default: PORT, else 8080)."),
+                environment: "PORT"
+            ) { text throws(Command::Command.Error) in
+                guard let port = Swift.UInt16(text) else { throw .validationFailed(reason: "\(text) is not a port") }
+                return .init(port)
+            }
         }
     }
 
     public mutating func run() async throws(Failure) {
-        let port = port.isEmpty ? "8080" : port
-        guard let number = Swift.Int(port), let bound = Swift.UInt16(exactly: number) else { throw .unreadable("--port \(port)") }
-        let host: IETF.RFC.`3986`.URI.Host
-        do throws(IETF.RFC.`3986`.URI.Host.Error) {
-            host = try IETF.RFC.`3986`.URI.Host(bind)
-        } catch {
-            throw .unreadable("--bind \(bind)")
-        }
-        let secret = Self.set(Self.secret)
-        let configuration: PostgreSQL.Configuration?
-        do throws(PostgreSQL.Configuration.Error) {
-            configuration = try Self.configuration(given: database, environment: [Environment.read(Self.variable), Environment.read(Self.addon)])
-        } catch {
-            throw .unreadable(database == nil ? "\(Self.variable) or \(Self.addon)" : "--database")
-        }
+        let secret = Environment.Name(rawValue: Self.secret).flatMap { Environment.read.nonempty($0) }
         let served: Delivery.Server.Served
         var logging: SQL.Observation.Subscription?
-        if let configuration {
+        if let configuration = try Self.configuration(given: database, environment: [Environment.read(Self.variable), Environment.read(Self.addon)]) {
             guard let secret else { throw .missing(Self.secret) }
             let database: PostgreSQL.Database
             do throws(PostgreSQL.Error) {
@@ -110,36 +114,27 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             } catch {
                 throw .unserved("the database could not be opened: \(error.kind)")
             }
-            logging = database.log(over: PostgreSQL.Database.Bound()) { line in Self.note(line) }
+            logging = database.log(over: PostgreSQL.Database.Bound()) { line in print(line) }
             served = try await Self.served(over: database, secret: secret)
         } else {
-            let database = try Self.sqlite(local)
+            let database: SQLite.Database
+            do throws(SQLite.Error) {
+                database = try SQLite.Database(path: local)
+            } catch {
+                throw .unserved("the SQLite database could not be opened: \(error)")
+            }
             served = try await Self.served(over: database, secret: secret ?? "")
-            Self.note("delivery-server: no database address, so everything is kept in SQLite (\(local ?? "in memory, lost when the process ends"))")
-            if secret == nil { Self.note("delivery-server: \(Self.secret) is not set, so every request under /accounts/ is refused") }
+            print("delivery-server: no database address, so everything is kept in SQLite (\(local.map { "\($0)" } ?? "in memory, lost when the process ends"))")
+            if secret == nil { print("delivery-server: \(Self.secret) is not set, so every request under /accounts/ is refused") }
         }
-        let bind = bind
-        let failure = await withTaskGroup(of: Failure?.self) { group in
-            group.addTask {
-                do throws(HTTP.Server.Responder.Error) {
-                    try await served.responder.serve(host: host, port: IETF.RFC.`3986`.URI.Port(bound))
-                    return nil
-                } catch .unbound(_, _, let reason) {
-                    return .unserved("delivery-server could not run on \(bind) port \(number): \(reason). If another server holds that port, stop it or pass --port <port>.")
-                } catch {
-                    return .unserved("delivery-server stopped: \(error)")
-                }
-            }
-            group.addTask {
-                await served.work(on: Swift.ContinuousClock())
-                return nil
-            }
-            let first = await group.next().flatMap { $0 }
-            group.cancelAll()
-            return first
+        defer { logging?.cancel() }
+        do throws(HTTP.Server.Responder.Error) {
+            try await served.responder.serve(host: bind, port: port, beside: [{ await served.work(on: Swift.ContinuousClock()) }])
+        } catch .unbound(let host, let port, let reason) {
+            throw .unserved("delivery-server could not run on \(host) port \(port): \(reason). If another server holds that port, stop it or pass --port <port>.")
+        } catch {
+            throw .unserved("delivery-server stopped: \(error)")
         }
-        logging?.cancel()
-        if let failure { throw failure }
     }
 }
 
@@ -147,7 +142,7 @@ extension Delivery.Server.Command {
     static func served(over database: some ISO.`9075`.Database, secret: Swift.String) async throws(Failure) -> Delivery.Server.Served {
         try await Delivery.Server.Served(
             database: database,
-            secret: secret,
+            secret: Secret.Token(secret),
             client: HTTP.Client.Public(
                 connect: { .network(at: $0, limit: 65_536, timeout: .seconds(30)) },
                 resolver: DNS.Resolver.System(),
@@ -156,53 +151,21 @@ extension Delivery.Server.Command {
                 media: []
             ),
             now: { Time.Instant(secondsSinceUnixEpoch: Time.Instant.realtime().seconds) },
-            make: { () throws(Delivery.Refusal) in try Delivery.Server.Secret.text() },
-            name: { () throws(Delivery.Refusal) in try Delivery.Server.Secret.name() }
+            make: {
+                var generator = Swift.SystemRandomNumberGenerator()
+                return Secret.Token(Secret(using: &generator).encoded)
+            },
+            name: { .random() }
         )
     }
 
-    static func sqlite(_ local: Swift.String?) throws(Failure) -> SQLite.Database {
-        var file: Path::Path?
-        if let local {
-            do throws(Path::Path.Error) {
-                file = try Path::Path(validating: local)
-            } catch {
-                throw .unreadable("--local \(local)")
-            }
-        }
-        do throws(SQLite.Error) {
-            if let file { return try SQLite.Database(path: file) }
-            return try SQLite.Database()
+    static func configuration(given: Swift.String?, environment: [Swift.String?]) throws(Failure) -> PostgreSQL.Configuration? {
+        do throws(PostgreSQL.Configuration.Error) {
+            if let given { return try PostgreSQL.Configuration.first(of: [given]).configuration }
+            return try PostgreSQL.Configuration.first(of: environment, defaultMode: .required).configuration
         } catch {
-            throw .unserved("the SQLite database could not be opened: \(error)")
+            if given == nil, error == .noAddress { return nil }
+            throw .unreadable(given == nil ? "\(Self.variable) or \(Self.addon)" : "--database")
         }
-    }
-
-    static func configuration(given: Swift.String?, environment: [Swift.String?]) throws(PostgreSQL.Configuration.Error) -> PostgreSQL.Configuration? {
-        if let given { return try PostgreSQL.Configuration(Self.uri(given)) }
-        for address in environment {
-            if let address, !address.isEmpty { return try PostgreSQL.Configuration(Self.uri(address), defaultMode: .required) }
-        }
-        return nil
-    }
-
-    static func uri(_ text: Swift.String) throws(PostgreSQL.Configuration.Error) -> IETF.RFC.`3986`.URI {
-        do throws(IETF.RFC.`3986`.Error) {
-            return try IETF.RFC.`3986`.URI(text)
-        } catch {
-            throw .invalidURI(error)
-        }
-    }
-
-    static func set(_ name: Swift.String) -> Swift.String? {
-        Environment.read(name).flatMap { $0.isEmpty ? nil : $0 }
-    }
-
-    static func note(_ line: Swift.String) {
-        print(line)
-    }
-
-    public static var arguments: [Swift.String] {
-        Swift.Array(Swift.CommandLine.arguments.dropFirst()) + (Environment.read(Self.extra) ?? "").split(whereSeparator: \.isWhitespace).map(Swift.String.init)
     }
 }

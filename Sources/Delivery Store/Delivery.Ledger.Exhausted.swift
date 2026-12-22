@@ -1,3 +1,4 @@
+import Cardinal
 import Delivery
 import Delivery_SQL
 import ISO_9075_Call_Level_Interface
@@ -12,17 +13,12 @@ extension Delivery.Ledger {
 }
 
 extension Delivery.Ledger.Exhausted: SQL.Transaction {
-    func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Swift.Bool {
-        let start = Delivery.Ledger.seconds(moment) / Delivery.Ledger.day * Delivery.Ledger.day
-        let account = Delivery.Account.Record.all.of(owner)
+    func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(ISO.`9075`.Error) -> Swift.Bool {
+        guard let allowance = try Delivery.Account.Record.all.of(owner).held().fetch.one(connection)?.allowance else { return false }
+        let day = Swift.Int64(Time.Conversion.Seconds.day)
+        let start = Time.Instant(secondsSinceUnixEpoch: moment.seconds / day * day)
         let messages = Delivery.Message.Record.all.of(owner)
-        let used = Delivery.Attempt.Record.all.made(from: start, to: start + Delivery.Ledger.day).of(messages.select { $0.id })
-        return try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            try account.held().execute(connection)
-            return
-                try account
-                .where { $0.allowance.isNot(nil) && ($0.allowance ?? 0) <= used.count() + messages.open().count() }
-                .fetch.exists(connection)
-        }
+        let used = try Delivery.Attempt.Record.all.made(from: start, to: start.advanced(by: .seconds(day))).of(messages.select { $0.id }).fetch.count(connection)
+        return try used + messages.open().fetch.count(connection) >= allowance
     }
 }

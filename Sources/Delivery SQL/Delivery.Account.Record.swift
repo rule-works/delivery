@@ -1,24 +1,28 @@
-package import Cardinal
+public import Cardinal
 public import Delivery
+public import NIST_FIPS_180_4
 public import SQL
 import SQL_Macros
+package import Secret
+public import Time
 
 extension Delivery.Account {
     @Table("accounts")
     public struct Record: SQL::SQL.Table, Swift.Equatable, Swift.Sendable {
         public let owner: Swift.String
-        public let token: Swift.String
+        public let token: NIST.FIPS.`180`.`4`.Digest
         public let current: Swift.String
         public let next: Swift.String
-        public let allowance: Swift.Int?
-        public let opened: Swift.Int
+        public let allowance: Cardinal?
+        @Column(as: Time.Instant.Offset<Time.Epoch.Unix, Time.Second>.self)
+        public let opened: Time.Instant
 
-        package init(owner: Delivery.Owner, token: Swift.String, signing: Delivery.Account.Signing, allowance: Cardinal?, opened: Swift.Int) {
+        package init(owner: Delivery.Owner, credentials: Delivery.Account.Credentials, allowance: Cardinal?, opened: Time.Instant) {
             self.owner = owner.name
-            self.token = token
-            self.current = signing.current
-            self.next = signing.next
-            self.allowance = allowance.map(Swift.Int.init(clamping:))
+            self.token = credentials.token.digest
+            self.current = credentials.signing.current
+            self.next = credentials.signing.next
+            self.allowance = allowance
             self.opened = opened
         }
     }
@@ -26,7 +30,7 @@ extension Delivery.Account {
 
 extension Delivery.Account {
     package init(_ record: Record) {
-        self.init(owner: .init(record.owner), signing: .init(current: record.current, next: record.next), allowance: record.allowance.map { Cardinal(Swift.UInt(clamping: $0)) })
+        self.init(owner: .init(record.owner), signing: .init(current: record.current, next: record.next), allowance: record.allowance)
     }
 }
 
@@ -35,19 +39,15 @@ extension SQL.Where where From == Delivery.Account.Record {
         self.where { $0.owner.eq(owner.name) }
     }
 
-    package func holding(_ token: Swift.String) -> Self {
-        self.where { $0.token.eq(token) }
-    }
-
-    package func held() -> SQL.UpdateOf<From> {
-        update { $0.token = $0.token }
+    package func holding(_ token: Secret.Token) -> Self {
+        self.where { $0.token.eq(token.digest) }
     }
 
     package func limit(to allowance: Cardinal?) -> SQL.UpdateOf<From> {
-        update { $0.allowance = #bind(allowance.map(Swift.Int.init(clamping:))) }
+        update { $0.allowance = #bind(allowance) }
     }
 
-    package func renew(_ token: Swift.String) -> SQL.UpdateOf<From> {
-        update { $0.token = #bind(token) }
+    package func renew(_ token: Secret.Token) -> SQL.UpdateOf<From> {
+        update { $0.token = #bind(token.digest) }
     }
 }

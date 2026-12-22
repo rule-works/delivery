@@ -8,7 +8,7 @@ extension Delivery.Admission {
         self.init(
             holder: { input throws(Delivery.Refusal) in
                 let found = try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    try Delivery.Account.Record.all.holding(Delivery.Ledger.digest(of: input.token)).fetch.one(connection)
+                    try Delivery.Account.Record.all.holding(input.token).fetch.one(connection)
                 }
                 guard let found else { throw .notFound }
                 return Delivery.Account(found)

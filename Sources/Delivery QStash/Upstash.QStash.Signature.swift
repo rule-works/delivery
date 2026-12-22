@@ -1,6 +1,6 @@
 public import Delivery
 import IETF_RFC_3986
-import IETF_RFC_9110
+public import IETF_RFC_9110
 public import Time
 public import Upstash
 public import Upstash_QStash
@@ -10,7 +10,7 @@ extension Upstash.QStash.Signature {
         for leased: Delivery.Message.Leased,
         key: Upstash.QStash.Signature.Key,
         moment: Time.Instant
-    ) -> [Delivery.Header]? {
+    ) -> IETF.RFC.`9110`.Message.Headers? {
         let message = leased.message
         let claims = Upstash.QStash.Signature.Claims(
             destination: message.destination.uri.value,
@@ -20,9 +20,9 @@ extension Upstash.QStash.Signature {
         )
         guard let signature = Upstash.QStash.Signature(claims, key: key) else { return nil }
         return [
-            Delivery.Header(name: Upstash.QStash.Header.signature.description, value: signature.token),
-            Delivery.Header(name: Upstash.QStash.Header.messageID.description, value: message.id.text),
-            Delivery.Header(name: Upstash.QStash.Header.retried.description, value: "\(leased.number.subtract.saturating(1))"),
+            IETF.RFC.`9110`.Field(name: Upstash.QStash.Header.signature, value: .init(unchecked: signature.token)),
+            IETF.RFC.`9110`.Field(name: Upstash.QStash.Header.messageID, value: .init(unchecked: message.id.text)),
+            IETF.RFC.`9110`.Field(name: Upstash.QStash.Header.retried, value: .init(unchecked: "\(leased.number.subtract.saturating(1))")),
         ]
     }
 }
@@ -31,7 +31,7 @@ extension Upstash.QStash.Signature {
     public static func signing(
         over admission: Delivery.Admission,
         now: @escaping @Sendable () -> Time.Instant
-    ) -> @Sendable (Delivery.Message.Leased) async -> [Delivery.Header]? {
+    ) -> @Sendable (Delivery.Message.Leased) async -> IETF.RFC.`9110`.Message.Headers? {
         { leased in
             do throws(Delivery.Refusal) {
                 let account = try await admission.account(owner: leased.owner)

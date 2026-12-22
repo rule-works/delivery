@@ -9,6 +9,7 @@ import HTTP_Router_Interface
 import IETF_RFC_9110
 import SQLite
 import SQLite_SQL
+import Secret
 import Synchronization
 import Testing
 import Time
@@ -28,14 +29,14 @@ import Time
 
     static func side() async throws -> Side {
         let database = try SQLite.Database()
-        try await Delivery.Store(database).install()
+        try await Delivery.Store.install(Delivery.Store(database))
         let now: @Sendable () -> Time.Instant = { moment }
         let made = Atomic<Int>(0)
         let accounts = Delivery.Accounts(
             database,
             now: now,
             secret: {
-                "made_\(made.add(1, ordering: .sequentiallyConsistent).newValue)"
+                .init("made_\(made.add(1, ordering: .sequentiallyConsistent).newValue)")
             }
         )
         return Side(
@@ -46,7 +47,7 @@ import Time
     }
 
     static func client(of accounts: Delivery.Accounts, bearer: Swift.String? = secret, secret: Swift.String = secret) -> Delivery.Accounts {
-        let answer = Delivery.Accounts.answer(over: accounts, secret: secret)
+        let answer = Delivery.Accounts.answer(over: accounts, secret: .init(secret))
         return Delivery.Accounts(sending: { (request: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
             var request = request
             if let bearer {
@@ -117,10 +118,11 @@ import Time
 
     @Test func `a call without the shared secret is refused with 401, and nothing is opened`() async throws {
         let side = try await Self.side()
-        let answer = Delivery.Accounts.answer(over: side.accounts, secret: Self.secret)
+        let answer = Delivery.Accounts.answer(over: side.accounts, secret: .init(Self.secret))
         var request = HTTP.Router.Request(method: .post, target: try HTTP.Target("/accounts/acct_1"))
         let bare = await answer(request)
         #expect(bare.status == .unauthorized)
+        #expect(bare.headers[.contentType].map(\.description) == ["application/json"])
         #expect(bare.content == Swift.Array(#"{"error":"unauthorized"}"#.utf8).map { Byte(bitPattern: $0) })
         request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer sharee")))
         #expect(await answer(request).status == .unauthorized)

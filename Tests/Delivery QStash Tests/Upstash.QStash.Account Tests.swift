@@ -17,6 +17,7 @@ import IETF_RFC_9110_Additional_Status_Codes
 import IP_Address
 import SQLite
 import SQLite_SQL
+import Secret
 import Synchronization
 import Testing
 import Time
@@ -60,12 +61,12 @@ import Upstash_QStash
 
     static func service(status: IETF.RFC.`9110`.Status = .ok) async throws -> Service {
         let database = try SQLite.Database()
-        try await Delivery.Store(database).install()
+        try await Delivery.Store.install(Delivery.Store(database))
         let now: @Sendable () -> Time.Instant = { moment }
         let secrets = Atomic<Int>(0)
         let names = Atomic<Int>(0)
         let accounts = Delivery.Accounts(database, now: now) {
-            "secret_\(secrets.add(1, ordering: .sequentiallyConsistent).newValue)"
+            .init("secret_\(secrets.add(1, ordering: .sequentiallyConsistent).newValue)")
         }
         let admission = Delivery.Admission(database)
         let serve = Upstash.QStash.API.answer(
@@ -104,12 +105,23 @@ import Upstash_QStash
         #expect(try await service.dispatch.pass(limit: 10).isEmpty)
     }
 
+    @Test func `a request whose account cannot be looked up is answered 503, not 401`() async throws {
+        let answer = Upstash.QStash.API.answer(
+            over: Delivery.Admission(holder: { _ throws(Delivery.Refusal) in throw .unavailable }, account: { _ throws(Delivery.Refusal) in throw .unavailable }),
+            messages: { _ in `Upstash.QStash.Messages Tests`.unavailable },
+            now: { Self.moment }
+        )
+        let response = await answer(try Self.publish(token: "secret_1"))
+        #expect(response.status == .serviceUnavailable)
+        #expect(response.content == Self.bytes(#"{"error":"the service is not available"}"#))
+    }
+
     @Test func `a publish with an account's token is sent signed with that account's current key, and counts as one attempt`() async throws {
         let service = try await Self.service()
         let first = try await service.accounts.open(owner: .init("acct_1"), allowance: nil)
         let second = try await service.accounts.open(owner: .init("acct_2"), allowance: nil)
         #expect(first.token != second.token)
-        #expect(await service.serve(try Self.publish(token: second.token)).status == .ok)
+        #expect(await service.serve(try Self.publish(token: second.token.text)).status == .ok)
         #expect(try await service.dispatch.pass(limit: 10).count == 1)
         let request = try #require(service.sent.requests.withLock { $0.first })
         let claims = Upstash.QStash.Signature.Claims(destination: "https://example.com/hook?a=b", body: Self.bytes("hello"), moment: Self.moment.seconds, id: "msg_1.1")
@@ -120,7 +132,7 @@ import Upstash_QStash
         #expect(try await service.accounts.usage(owner: .init("acct_1"), from: day, to: day + .seconds(86_400)) == Delivery.Usage(attempts: 0))
         let keys = try await Upstash.QStash.API(sending: { request in
             var request = request
-            request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer \(second.token)")))
+            request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer \(second.token.text)")))
             return await service.serve(request)
         }).keys.get()
         #expect(keys == Upstash.QStash.Signature.Keys(current: .init(rawValue: second.signing.current), next: .init(rawValue: second.signing.next)))
@@ -129,7 +141,7 @@ import Upstash_QStash
     @Test func `the headers of a publish that carry a credential reach the destination only as an Upstash-Forward field, and never the token or a cookie`() async throws {
         let service = try await Self.service()
         let account = try await service.accounts.open(owner: .init("acct_1"), allowance: nil)
-        var request = try Self.publish(token: account.token)
+        var request = try Self.publish(token: account.token.text)
         request.headers.append(HTTP.Field(name: .init(unchecked: "Cookie"), value: .init(unchecked: "session=abc")))
         request.headers.append(HTTP.Field(name: .init(unchecked: "Proxy-Authorization"), value: .init(unchecked: "Basic eDp5")))
         request.headers.append(HTTP.Field(name: .init(unchecked: "Upstash-Forward-Authorization"), value: .init(unchecked: "Bearer theirs")))
@@ -140,15 +152,15 @@ import Upstash_QStash
         #expect(field("Authorization") == ["Bearer theirs"])
         #expect(field("Cookie").isEmpty)
         #expect(field("Proxy-Authorization").isEmpty)
-        #expect(!sent.headers.map { $0.value.description }.contains { $0.contains(account.token) })
+        #expect(!sent.headers.map { $0.value.description }.contains { $0.contains(account.token.text) })
     }
 
     @Test func `an account that used its allowance for the day is refused with 429`() async throws {
         let service = try await Self.service()
         let credentials = try await service.accounts.open(owner: .init("acct_1"), allowance: 1)
-        #expect(await service.serve(try Self.publish(token: credentials.token)).status == .ok)
+        #expect(await service.serve(try Self.publish(token: credentials.token.text)).status == .ok)
         #expect(try await service.dispatch.pass(limit: 10).count == 1)
-        let response = await service.serve(try Self.publish(token: credentials.token))
+        let response = await service.serve(try Self.publish(token: credentials.token.text))
         #expect(response.status == .tooManyRequests)
         #expect(response.content == Self.bytes(#"{"error":"the daily message limit is reached"}"#))
     }
@@ -156,11 +168,11 @@ import Upstash_QStash
     @Test func `messages still waiting count against the allowance, so a burst before the first attempt is refused at it`() async throws {
         let service = try await Self.service(status: .internalServerError)
         let credentials = try await service.accounts.open(owner: .init("acct_1"), allowance: 2)
-        #expect(await service.serve(try Self.publish(token: credentials.token)).status == .ok)
-        #expect(await service.serve(try Self.publish(token: credentials.token)).status == .ok)
-        #expect(await service.serve(try Self.publish(token: credentials.token)).status == .tooManyRequests)
+        #expect(await service.serve(try Self.publish(token: credentials.token.text)).status == .ok)
+        #expect(await service.serve(try Self.publish(token: credentials.token.text)).status == .ok)
+        #expect(await service.serve(try Self.publish(token: credentials.token.text)).status == .tooManyRequests)
         #expect(try await service.dispatch.pass(limit: 10).count == 2)
-        #expect(await service.serve(try Self.publish(token: credentials.token)).status == .tooManyRequests)
+        #expect(await service.serve(try Self.publish(token: credentials.token.text)).status == .tooManyRequests)
     }
 
     @Test func `a renewed token replaces the old one, and the signing keys stay`() async throws {
@@ -169,8 +181,8 @@ import Upstash_QStash
         let renewed = try await service.accounts.renew(owner: .init("acct_1"))
         #expect(renewed.token != opened.token)
         #expect(renewed.signing == opened.signing)
-        #expect(await service.serve(try Self.publish(token: opened.token)).status == .unauthorized)
-        #expect(await service.serve(try Self.publish(token: renewed.token)).status == .ok)
+        #expect(await service.serve(try Self.publish(token: opened.token.text)).status == .unauthorized)
+        #expect(await service.serve(try Self.publish(token: renewed.token.text)).status == .ok)
         await #expect(throws: Delivery.Refusal.unreadable("the account exists")) { try await service.accounts.open(owner: .init("acct_1"), allowance: nil) }
         await #expect(throws: Delivery.Refusal.notFound) { try await service.accounts.renew(owner: .init("acct_9")) }
     }

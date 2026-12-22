@@ -17,7 +17,7 @@ TABLE "messages"
   "destination" TEXT NOT NULL
   "method" TEXT NOT NULL
   "headers" TEXT NOT NULL
-  "body" TEXT NOT NULL
+  "body" BLOB NOT NULL
   "due" INT NOT NULL
   "attempts" INT NOT NULL
   "accepted" INT NOT NULL

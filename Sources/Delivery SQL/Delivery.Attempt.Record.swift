@@ -1,27 +1,30 @@
-import Cardinal
+public import Cardinal
 public import Delivery
+import IETF_RFC_9110
 public import SQL
 import SQL_Macros
-import Time
+public import Time
 
 extension Delivery.Attempt {
     @Table("attempts")
     public struct Record: SQL::SQL.Table, Swift.Equatable, Swift.Sendable {
         public let message: Swift.String
-        public let number: Swift.Int
-        public let at: Swift.Int
+        public let number: Cardinal
+        @Column(as: Time.Instant.Offset<Time.Epoch.Unix, Time.Second>.self)
+        public let at: Time.Instant
         public let status: Swift.Int?
-        public let next: Swift.Int?
+        @Column(as: Time.Instant.Offset<Time.Epoch.Unix, Time.Second>?.self)
+        public let next: Time.Instant?
 
         package init(_ attempt: Delivery.Attempt) {
             message = attempt.message.text
-            number = Swift.Int(clamping: attempt.number)
-            at = Swift.Int(attempt.at.seconds)
+            number = attempt.number
+            at = attempt.at
             switch attempt.outcome {
-            case .answered(let status): self.status = status
+            case .answered(let status): self.status = status.code
             case .unreachable: status = nil
             }
-            next = attempt.next.map { Swift.Int($0.seconds) }
+            next = attempt.next
         }
     }
 }
@@ -30,10 +33,10 @@ extension Delivery.Attempt {
     package init(_ record: Record) {
         self.init(
             message: .init(record.message),
-            number: Cardinal(Swift.UInt(clamping: record.number)),
-            at: .init(secondsSinceUnixEpoch: Swift.Int64(record.at)),
-            outcome: record.status.map { .answered(status: $0) } ?? .unreachable,
-            next: record.next.map { .init(secondsSinceUnixEpoch: Swift.Int64($0)) }
+            number: record.number,
+            at: record.at,
+            outcome: record.status.map { .answered(status: .init($0)) } ?? .unreachable,
+            next: record.next
         )
     }
 }
@@ -51,8 +54,8 @@ extension SQL.Where where From == Delivery.Attempt.Record {
         self.where { $0.message.in(messages) }
     }
 
-    package func made(from start: Swift.Int, to end: Swift.Int) -> Self {
-        self.where { $0.at >= start && $0.at < end }
+    package func made(from start: Time.Instant, to end: Time.Instant) -> Self {
+        self.where { $0.at >= Delivery.Stamp(start) && $0.at < Delivery.Stamp(end) }
     }
 }
 
@@ -65,14 +68,8 @@ extension Delivery.Attempt.Record {
                 .select { ($0.id, #bind(record.number), #bind(record.at), #bind(record.status), #bind(record.next)) }
         }
     }
-}
 
-extension Delivery.Attempt.Record {
     package static func history(of messages: some SQL.Statement<Swift.String>) -> SQL.SelectOf<Self> {
         Self.all.of(messages).order { ($0.message, $0.number) }
-    }
-
-    package static func history(of messages: some SQL.Statement<Swift.String>, limit: Swift.Int) -> SQL.SelectOf<Self> {
-        history(of: messages).limit(limit)
     }
 }

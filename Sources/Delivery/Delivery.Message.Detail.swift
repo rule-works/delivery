@@ -6,7 +6,7 @@ extension Delivery.Message {
 
         public init(message: Delivery.Message, attempts: [Delivery.Attempt]) {
             self.message = message
-            self.attempts = attempts.sorted { $0.number < $1.number }
+            self.attempts = attempts
             self.standing = Delivery.Message.Standing(of: message, after: attempts)
         }
     }

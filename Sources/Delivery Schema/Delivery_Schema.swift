@@ -14,6 +14,9 @@ extension Delivery_Schema {
                 _ = try connection.execute(statement.query)
             }
         }
+        migrator.register("Delivery 2") { (connection: borrowing Database.Connection) throws(ISO.`9075`.Error) in
+            try Delivery_Schema.Version2.up(connection)
+        }
         return migrator
     }
 }

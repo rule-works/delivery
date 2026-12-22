@@ -2,26 +2,21 @@ public import Delivery
 import Delivery_SQL
 public import ISO_9075_Call_Level_Interface
 import SQL
+public import Secret
 public import Time
 
 extension Delivery.Accounts {
     public init(
         _ database: some ISO.`9075`.Database,
         now: @escaping @Sendable () -> Time.Instant,
-        secret: @escaping @Sendable () throws(Delivery.Refusal) -> Swift.String
+        secret: @escaping @Sendable () throws(Delivery.Refusal) -> Secret.Token
     ) {
         self.init(
             open: { input throws(Delivery.Refusal) in
                 let moment = now()
-                let credentials = Delivery.Account.Credentials(token: try secret(), signing: .init(current: try secret(), next: try secret()))
-                guard !input.owner.name.isEmpty, !credentials.token.isEmpty else { throw .unreadable("an account has an owner and a token") }
-                let record = Delivery.Account.Record(
-                    owner: input.owner,
-                    token: Delivery.Ledger.digest(of: credentials.token),
-                    signing: credentials.signing,
-                    allowance: input.allowance,
-                    opened: Delivery.Ledger.seconds(moment)
-                )
+                let credentials = Delivery.Account.Credentials(token: try secret(), signing: .init(current: try secret().text, next: try secret().text))
+                guard !input.owner.name.isEmpty, !credentials.token.text.isEmpty else { throw .unreadable("an account has an owner and a token") }
+                let record = Delivery.Account.Record(owner: input.owner, credentials: credentials, allowance: input.allowance, opened: moment)
                 let opened = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
                     try Delivery.Account.Record.insert {
                         record
@@ -34,9 +29,9 @@ extension Delivery.Accounts {
             },
             renew: { input throws(Delivery.Refusal) in
                 let token = try secret()
-                guard !token.isEmpty else { throw .unreadable("an account has an owner and a token") }
+                guard !token.text.isEmpty else { throw .unreadable("an account has an owner and a token") }
                 let renewed = try await database.write(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    try Delivery.Account.Record.all.of(input.owner).renew(Delivery.Ledger.digest(of: token)).returning { $0 }.fetch.one(connection)
+                    try Delivery.Account.Record.all.of(input.owner).renew(token).returning { $0 }.fetch.one(connection)
                 }
                 guard let renewed else { throw .notFound }
                 return .init(token: token, signing: Delivery.Account(renewed).signing)
@@ -49,10 +44,8 @@ extension Delivery.Accounts {
                 return .init(allowance: input.allowance)
             },
             usage: { input throws(Delivery.Refusal) in
-                let start = Delivery.Ledger.seconds(input.from)
-                let end = Delivery.Ledger.seconds(input.to)
                 let attempts = try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    try Delivery.Attempt.Record.all.made(from: start, to: end)
+                    try Delivery.Attempt.Record.all.made(from: input.from, to: input.to)
                         .of(Delivery.Message.Record.all.of(input.owner).select { $0.id })
                         .fetch.count(connection)
                 }

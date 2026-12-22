@@ -42,7 +42,7 @@ import Upstash_QStash
 
     static func database() async throws -> SQLite.Database {
         let database = try SQLite.Database()
-        try await Delivery.Store(database).install()
+        try await Delivery.Store.install(Delivery.Store(database))
         return database
     }
 
@@ -62,7 +62,7 @@ import Upstash_QStash
         #expect(message.method == .post)
         #expect(message.limit == 4)
         #expect(message.due == Time.Instant(secondsSinceUnixEpoch: 1060))
-        #expect(message.headers == [.init(name: "Content-Type", value: "application/json"), .init(name: "X-Customer", value: "c1")])
+        #expect(message.headers == [Self.field("Content-Type", "application/json"), Self.field("X-Customer", "c1")])
         #expect(message.body == Self.bytes(#"{"hello":"world"}"#))
     }
 
@@ -84,6 +84,28 @@ import Upstash_QStash
             #expect(response.status == .badRequest)
             #expect(response.content == Self.bytes(#"{"error":"\#(name) is not served"}"#))
         }
+        await #expect(throws: Delivery.Refusal.notFound) { try await messages.message(id: .init("msg_1")) }
+    }
+
+    @Test func `a method that is not served is refused, and one that is served is the message's`() async throws {
+        let (messages, serve) = Self.service(on: try await Self.database())
+        for method in ["CONNECT", "FOO"] {
+            var request = try Self.publish("/v2/publish/https://example.com/hook")
+            request.headers.remove(.init(unchecked: "Upstash-Method"))
+            request.headers.append(Self.field("Upstash-Method", method))
+            #expect(await serve(request).content == Self.bytes(#"{"error":"the method \#(method) is not served"}"#))
+        }
+        await #expect(throws: Delivery.Refusal.notFound) { try await messages.message(id: .init("msg_1")) }
+        var request = try Self.publish("/v2/publish/https://example.com/hook")
+        request.headers.remove(.init(unchecked: "Upstash-Method"))
+        request.headers.append(Self.field("Upstash-Method", "PATCH"))
+        #expect(await serve(request).status == .ok)
+        #expect(try await messages.message(id: .init("msg_1")).message.method == .patch)
+    }
+
+    @Test func `a forwarded header that is no field is refused, and nothing is kept`() async throws {
+        let (messages, serve) = Self.service(on: try await Self.database())
+        #expect(await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Forward-Bad Name", "x")])).status == .badRequest)
         await #expect(throws: Delivery.Refusal.notFound) { try await messages.message(id: .init("msg_1")) }
     }
 
@@ -159,9 +181,9 @@ import Upstash_QStash
         let claims = Upstash.QStash.Signature.Claims(destination: address, body: Self.bytes("hello"), moment: 1000, id: "msg_1.1")
         #expect(
             headers == [
-                Delivery.Header(name: "Upstash-Signature", value: try #require(Upstash.QStash.Signature(claims, key: "sig_current")).token),
-                Delivery.Header(name: "Upstash-Message-Id", value: "msg_1"),
-                Delivery.Header(name: "Upstash-Retried", value: "0"),
+                Self.field("Upstash-Signature", try #require(Upstash.QStash.Signature(claims, key: "sig_current")).token),
+                Self.field("Upstash-Message-Id", "msg_1"),
+                Self.field("Upstash-Retried", "0"),
             ]
         )
     }

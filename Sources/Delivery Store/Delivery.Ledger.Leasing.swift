@@ -14,15 +14,14 @@ extension Delivery.Ledger {
 
 extension Delivery.Ledger.Leasing: SQL.Transaction {
     func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> [Delivery.Message.Leased] {
-        let now = Delivery.Ledger.seconds(moment)
         let leased = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            let taken = try Delivery.Message.Record.leasing(at: now, until: now + Delivery.Ledger.hold, limit: Swift.Int(clamping: limit))
+            let taken = try Delivery.Message.Record.leasing(at: moment, until: moment.advanced(by: Delivery.Ledger.hold), limit: limit)
                 .returning { $0.id }
                 .fetch.all(connection)
             return try Delivery.Message.Record.numbered(taken).fetch.all(connection, maximum: limit)
         }
         return leased.map { record, number in
-            Delivery.Message.Leased(message: .init(record), owner: .init(record.owner), number: Cardinal(Swift.UInt(clamping: number)))
+            Delivery.Message.Leased(message: .init(record), owner: .init(record.owner), number: number)
         }
     }
 }

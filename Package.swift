@@ -29,9 +29,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-4007", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-6890", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Bearer"]),
@@ -45,8 +43,10 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ip-address", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1035", branch: "main"),
         .package(url: "https://github.com/rule-codes/domain-name-system", branch: "main"),
-        .package(url: "https://github.com/rule-codes/sql", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-9075", branch: "main"),
+        .package(url: "https://github.com/rule-codes/sql", branch: "main", traits: ["IETF_RFC_3986", "IETF_RFC_9110", "NIST_FIPS_180_4"]),
+        .package(url: "https://github.com/rule-codes/secret", branch: "main", traits: ["JSON"]),
+        .package(url: "https://github.com/rule-codes/throttle", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-9075", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
     ],
@@ -59,11 +59,14 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 4007", package: "ietf-rfc-4007"),
-                .product(name: "IETF RFC 6890", package: "ietf-rfc-6890"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
-                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "HTTP Client Public", package: "http-client"),
+                .product(name: "Secret", package: "secret"),
+                .product(name: "Throttle", package: "throttle"),
             ]
         ),
         .target(
@@ -72,7 +75,6 @@ let package = Package(
                 .target(name: "Delivery"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Time", package: "time"),
-                .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -82,7 +84,8 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Coder", package: "coder"),
-                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Secret", package: "secret"),
+                .product(name: "IETF RFC 9110 Additional Status Codes", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
@@ -100,6 +103,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
+                .product(name: "Secret", package: "secret"),
             ]
         ),
         .target(
@@ -112,7 +116,9 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "Secret", package: "secret"),
             ]
         ),
         .target(
@@ -122,6 +128,8 @@ let package = Package(
                 .product(name: "SQL Macros", package: "sql"),
                 .product(name: "SQL Migrations", package: "sql"),
                 .product(name: "ISO 9075 Call-Level Interface", package: "iso-9075"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
             ],
             exclude: ["Migrations.lock"]
         ),
@@ -132,13 +140,12 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Delivery SQL"),
                 .target(name: "Delivery Schema"),
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
-                .product(name: "Byte", package: "byte"),
                 .product(name: "SQL", package: "sql"),
-                .product(name: "SQL Macros", package: "sql"),
                 .product(name: "SQL Migrations", package: "sql"),
                 .product(name: "ISO 9075 Call-Level Interface", package: "iso-9075"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Secret", package: "secret"),
+                .product(name: "Throttle", package: "throttle"),
             ]
         ),
         .target(
@@ -197,6 +204,8 @@ let package = Package(
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
+                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "Secret", package: "secret"),
             ]
         ),
         .testTarget(
@@ -204,6 +213,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery"),
                 .target(name: "Delivery Dispatch"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "Cardinal", package: "cardinal"),
@@ -233,6 +243,7 @@ let package = Package(
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Secret", package: "secret"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "Byte", package: "byte"),
@@ -247,13 +258,18 @@ let package = Package(
                 .target(name: "Delivery Dispatch"),
                 .product(name: "Time Test Support", package: "time"),
                 .product(name: "Byte Test Support", package: "byte"),
+                .product(name: "SQL", package: "sql"),
+                .product(name: "SQL Macros", package: "sql"),
+                .product(name: "SQL Migrations", package: "sql"),
+                .product(name: "SQL Test Support", package: "sql"),
+                .target(name: "Delivery Schema"),
             ]
         ),
         .testTarget(
             name: "Delivery Tests",
             dependencies: [
                 .target(name: "Delivery"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Throttle", package: "throttle"),
             ]
         ),
         .testTarget(
