@@ -66,3 +66,13 @@ extension Delivery.Attempt.Record {
         }
     }
 }
+
+extension Delivery.Attempt.Record {
+    package static func history(of messages: some SQL.Statement<Swift.String>) -> SQL.SelectOf<Self> {
+        Self.all.of(messages).order { ($0.message, $0.number) }
+    }
+
+    package static func history(of messages: some SQL.Statement<Swift.String>, limit: Swift.Int) -> SQL.SelectOf<Self> {
+        history(of: messages).limit(limit)
+    }
+}

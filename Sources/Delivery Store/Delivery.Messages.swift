@@ -1,3 +1,4 @@
+import Cardinal
 public import Delivery
 import Delivery_SQL
 public import ISO_9075_Call_Level_Interface
@@ -21,7 +22,7 @@ extension Delivery.Messages {
             },
             message: { input throws(Delivery.Refusal) in
                 let detail = try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    try Delivery.Ledger.detail(of: input.id, owner: owner, connection)
+                    try Delivery.Ledger.Detail(id: input.id, owner: owner).run(connection)
                 }
                 guard let detail else { throw .notFound }
                 return detail
@@ -33,7 +34,8 @@ extension Delivery.Messages {
                     guard let cancelled = try message.open().cancel(at: Delivery.Ledger.seconds(moment)).returning({ $0 }).fetch.one(connection) else {
                         return (nil as Delivery.Message.Detail?, try message.fetch.exists(connection))
                     }
-                    let attempts = try Delivery.Attempt.Record.all.of(message.select { $0.id }).order { $0.number }.limit(cancelled.attempts).fetch.all(connection)
+                    let attempts = try Delivery.Attempt.Record.history(of: message.select { $0.id }, limit: cancelled.attempts)
+                        .fetch.all(connection, maximum: Cardinal(Swift.UInt(clamping: cancelled.attempts)))
                     return (Delivery.Message.Detail(message: .init(cancelled), attempts: attempts.map(Delivery.Attempt.init)), true)
                 }
                 guard let cancelled else { throw exists ? .settled : .notFound }
@@ -41,12 +43,11 @@ extension Delivery.Messages {
             },
             failed: { input throws(Delivery.Refusal) in
                 try await database.read(as: Delivery.Refusal.self) { connection throws(ISO.`9075`.Error) in
-                    let newest = Delivery.Message.Record.all.of(owner).failed().order { ($0.latest.desc(), $0.id.desc()) }
-                    let page = newest.limit(Swift.Int(clamping: input.limit)).offset(Swift.Int(clamping: input.skip)).select { $0.id }
-                    let records = try newest.limit(Swift.Int(clamping: input.limit)).offset(Swift.Int(clamping: input.skip)).fetch.all(connection)
-                    let made = try Delivery.Attempt.Record.all.of(page).order { ($0.message, $0.number) }
-                        .limit(Delivery.Message.Record.where { $0.id.in(page) }.select { $0.attempts.sum() } ?? 0)
-                        .fetch.all(connection)
+                    let (limit, skip) = (Swift.Int(clamping: input.limit), Swift.Int(clamping: input.skip))
+                    let page = Delivery.Message.Record.page(of: owner, limit: limit, skip: skip)
+                    let records = try Delivery.Message.Record.failures(of: owner, limit: limit, skip: skip).fetch.all(connection, maximum: input.limit)
+                    let attempted = try Delivery.Message.Record.attempted(page).fetch.one(connection)?.flatMap { $0 } ?? 0
+                    let made = try Delivery.Attempt.Record.history(of: page).fetch.all(connection, maximum: Cardinal(Swift.UInt(clamping: attempted)))
                     let attempts = Swift.Dictionary(grouping: made, by: \.message)
                     return records.map { Delivery.Message.Detail(message: .init($0), attempts: (attempts[$0.id] ?? []).map(Delivery.Attempt.init)) }
                 }
@@ -55,7 +56,7 @@ extension Delivery.Messages {
                 let (moment, id) = (now(), try name())
                 return try await database.write(lifting: Delivery.Refusal.self) { connection throws(Delivery.Refusal) in
                     let detail = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-                        try Delivery.Ledger.detail(of: input.id, owner: owner, connection)
+                        try Delivery.Ledger.Detail(id: input.id, owner: owner).run(connection)
                     }
                     guard let detail else { throw .notFound }
                     guard case .failed = detail.standing else { throw .settled }

@@ -133,7 +133,6 @@ let package = Package(
                 .target(name: "Delivery SQL"),
                 .target(name: "Delivery Schema"),
                 .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
-                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "SQL", package: "sql"),
                 .product(name: "SQL Macros", package: "sql"),

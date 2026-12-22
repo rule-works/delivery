@@ -103,3 +103,22 @@ extension SQL.Where where From == Delivery.Message.Record {
         self.where { $0.made.where { $0.last && $0.refused }.exists() }
     }
 }
+
+extension Delivery.Message.Record {
+    package static func leasing(at now: Swift.Int, until: Swift.Int, limit: Swift.Int) -> SQL.UpdateOf<Self> {
+        let due = Self.all.due(at: now).order { ($0.due, $0.id) }.limit(limit).select { $0.id }
+        return Self.all.free(at: now).where { $0.id.in(due) }.lease(until: until)
+    }
+
+    package static func failures(of owner: Delivery.Owner, limit: Swift.Int, skip: Swift.Int) -> SQL.SelectOf<Self> {
+        Self.all.of(owner).failed().order { ($0.latest.desc(), $0.id.desc()) }.limit(limit).offset(skip)
+    }
+
+    package static func page(of owner: Delivery.Owner, limit: Swift.Int, skip: Swift.Int) -> some SQL.Statement<Swift.String> {
+        failures(of: owner, limit: limit, skip: skip).select { $0.id }
+    }
+
+    package static func attempted(_ messages: some SQL.Statement<Swift.String>) -> some SQL.Statement<Swift.Int?> {
+        Self.where { $0.id.in(messages) }.select { $0.attempts.sum() }
+    }
+}
