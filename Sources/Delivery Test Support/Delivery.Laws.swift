@@ -227,7 +227,7 @@ extension Delivery.Laws {
         }
 
         let opened = try await accounts(day).open(owner: first, allowance: 1)
-        let signing = Delivery.Account.Signing(current: "law_2", next: "law_3")
+        let signing = Delivery.Account.Signing(current: .init("law_2"), next: .init("law_3"))
         laws.expect("an opened account gets the token and the signing secrets that were made, in that order", opened == .init(token: .init("law_1"), signing: signing), true)
         laws.expect("the account that holds a token is found by it", try await admission.holder(token: opened.token) == .init(owner: first, signing: signing, allowance: 1), true)
         laws.expect("an account is found by its owner", try await admission.account(owner: first) == .init(owner: first, signing: signing, allowance: 1), true)
@@ -238,7 +238,7 @@ extension Delivery.Laws {
         )
         laws.expect(
             "a signing secret is no token",
-            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await admission.holder(token: .init(signing.current)) },
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await admission.holder(token: .init(signing.current.text)) },
             "notFound"
         )
         laws.expect("an owner without an account has none", await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await admission.account(owner: nobody) }, "notFound")

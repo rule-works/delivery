@@ -9,9 +9,9 @@ extension Upstash.QStash.Failure {
         self =
             switch refusal {
             case .notFound, .settled: .refused(Upstash.QStash.Error(error: "message not found"), .notFound)
-            case .unreadable(let text): .refused(Upstash.QStash.Error(error: text), .badRequest)
-            case .exhausted: .refused(Upstash.QStash.Error(error: "the daily message limit is reached"), .tooManyRequests)
-            case .unavailable: .refused(Upstash.QStash.Error(error: "the service is not available"), .serviceUnavailable)
+            case .unreadable: .refused(Upstash.QStash.Error(error: refusal.text), .badRequest)
+            case .exhausted: .refused(Upstash.QStash.Error(error: refusal.text), .tooManyRequests)
+            case .unavailable: .refused(Upstash.QStash.Error(error: refusal.text), .serviceUnavailable)
             }
     }
 }

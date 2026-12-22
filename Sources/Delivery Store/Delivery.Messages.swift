@@ -49,7 +49,7 @@ extension Delivery.Messages {
                     let attempts = Swift.Dictionary(grouping: made, by: \.message)
                     return records.map { record in
                         let own = if let found = attempts[record.id] { found } else { [Delivery.Attempt.Record]() }
-                        return Delivery.Message.Detail(message: .init(record), attempts: own.map(Delivery.Attempt.init))
+                        return Delivery.Message.Detail(record, attempts: own)
                     }
                 }
             },

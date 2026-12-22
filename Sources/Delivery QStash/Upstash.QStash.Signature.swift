@@ -35,7 +35,7 @@ extension Upstash.QStash.Signature {
         { leased in
             do throws(Delivery.Refusal) {
                 let account = try await admission.account(owner: leased.owner)
-                return headers(for: leased, key: .init(rawValue: account.signing.current), moment: now())
+                return headers(for: leased, key: .init(account.signing.current), moment: now())
             } catch {
                 return nil
             }

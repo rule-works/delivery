@@ -11,8 +11,10 @@ extension Delivery.Account {
     public struct Record: SQL::SQL.Table, Swift.Equatable, Swift.Sendable {
         public let owner: Swift.String
         public let token: NIST.FIPS.`180`.`4`.Digest
-        public let current: Swift.String
-        public let next: Swift.String
+        @Column(as: Delivery.Account.Signing.Key.RawRepresentation.self)
+        public let current: Delivery.Account.Signing.Key
+        @Column(as: Delivery.Account.Signing.Key.RawRepresentation.self)
+        public let next: Delivery.Account.Signing.Key
         public let allowance: Cardinal?
         @Column(as: Time.Instant.Offset<Time.Epoch.Unix, Time.Second>.self)
         public let opened: Time.Instant

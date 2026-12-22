@@ -7,3 +7,15 @@ extension Delivery {
         case exhausted
     }
 }
+
+extension Delivery.Refusal {
+    public var text: Swift.String {
+        switch self {
+        case .notFound: "not found"
+        case .unreadable(let reason): reason
+        case .settled: "settled"
+        case .exhausted: "the daily message limit is reached"
+        case .unavailable: "the service is not available"
+        }
+    }
+}

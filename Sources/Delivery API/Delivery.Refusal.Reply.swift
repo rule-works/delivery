@@ -43,15 +43,15 @@ extension Delivery.Refusal.Reply: Coding {
     }
 
     public func serialize(_ output: Delivery.Refusal, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
-        let text: Swift.String
-        switch output {
-        case .notFound: (buffer.status, text) = (.notFound, "not found")
-        case .unreadable(let reason): (buffer.status, text) = (.badRequest, reason)
-        case .settled: (buffer.status, text) = (.conflict, "settled")
-        case .exhausted: (buffer.status, text) = (.tooManyRequests, "the daily message limit is reached")
-        case .unavailable: (buffer.status, text) = (.serviceUnavailable, "the service is not available")
-        }
-        try HTTP.Reply.JSON(Delivery.Refusal.Reason.coder).serialize(.init(error: text), into: &buffer)
+        buffer.status =
+            switch output {
+            case .notFound: .notFound
+            case .unreadable: .badRequest
+            case .settled: .conflict
+            case .exhausted: .tooManyRequests
+            case .unavailable: .serviceUnavailable
+            }
+        try HTTP.Reply.JSON(Delivery.Refusal.Reason.coder).serialize(.init(error: output.text), into: &buffer)
     }
 }
 
