@@ -8,9 +8,8 @@ import HTTP_Client
 import HTTP_Client_Network
 import HTTP_Client_Public
 import HTTP_Server
+import HTTP_Server_Command
 import HTTP_Server_Hummingbird
-import IETF_RFC_3986
-import IETF_RFC_791
 import ISO_9075_Call_Level_Interface
 import ISO_9945_Kernel_Time
 import Path
@@ -26,8 +25,7 @@ extension Delivery.Server {
     public struct Command: Swift.Sendable {
         var database: Swift.String?
         var local: Path::Path?
-        var bind: IETF.RFC.`3986`.URI.Host = .ipv4(.loopback)
-        var port: IETF.RFC.`3986`.URI.Port = 8080
+        var address = HTTP.Server.Address()
 
         public init() {}
     }
@@ -81,24 +79,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             ) { text throws(Command::Command.Error) in
                 do throws(Path::Path.Error) { return try Path::Path(validating: text) } catch { throw .validationFailed(reason: "\(text) is not a path") }
             }
-            Command::Command.Option(
-                \.bind,
-                name: .long(.literal("bind")),
-                placeholder: "address",
-                help: .init(abstract: "The address to listen on (default: 127.0.0.1).")
-            ) { text throws(Command::Command.Error) in
-                do throws(IETF.RFC.`3986`.URI.Host.Error) { return try .init(text) } catch { throw .validationFailed(reason: "\(text) is not a host") }
-            }
-            Command::Command.Option(
-                \.port,
-                name: .long(.literal("port")),
-                placeholder: "port",
-                help: .init(abstract: "The port to listen on (default: PORT, else 8080)."),
-                environment: "PORT"
-            ) { text throws(Command::Command.Error) in
-                guard let port = Swift.UInt16(text) else { throw .validationFailed(reason: "\(text) is not a port") }
-                return .init(port)
-            }
+            Command::Command.Group(\.address, schema: HTTP.Server.Address.schema)
         }
     }
 
@@ -129,9 +110,9 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
         }
         defer { logging?.cancel() }
         do throws(HTTP.Server.Responder.Error) {
-            try await served.responder.serve(host: bind, port: port, beside: [{ await served.work(on: Swift.ContinuousClock()) }])
-        } catch .unbound(let host, let port, let reason) {
-            throw .unserved("delivery-server could not run on \(host) port \(port): \(reason). If another server holds that port, stop it or pass --port <port>.")
+            try await served.responder.serve(host: address.bind, port: address.port, beside: [{ await served.work(on: Swift.ContinuousClock()) }])
+        } catch .unbound(_, _, let reason) {
+            throw .unserved(address.refusal(of: "delivery-server", reason: reason))
         } catch {
             throw .unserved("delivery-server stopped: \(error)")
         }
