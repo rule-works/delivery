@@ -11,7 +11,7 @@ extension Delivery.Accounts.Usage: HTTP.Operation {
         "accounts"
         \.owner
         "usage"
-        Delivery.Accounts.moment("from")
-        Delivery.Accounts.moment("to")
+        HTTP.Query.moment("from")
+        HTTP.Query.moment("to")
     }
 }

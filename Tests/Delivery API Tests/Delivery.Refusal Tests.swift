@@ -5,6 +5,7 @@ import Delivery_API
 import Delivery_Store
 import HTTP
 import HTTP_Router
+import HTTP_Router_JSON
 import IETF_RFC_9110
 import SQLite
 import SQLite_SQL
@@ -30,7 +31,7 @@ import Time
 
     @Test func `a bad request that gives no reason is unreadable with none`() throws {
         var response = HTTP.Router.Response(status: .badRequest)
-        let refusal = try Delivery.Refusal.Reply().parse(&response)
+        let refusal = try Delivery.Refusal.refusal.parse(&response)
         #expect(refusal == .unreadable(""))
     }
 }

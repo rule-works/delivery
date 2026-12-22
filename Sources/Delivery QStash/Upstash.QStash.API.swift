@@ -33,7 +33,7 @@ extension Upstash.QStash.API {
                         throw error == .notFound ? unauthorized : Upstash.QStash.Failure(error)
                     }
                 },
-                refusing: Upstash.QStash.Failure.Refusal(),
+                refusing: Upstash.QStash.Failure.refusal,
                 with: { (account: Delivery.Account) in
                     Upstash.QStash.API(
                         over: messages(account.owner),
