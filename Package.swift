@@ -32,7 +32,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Bearer", "Time"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Bearer", "Time", "Either"]),
         .package(url: "https://github.com/rule-codes/upstash", branch: "main"),
         .package(url: "https://github.com/rule-interfaces/upstash-qstash", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
@@ -55,7 +55,6 @@ let package = Package(
             name: "Delivery",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
-                .product(name: "Time", package: "time"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
