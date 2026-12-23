@@ -9,7 +9,7 @@ import HTTP_Client_Network
 import HTTP_Client_Public
 import HTTP_Server
 import HTTP_Server_Command
-import HTTP_Server_Hummingbird
+import HTTP_Server_Socket
 import ISO_9075_Call_Level_Interface
 import ISO_9945_Kernel_Time
 import Path
