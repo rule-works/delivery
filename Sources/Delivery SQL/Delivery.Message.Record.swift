@@ -3,6 +3,7 @@ public import Cardinal
 public import Delivery
 public import IETF_RFC_3986
 public import IETF_RFC_9110
+public import Lease
 public import SQL
 import SQL_Macros
 public import Time
@@ -38,7 +39,7 @@ extension Delivery.Message {
             attempts = message.limit
             accepted = message.accepted
             cancelled = message.cancelled
-            lease = Self.free
+            lease = Lease.free
         }
     }
 }
@@ -59,16 +60,20 @@ extension Delivery.Message {
     }
 }
 
+extension Delivery.Message.Record: Lease.Attempted {
+    public typealias Attempt = Delivery.Attempt.Record
+
+    public static var expiry: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { \.lease }
+
+    public static var limit: KeyPath<Definition, SQL.Columns.Stored<Self, Cardinal>> { \.attempts }
+}
+
 extension Delivery.Message.Record.Definition {
-    package var made: SQL.Where<Delivery.Attempt.Record> { Delivery.Attempt.Record.where { $0.message.eq(id) } }
+    package var open: some SQL.Query.Expression<Swift.Bool> { cancelled.is(nil) && !concluded }
 
-    package var number: some SQL.Query.Expression<Cardinal> { SQL.Expression("(\(made.count() + 1))", as: Cardinal.self) }
+    package var next: some SQL.Query.Expression<Delivery.Stamp> { resumption ?? due }
 
-    package var open: some SQL.Query.Expression<Swift.Bool> { cancelled.is(nil) && !made.where { $0.last }.exists() }
-
-    package var next: some SQL.Query.Expression<Delivery.Stamp> { made.select { $0.next.max() } ?? due }
-
-    package var latest: some SQL.Query.Expression<Delivery.Stamp?> { made.select { $0.at.max() } }
+    package var latest: some SQL.Query.Expression<Delivery.Stamp?> { attempted.select { $0.at.max() } }
 }
 
 extension SQL.Where where From == Delivery.Message.Record {
@@ -84,24 +89,16 @@ extension SQL.Where where From == Delivery.Message.Record {
         self.where { $0.open }
     }
 
-    package func free(at now: Time.Instant) -> Self {
-        self.where { $0.lease <= Delivery.Stamp(now) }
-    }
-
     package func due(at now: Time.Instant) -> Self {
-        open().free(at: now).where { $0.next <= Delivery.Stamp(now) }
+        open().where { $0.next <= Delivery.Stamp(now) }
     }
 
     package func cancel(at moment: Time.Instant) -> SQL.UpdateOf<From> {
         update { $0.cancelled = #bind(moment) }
     }
 
-    package func lease(until moment: Time.Instant) -> SQL.UpdateOf<From> {
-        update { $0.lease = #bind(moment) }
-    }
-
     package func failed() -> Self {
-        self.where { $0.cancelled.is(nil) && $0.made.where { $0.last && $0.refused }.exists() }
+        self.where { $0.cancelled.is(nil) && $0.attempted.where { $0.last && $0.refused }.exists() }
     }
 
     package func after(_ last: Delivery.Message.ID?, of owner: Delivery.Owner) -> Self {
@@ -115,11 +112,8 @@ extension SQL.Where where From == Delivery.Message.Record {
 }
 
 extension Delivery.Message.Record {
-    package static let free = Time.Instant(secondsSinceUnixEpoch: 0)
-
     package static func leasing(at now: Time.Instant, until: Time.Instant, limit: Cardinal) -> SQL.UpdateOf<Self> {
-        let due = Self.all.due(at: now).order { ($0.due, $0.id) }.limit(Swift.Int(clamping: limit)).select { $0.id }
-        return Self.all.free(at: now).where { $0.id.in(due) }.lease(until: until)
+        Self.all.due(at: now).order { ($0.due, $0.id) }.take(at: now, until: until, limit: limit)
     }
 
     package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?) -> SQL.SelectOf<Self> {

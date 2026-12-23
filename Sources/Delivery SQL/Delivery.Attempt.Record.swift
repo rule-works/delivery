@@ -1,6 +1,7 @@
 public import Cardinal
 public import Delivery
 import IETF_RFC_9110
+public import Lease
 public import SQL
 import SQL_Macros
 public import Time
@@ -41,6 +42,16 @@ extension Delivery.Attempt {
     }
 }
 
+extension Delivery.Attempt.Record: Lease.Attempt {
+    public typealias Row = Delivery.Message.Record
+
+    public static var row: KeyPath<Definition, SQL.Columns.Stored<Self, Swift.String>> { \.message }
+
+    public static var number: KeyPath<Definition, SQL.Columns.Stored<Self, Cardinal>> { \.number }
+
+    public static var next: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp?>> { \.next }
+}
+
 extension Delivery.Attempt.Record.Definition {
     package var last: some SQL.Query.Expression<Swift.Bool> { next.is(nil) }
 
@@ -56,17 +67,6 @@ extension SQL.Where where From == Delivery.Attempt.Record {
 
     package func made(from start: Time.Instant, to end: Time.Instant) -> Self {
         self.where { $0.at >= Delivery.Stamp(start) && $0.at < Delivery.Stamp(end) }
-    }
-}
-
-extension Delivery.Attempt.Record {
-    package static func following(_ record: Self) -> SQL.InsertOf<Self> {
-        Self.insert {
-            ($0.message, $0.number, $0.at, $0.status, $0.next)
-        } select: {
-            Delivery.Message.Record.where { $0.id.eq(record.message) && $0.number.eq(record.number) && !$0.made.where { $0.last }.exists() }
-                .select { ($0.id, #bind(record.number), #bind(record.at), #bind(record.status), #bind(record.next)) }
-        }
     }
 }
 

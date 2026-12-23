@@ -2,6 +2,7 @@ import Cardinal
 import Delivery
 import Delivery_SQL
 import ISO_9075_Call_Level_Interface
+import Lease
 import SQL
 import Throttle
 import Time
@@ -18,19 +19,25 @@ extension Delivery.Ledger {
 
 extension Delivery.Ledger.Recording: SQL.Transaction {
     func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Delivery.Attempt {
-        let limit = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            try Delivery.Message.Record.all.of(id).lease(until: Delivery.Message.Record.free).returning { $0.attempts }.fetch.one(connection)
+        let kept: Delivery.Attempt.Record
+        do throws(Lease.Refusal) {
+            kept = try Delivery.Message.Record.record(
+                number,
+                of: id.text,
+                verdict: Delivery.Attempt.Outcome.delivered(outcome) ? .accepted : .rejected,
+                delay: backoff.delay(after: number),
+                at: moment,
+                on: connection
+            ) { next in
+                .init(.init(message: id, number: number, at: moment, outcome: outcome, next: next))
+            }
+        } catch {
+            switch error {
+            case .notFound: throw .notFound
+            case .misnumbered(let number): throw .unreadable("attempt \(number) is not the next attempt of this message")
+            case .unavailable: throw .unavailable
+            }
         }
-        guard let limit else { throw .notFound }
-        let next: Time.Instant? =
-            Delivery.Attempt.Outcome.delivered(outcome) || number >= limit
-            ? nil
-            : moment.advanced(by: backoff.delay(after: number))
-        let attempt = Delivery.Attempt(message: id, number: number, at: moment, outcome: outcome, next: next)
-        let kept = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
-            try Delivery.Attempt.Record.following(.init(attempt)).changed(connection)
-        }
-        guard kept > 0 else { throw .unreadable("attempt \(number) is not the next attempt of this message") }
-        return attempt
+        return Delivery.Attempt(message: id, number: number, at: moment, outcome: outcome, next: kept.next)
     }
 }
