@@ -3,8 +3,8 @@
 import PackageDescription
 
 // The release of delivery-server: its values and the one-line command that releases with them (`swift run --package-path <this folder>`).
-// A package of its own in the server's folder, so that starting a release resolves only rule-codes/release and never
-// the server's dependencies, whose pins in the checkout are the last release's.
+// A package of its own in the server's folder, so that starting a release resolves only rule-codes/release and the two
+// adapter packages, and never the server's dependencies, whose pins in the checkout are the last release's.
 let package = Package(
     name: "delivery-server-release",
     platforms: [
@@ -19,14 +19,16 @@ let package = Package(
         .executable(name: "delivery-server-release", targets: ["delivery-server-release"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["Command"])
+        .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["Command"]),
+        .package(url: "https://github.com/rule-interfaces/clever-cloud", branch: "main", traits: ["Release"]),
+        .package(url: "https://github.com/rule-interfaces/docker", branch: "main", traits: ["Release"]),
     ],
     targets: [
         .target(
             name: "Delivery Server Release",
             dependencies: [
                 .product(name: "Release Server", package: "release"),
-                .product(name: "Release Clever", package: "release"),
+                .product(name: "Clever Cloud", package: "clever-cloud"),
             ]
         ),
         .executableTarget(
@@ -34,6 +36,10 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery Server Release"),
                 .product(name: "Release Command", package: "release"),
+                .product(name: "Clever Cloud", package: "clever-cloud"),
+                .product(name: "Clever Cloud Release", package: "clever-cloud"),
+                .product(name: "Docker", package: "docker"),
+                .product(name: "Docker Release", package: "docker"),
             ]
         ),
     ],

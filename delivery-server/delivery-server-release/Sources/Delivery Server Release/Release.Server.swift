@@ -1,4 +1,4 @@
-public import Release_Clever
+public import Clever_Cloud
 public import Release_Server
 
 extension Release.Server {
@@ -22,6 +22,6 @@ extension Release.Server {
     }
 }
 
-extension Release.Server.Host.Clever {
-    public static let deliveryProduction = Release.Server.Host.Clever(id: "app_192124ef-3f0f-4ccc-8344-1095c80654f9", name: "delivery-production")
+extension Clever.Cloud.Application {
+    public static let deliveryProduction = Clever.Cloud.Application(id: "app_192124ef-3f0f-4ccc-8344-1095c80654f9", name: "delivery-production")
 }
