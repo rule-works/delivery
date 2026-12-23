@@ -10,9 +10,9 @@ extension Delivery.Messages.Failed: SQL.Reading {
             if let last = asked.after {
                 guard try Delivery.Message.Record.all.of(last).of(context.owner).failed().fetch.exists(connection) else { return nil }
             }
-            return try Delivery.Message.Record.failures(of: context.owner, after: asked.after)
-                .limit(Swift.Int(clamping: asked.limit))
-                .fetch.all(connection, as: Delivery.Message.Record.loaded)
+            let failures = Delivery.Message.Record.failures(of: context.owner, after: asked.after, limit: asked.limit)
+            let records = try failures.fetch.all(connection, maximum: asked.limit)
+            return try Delivery.Message.Record.loaded.values(of: records, from: failures, connection)
         }
         guard let listed else { throw .notFound }
         return listed

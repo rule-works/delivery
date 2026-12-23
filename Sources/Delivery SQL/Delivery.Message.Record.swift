@@ -116,8 +116,9 @@ extension Delivery.Message.Record {
         Self.all.due(at: now).order { ($0.due, $0.id) }.take(at: now, until: until, limit: limit)
     }
 
-    package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?) -> SQL.SelectOf<Self> {
+    package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
         Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }
+            .limit(Swift.Int(clamping: limit))
     }
 
     package static func numbered(_ ids: [Swift.String]) -> some SQL.Statement<(Delivery.Message.Record, Cardinal)> {
