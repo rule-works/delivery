@@ -49,6 +49,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-9075", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
+        .package(url: "https://github.com/rule-codes/lease", branch: "main"),
     ],
     targets: [
         .target(
@@ -110,6 +111,7 @@ let package = Package(
             name: "Delivery SQL",
             dependencies: [
                 .target(name: "Delivery"),
+                .product(name: "Lease", package: "lease"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "SQL", package: "sql"),
                 .product(name: "SQL Macros", package: "sql"),
@@ -141,6 +143,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Delivery SQL"),
                 .target(name: "Delivery Schema"),
+                .product(name: "Lease", package: "lease"),
                 .product(name: "SQL", package: "sql"),
                 .product(name: "SQL Interface", package: "sql"),
                 .product(name: "SQL Migrations", package: "sql"),

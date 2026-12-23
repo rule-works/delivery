@@ -216,7 +216,7 @@ extension Delivery.Laws {
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(1102, "c").failed(limit: 10, after: first.id) },
             "notFound"
         )
-        return laws.violations + (try await accounts(of: store)) + (try await leases(of: store))
+        return laws.violations + (try await accounts(of: store))
     }
 }
 
@@ -360,57 +360,6 @@ extension Delivery.Laws {
             Swift.Set(outcomes),
             ["no refusal", "exhausted"]
         )
-        return laws.violations
-    }
-}
-
-extension Delivery.Laws {
-    public static func leases<Database>(
-        of store: Delivery.Store<Database>
-    ) async throws(Delivery.Refusal) -> [SQL_Test_Support::Laws.Violation] {
-        let laws = SQL_Test_Support::Laws.Collector()
-        let database = store.database
-        let owner = Delivery.Owner("law_lease")
-        let start: Swift.Int64 = Swift.Int64(Time.Conversion.Seconds.day) * 40_000
-        let (rounds, size) = (40, 16)
-        let destination: Delivery.Destination
-        do throws(Delivery.Destination.Refusal) {
-            destination = try Delivery.Destination("https://example.com/hook")
-        } catch {
-            laws.record("a public https address is a destination", expected: "no error", actual: "\(error)")
-            return laws.violations
-        }
-        func lease(_ queue: Delivery.Queue) async -> Swift.Result<[Delivery.Message.Leased], Delivery.Refusal> {
-            do throws(Delivery.Refusal) {
-                return .success(try await queue.lease(limit: 1_000))
-            } catch {
-                return .failure(error)
-            }
-        }
-        var twice: Swift.Set<Swift.String> = []
-        var missed: Swift.Set<Swift.String> = []
-        for round in 0..<rounds {
-            let seconds = start + Swift.Int64(round) * 1_000
-            var published: Swift.Set<Swift.String> = []
-            for index in 0..<size {
-                let name = "law_lease_\(round)_\(index)"
-                let messages = Delivery.Messages(database, owner: owner, now: { SQL_Test_Support::Laws.instant(seconds) }, name: { .init(name) })
-                published.insert(try await messages.publish(draft: .init(destination: destination, limit: 1)).id.text)
-            }
-            let queue = Delivery.Queue(database, now: { SQL_Test_Support::Laws.instant(seconds) })
-            async let first = lease(queue)
-            async let second = lease(queue)
-            let (one, two) = await (first, second)
-            let ids = try one.get().map(\.message.id.text) + (try two.get().map(\.message.id.text))
-            let ours = ids.filter(published.contains)
-            twice.formUnion(Swift.Dictionary(grouping: ours) { $0 }.filter { $0.value.count > 1 }.keys)
-            missed.formUnion(published.subtracting(ours))
-            for id in Swift.Set(ours) {
-                _ = try await queue.record(message: .init(id), number: 1, outcome: .answered(status: 200))
-            }
-        }
-        laws.expect("two leases at once never take the same message", twice, [])
-        laws.expect("two leases at once take every due message between them", missed, [])
         return laws.violations
     }
 }

@@ -155,6 +155,5 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Laws
 
 - `Delivery.Laws.accounts(of:)`
-- `Delivery.Laws.leases(of:)`
 - `Delivery.Laws.violations(migrating:)`
 - `Delivery.Laws.violations(of:)`
