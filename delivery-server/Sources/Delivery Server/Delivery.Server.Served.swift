@@ -85,7 +85,7 @@ extension Delivery.Server.Served {
         )
     }
 
-    public func work(limit: Cardinal = 16, every interval: Swift.Duration = .seconds(1), on clock: some Clock.Nonsending<Swift.Duration>) async {
+    public func work(limit: Cardinal = 16, every interval: Swift.Duration = .seconds(1), on clock: some Clock.`Protocol`<Swift.Duration>) async {
         await clock.run(every: interval) {
             do throws(Delivery.Refusal) {
                 return Cardinal(Swift.UInt(try await dispatch.pass(limit: limit).count)) >= limit
