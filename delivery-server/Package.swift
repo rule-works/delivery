@@ -43,6 +43,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-1035", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
     ],
     targets: [
         .target(
@@ -111,6 +112,9 @@ let package = Package(
                 .product(name: "PostgreSQL", package: "postgresql"),
                 .product(name: "PostgreSQL SQL", package: "postgresql"),
                 .product(name: "PostgreSQL Test Support", package: "postgresql"),
+                .product(name: "PostgreSQL Fill", package: "postgresql"),
+                .product(name: "Environment", package: "environment"),
+                .product(name: "File System", package: "file-system"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "HTTP", package: "http"),

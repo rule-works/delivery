@@ -58,6 +58,16 @@ Without a database address the server keeps everything in SQLite: the file given
 
 `swift test` runs the composition on SQLite in memory: an account opened through `/accounts/` publishes with its token through `/v2/publish/`, a pass sends the message signed to a client in the process, and the account's usage then reads one attempt. No test opens a socket or resolves a name. It also runs the store's laws (`Delivery.Laws.violations(of:)`, the accounts' laws included) on the Mac's PostgreSQL, the database `swift_postgresql_test`. Without a server at `localhost:5432` that suite is cancelled, not failed, so a green run then says nothing about PostgreSQL.
 
+## What a request allocates
+
+The suite `Request Growth Tests` fills PostgreSQL with 1024 rows in each table, then with 2048, makes each request at both sizes, and writes one line per request to the file `DELIVERY_GROWTH` names. It runs only in release on Linux, with `POSTGRES_HOST` set:
+
+```sh
+DELIVERY_GROWTH=$PWD/requests.jsonl swift test -c release --filter "Request Growth Tests"
+```
+
+`census report --kind requests` reads that file.
+
 ## Release
 
 `lockf -k /tmp/swift-release.lock swift run --package-path delivery-server-release` runs `delivery-server-release`, in the package of that name in the server's folder (so a release starts without resolving the server's dependencies). It builds a static Linux binary, builds the image from `Dockerfile`, checks it on a throwaway PostgreSQL with the values in `Release.Server.Check.delivery` (both APIs answer 401 without a bearer token, the accounts API answers 200 with the check's own secret, another path 404), and deploys it. It has not been run: the list above comes first.
