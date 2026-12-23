@@ -186,12 +186,20 @@ struct `Server Tests` {
 
     @Test
     func `without a database address there is no PostgreSQL configuration`() throws {
-        #expect(try Delivery.Server.Command.configuration(given: nil, environment: [Delivery.Server.Command.addon: ""]) == nil)
+        let variables = Delivery.Server.Command.variables
+        #expect(try PostgreSQL.Configuration(given: nil, variables: variables, environment: [Delivery.Server.Command.addon: ""]) == nil)
         for variable in [Delivery.Server.Command.variable, Delivery.Server.Command.addon] {
             let named = [variable: "postgres://user@db.example/delivery"]
-            #expect(try Delivery.Server.Command.configuration(given: nil, environment: named)?.tls.mode == .required)
+            #expect(try PostgreSQL.Configuration(given: nil, variables: variables, environment: named)?.tls.mode == .required)
         }
-        #expect(try Delivery.Server.Command.configuration(given: "postgres://user@db.example/delivery", environment: [:])?.tls.mode == .disabled)
-        #expect(throws: Delivery.Server.Failure.unreadable("--database")) { try Delivery.Server.Command.configuration(given: "", environment: [:]) }
+        let given = try PostgreSQL.Configuration(given: "postgres://user@db.example/delivery", variables: variables, environment: [:])
+        #expect(given?.tls.mode == .disabled)
+    }
+
+    @Test
+    func `an empty --database is refused by the option's name`() async {
+        var command = Delivery.Server.Command()
+        command.database = ""
+        await #expect(throws: Delivery.Server.Failure.unreadable("--database")) { try await command.run() }
     }
 }
