@@ -122,8 +122,8 @@ extension Delivery.Message.Record {
         return Self.all.free(at: now).where { $0.id.in(due) }.lease(until: until)
     }
 
-    package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
-        Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }.limit(Swift.Int(clamping: limit))
+    package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?) -> SQL.SelectOf<Self> {
+        Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }
     }
 
     package static func numbered(_ ids: [Swift.String]) -> some SQL.Statement<(Delivery.Message.Record, Cardinal)> {

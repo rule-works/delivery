@@ -180,6 +180,12 @@ extension Delivery.Laws {
             "settled"
         )
 
+        laws.expect(
+            "a message that is not kept cannot be sent again",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(914, name: "m9").resend(id: .init("none")) },
+            "notFound"
+        )
+
         let fourth = try await messages(1000, name: "m4").publish(draft: .init(destination: destination, method: .put, limit: 2))
         let fifth = try await messages(1001, name: "m5").publish(draft: .init(destination: destination, limit: 2))
         let sender = Delivery.Sender(send: { input in input.leased.message.id == fourth.id ? .answered(status: 200) : .unreachable })
@@ -278,6 +284,23 @@ extension Delivery.Laws {
             "notFound"
         )
 
+        let tokenless = Delivery.Accounts(database, now: { SQL_Test_Support::Laws.instant(day) }, secret: { .init("") })
+        laws.expect(
+            "an account without a token is not opened",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await tokenless.open(owner: .init("law_tokenless"), allowance: nil) },
+            #"unreadable("an account has an owner and a token")"#
+        )
+        laws.expect(
+            "an account without an owner is not opened",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await accounts(day).open(owner: .init(""), allowance: nil) },
+            #"unreadable("an account has an owner and a token")"#
+        )
+        laws.expect(
+            "an account is not renewed without a token",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await tokenless.renew(owner: first) },
+            #"unreadable("an account has an owner and a token")"#
+        )
+
         let renewed = try await accounts(day + 1).renew(owner: first)
         laws.expect("a renewed account gets a new token and keeps its signing secrets", renewed.token != opened.token && renewed.signing == signing, true)
         laws.expect(
@@ -308,6 +331,11 @@ extension Delivery.Laws {
         laws.expect(
             "an account that used its allowance for the day cannot publish",
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(day + 40, first, name: "law_m2").publish(draft: .init(destination: destination)) },
+            "exhausted"
+        )
+        laws.expect(
+            "an account that used its allowance for the day cannot send again",
+            await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(day + 40, first, name: "law_m4").resend(id: message.id) },
             "exhausted"
         )
         laws.expect(

@@ -68,10 +68,6 @@ extension Delivery.Attempt.Record {
                 .select { ($0.id, #bind(record.number), #bind(record.at), #bind(record.status), #bind(record.next)) }
         }
     }
-
-    package static func history(of messages: some SQL.Statement<Swift.String>) -> SQL.SelectOf<Self> {
-        Self.all.of(messages).order { ($0.message, $0.number) }
-    }
 }
 
 extension Delivery.Attempt.Record: Swift.Hashable {}
