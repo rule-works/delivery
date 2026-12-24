@@ -272,8 +272,7 @@ let package = Package(
         .testTarget(
             name: "Delivery Tests",
             dependencies: [
-                .target(name: "Delivery"),
-                .product(name: "Throttle", package: "throttle"),
+                .target(name: "Delivery")
             ]
         ),
         .testTarget(
@@ -298,6 +297,7 @@ let package = Package(
                 .target(name: "Delivery Store"),
                 .target(name: "Delivery Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Throttle", package: "throttle"),
                 .product(name: "Time", package: "time"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),

@@ -54,7 +54,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Delivery.Admission.Interface` (protocol)
 - `Delivery.Attempt` (struct)
 - `Delivery.Attempt.Outcome` (enum)
-- `Delivery.Backoff` (struct)
 - `Delivery.Destination` (struct)
 - `Delivery.Destination.Refusal` (enum)
 - `Delivery.Dispatch` (struct)

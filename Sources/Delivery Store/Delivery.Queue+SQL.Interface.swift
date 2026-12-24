@@ -8,7 +8,7 @@ public import Time
 extension Delivery.Queue: SQL.Interface {
     public init(
         _ database: some ISO.`9075`.`3`.Database,
-        backoff: Throttle.Backoff = Delivery.Backoff.standard,
+        backoff: Throttle.Backoff = Delivery.Queue.backoff,
         now: @escaping @Sendable () -> Time.Instant
     ) {
         self.init(over: database, in: { Context(backoff: backoff, now: now) })
