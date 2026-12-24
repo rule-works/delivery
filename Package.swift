@@ -44,7 +44,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ip-address", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1035", branch: "main"),
         .package(url: "https://github.com/rule-codes/domain-name-system", branch: "main"),
-        .package(url: "https://github.com/rule-codes/sql", branch: "main", traits: ["IETF_RFC_3986", "IETF_RFC_9110", "NIST_FIPS_180_4", "Interface"]),
+        .package(url: "https://github.com/rule-codes/sql", branch: "main", traits: ["IETF_RFC_3986", "IETF_RFC_9110", "NIST_FIPS_180", "Interface"]),
         .package(url: "https://github.com/rule-codes/secret", branch: "main", traits: ["JSON"]),
         .package(url: "https://github.com/rule-codes/throttle", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9075-3", branch: "main", traits: ["Interface"]),
