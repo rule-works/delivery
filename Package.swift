@@ -52,6 +52,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
         .package(url: "https://github.com/rule-codes/lease", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -70,6 +71,7 @@ let package = Package(
                 .product(name: "HTTP Client Public", package: "http-client"),
                 .product(name: "Secret", package: "secret"),
                 .product(name: "Throttle", package: "throttle"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
