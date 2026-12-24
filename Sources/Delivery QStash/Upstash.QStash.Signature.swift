@@ -1,5 +1,6 @@
 public import Delivery
 import IETF_RFC_3986
+import IETF_RFC_7519
 public import IETF_RFC_9110
 public import Time
 public import Upstash
@@ -12,12 +13,17 @@ extension Upstash.QStash.Signature {
         moment: Time.Instant
     ) -> IETF.RFC.`9110`.Message.Headers? {
         let message = leased.message
-        let claims = Upstash.QStash.Signature.Claims(
-            destination: message.destination.uri.value,
-            body: message.body,
-            moment: moment.seconds,
-            id: "\(message.id.text).\(leased.number)"
-        )
+        let claims: IETF.RFC.`7519`.JWT.Claims
+        do throws(IETF.RFC.`7519`.JWT.Claims.Error) {
+            claims = try Upstash.QStash.Signature.claims(
+                destination: message.destination.uri.value,
+                body: message.body,
+                moment: moment.seconds,
+                id: "\(message.id.text).\(leased.number)"
+            )
+        } catch {
+            return nil
+        }
         guard let signature = Upstash.QStash.Signature(claims, key: key) else { return nil }
         return [
             IETF.RFC.`9110`.Field(name: Upstash.QStash.Header.signature, value: .init(unchecked: signature.token)),

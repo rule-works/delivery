@@ -90,7 +90,7 @@ struct `Server Tests` {
             make: {
                 made.withLock {
                     $0 += 1
-                    return .init("made_\($0)")
+                    return .init("made_of_at_least_32_characters_\($0)")
                 }
             },
             name: {
@@ -137,7 +137,7 @@ struct `Server Tests` {
         let request = try #require(world.sent.requests.withLock { $0.first })
         #expect(world.sent.requests.withLock { $0.count } == 1)
         #expect(request.content == Swift.Array("hello".utf8).map { Byte(bitPattern: $0) })
-        let claims = Upstash.QStash.Signature.Claims(
+        let claims = try Upstash.QStash.Signature.claims(
             destination: "https://example.com/hook?a=b",
             body: Swift.Array("hello".utf8).map { Byte(bitPattern: $0) },
             moment: World.moment.seconds,

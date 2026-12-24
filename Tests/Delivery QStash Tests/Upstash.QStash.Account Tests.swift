@@ -66,7 +66,7 @@ import Upstash_QStash
         let secrets = Atomic<Int>(0)
         let names = Atomic<Int>(0)
         let accounts = Delivery.Accounts(database, now: now) {
-            .init("secret_\(secrets.add(1, ordering: .sequentiallyConsistent).newValue)")
+            .init("secret_of_at_least_32_characters_\(secrets.add(1, ordering: .sequentiallyConsistent).newValue)")
         }
         let admission = Delivery.Admission(database)
         let serve = Upstash.QStash.API.answer(
@@ -99,7 +99,7 @@ import Upstash_QStash
         let service = try await Self.service()
         _ = try await service.accounts.open(owner: .init("acct_1"), allowance: nil)
         #expect(await service.serve(try Self.publish(token: nil)).status == .unauthorized)
-        let response = await service.serve(try Self.publish(token: "secret_9"))
+        let response = await service.serve(try Self.publish(token: "secret_of_at_least_32_characters_9"))
         #expect(response.status == .unauthorized)
         #expect(response.content == Self.bytes(#"{"error":"unauthorized"}"#))
         #expect(try await service.dispatch.pass(limit: 10).isEmpty)
@@ -124,7 +124,7 @@ import Upstash_QStash
         #expect(await service.serve(try Self.publish(token: second.token.text)).status == .ok)
         #expect(try await service.dispatch.pass(limit: 10).count == 1)
         let request = try #require(service.sent.requests.withLock { $0.first })
-        let claims = Upstash.QStash.Signature.Claims(destination: "https://example.com/hook?a=b", body: Self.bytes("hello"), moment: Self.moment.seconds, id: "msg_1.1")
+        let claims = try Upstash.QStash.Signature.claims(destination: "https://example.com/hook?a=b", body: Self.bytes("hello"), moment: Self.moment.seconds, id: "msg_1.1")
         let token = try #require(Upstash.QStash.Signature(claims, key: .init(second.signing.current))).token
         #expect(request.headers[.init(unchecked: "Upstash-Signature")].map(\.description) == [token])
         let day = Time.Instant(secondsSinceUnixEpoch: 86_400 * 20_000)

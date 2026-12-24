@@ -38,7 +38,7 @@ import Upstash_QStash
         return (messages, Upstash.QStash.API.served(Upstash.QStash.API(over: messages, keys: keys, now: now)))
     }
 
-    static let keys = Upstash.QStash.Signature.Keys(current: "sig_current", next: "sig_next")
+    static let keys = Upstash.QStash.Signature.Keys(current: "sig_current_key_of_32_characters", next: "sig_next")
 
     static func database() async throws -> SQLite.Database {
         let database = try SQLite.Database()
@@ -178,10 +178,10 @@ import Upstash_QStash
         let leased = try await Delivery.Queue(database, now: { moment }).lease(limit: 1)
         #expect(leased.map(\.owner) == [Delivery.Owner("a")])
         let headers = try #require(leased.first.flatMap { Upstash.QStash.Signature.headers(for: $0, key: Self.keys.current, moment: moment) })
-        let claims = Upstash.QStash.Signature.Claims(destination: address, body: Self.bytes("hello"), moment: 1000, id: "msg_1.1")
+        let claims = try Upstash.QStash.Signature.claims(destination: address, body: Self.bytes("hello"), moment: 1000, id: "msg_1.1")
         #expect(
             headers == [
-                Self.field("Upstash-Signature", try #require(Upstash.QStash.Signature(claims, key: "sig_current")).token),
+                Self.field("Upstash-Signature", try #require(Upstash.QStash.Signature(claims, key: Self.keys.current)).token),
                 Self.field("Upstash-Message-Id", "msg_1"),
                 Self.field("Upstash-Retried", "0"),
             ]
