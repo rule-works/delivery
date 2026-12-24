@@ -1,7 +1,7 @@
 import Cardinal
 import Delivery
 import Delivery_SQL
-import ISO_9075_Call_Level_Interface
+import ISO_9075_3
 import SQL
 import Time
 
@@ -13,7 +13,7 @@ extension Delivery.Ledger {
 }
 
 extension Delivery.Ledger.Exhausted: SQL.Transaction {
-    func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(ISO.`9075`.Error) -> Swift.Bool {
+    func run(_ connection: borrowing some ISO.`9075`.`3`.Connection & ~Copyable & ~Escapable) throws(ISO.`9075`.`3`.Error) -> Swift.Bool {
         guard let allowance = try Delivery.Account.Record.all.of(owner).held().fetch.one(connection)?.allowance else { return false }
         let day = moment.day
         let messages = Delivery.Message.Record.all.of(owner)

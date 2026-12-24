@@ -2,7 +2,7 @@ import Delivery
 import Delivery_Schema
 import Delivery_Store
 import Delivery_Test_Support
-import ISO_9075_Call_Level_Interface
+import ISO_9075_3
 import PostgreSQL
 import PostgreSQL_SQL
 import PostgreSQL_Test_Support
@@ -27,7 +27,7 @@ struct `Law Tests` {
         let violations = try await SQL_Test_Support::Laws.violations(
             installing: Delivery_Schema.migrator(),
             on: PostgreSQL.Test.Database.database,
-            schema: { database throws(ISO.`9075`.Error) in try await database.schema() }
+            schema: { database throws(ISO.`9075`.`3`.Error) in try await database.schema() }
         )
         #expect(violations == [])
     }

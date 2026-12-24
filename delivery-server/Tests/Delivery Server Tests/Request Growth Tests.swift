@@ -57,7 +57,7 @@
 
             private static func opened(_ database: PostgreSQL.Database, _ served: Delivery.Server.Served) async -> Swift.String {
                 do throws(any Swift.Error) {
-                    try await database.write { (connection: borrowing PostgreSQL.Connection) throws(ISO.`9075`.Error) in
+                    try await database.write { (connection: borrowing PostgreSQL.Connection) throws(ISO.`9075`.`3`.Error) in
                         _ = try connection.execute(#"UPDATE "messages" SET "cancelled" = NULL, "attempts" = 1000000"#)
                         _ = try connection.execute(#"UPDATE "attempts" SET "status" = 500"#)
                     }

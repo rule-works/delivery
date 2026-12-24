@@ -1,6 +1,6 @@
 import Delivery_Schema
 import File_System
-import ISO_9075_Information_Schema
+import ISO_9075_11
 import SQL
 import SQL_Macros
 import SQL_Migrations
@@ -22,7 +22,7 @@ import Testing
         let recorded = Self.text(at: snapshot) ?? ""
         let violations = SQL_Test_Support::Laws.violations(of: schema, snapshot: recorded, ignoring: ["_sql_migrations"])
         if !violations.isEmpty {
-            try File(snapshot).write.atomic(ISO.`9075`.Schema(tables: schema.tables.filter { $0.name != "_sql_migrations" }).description)
+            try File(snapshot).write.atomic(ISO.`9075`.`11`.Schema(tables: schema.tables.filter { $0.name != "_sql_migrations" }).description)
         }
         #expect(violations.isEmpty, "the schema changed: __Snapshots__/schema.txt is re-recorded; commit it")
     }
@@ -39,7 +39,7 @@ import Testing
         let violations = try await SQL_Test_Support::Laws.violations(
             installing: Delivery_Schema.migrator(),
             on: try SQLite.Database(),
-            schema: { database throws(ISO.`9075`.Error) in try await database.schema() }
+            schema: { database throws(ISO.`9075`.`3`.Error) in try await database.schema() }
         )
         #expect(violations == [])
     }

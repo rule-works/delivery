@@ -1,6 +1,6 @@
 import Delivery
 import Delivery_SQL
-import ISO_9075_Call_Level_Interface
+import ISO_9075_3
 import SQL
 import Time
 
@@ -14,8 +14,8 @@ extension Delivery.Ledger {
 }
 
 extension Delivery.Ledger.Publishing: SQL.Transaction {
-    func run(_ connection: borrowing some ISO.`9075`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Delivery.Message {
-        let exhausted = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
+    func run(_ connection: borrowing some ISO.`9075`.`3`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Delivery.Message {
+        let exhausted = try Delivery.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
             try Delivery.Ledger.Exhausted(owner: owner, moment: moment).run(connection)
         }
         guard !exhausted else { throw .exhausted }
@@ -30,7 +30,7 @@ extension Delivery.Ledger.Publishing: SQL.Transaction {
             accepted: moment,
             cancelled: nil
         )
-        let kept = try Delivery.Refusal.database { () throws(ISO.`9075`.Error) in
+        let kept = try Delivery.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
             try Delivery.Message.Record.insert {
                 Delivery.Message.Record(message, of: owner)
             } existing: {

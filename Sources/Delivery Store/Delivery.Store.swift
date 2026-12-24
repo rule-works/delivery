@@ -1,11 +1,11 @@
 public import Delivery
 import Delivery_Schema
-public import ISO_9075_Call_Level_Interface
+public import ISO_9075_3
 public import SQL
 public import SQL_Migrations
 
 extension Delivery {
-    public struct Store<Database: ISO.`9075`.Database>: Sendable {
+    public struct Store<Database: ISO.`9075`.`3`.Database>: Sendable {
         public let database: Database
 
         public init(_ database: Database) {
@@ -26,8 +26,8 @@ extension Delivery.Store {
     ) async throws(SQL.Migrator<Database>.Error) {
         let statements = messages.map { Delivery_Schema.Version1.message($0.id, of: owner.name, headers: $0.headers, body: $0.body) }
         try await Delivery_Schema.migrator(for: Database.self).migrate(store.database, before: "Delivery 2")
-        do throws(ISO.`9075`.Error) {
-            try await store.database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.Error) in
+        do throws(ISO.`9075`.`3`.Error) {
+            try await store.database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
                 for statement in statements { try statement.execute(connection) }
             }
         } catch {
