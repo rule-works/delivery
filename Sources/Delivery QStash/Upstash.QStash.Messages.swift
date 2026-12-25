@@ -12,6 +12,8 @@ public import Upstash_QStash
 extension Upstash.QStash.Messages {
     public typealias Program<Output> = Operation.Program<Delivery.Messages.Call, Output, Upstash.QStash.Failure>
 
+    typealias Refusable<Output> = Operation.Program<Delivery.Messages.Call, Output, Delivery.Refusal>
+
     public init(over messages: Delivery.Messages, now: @escaping @Sendable () -> Time.Instant) {
         self.init(
             publish: { input throws(Upstash.QStash.Failure) in try await Self.publish(input, now: now).run(on: messages) },
@@ -29,36 +31,24 @@ extension Upstash.QStash.Messages {
         } catch {
             return .failed(error)
         }
-        return .call(.root, Delivery.Messages.Publish.self, .init(draft: draft)) { message in
-            do throws(Delivery.Refusal) {
-                return .done(Upstash.QStash.Published(messageId: .init(rawValue: try message().id.text)))
-            } catch {
-                return .failed(Upstash.QStash.Failure(error))
-            }
-        }
+        return Refusable<Delivery.Message>.call(.root, Delivery.Messages.Publish.self, .init(draft: draft))
+            .map { Upstash.QStash.Published(messageId: .init(rawValue: $0.id.text)) }
+            .failure(map: Upstash.QStash.Failure.init)
     }
 
     public static func get(_ input: Get.Input) -> Program<Upstash.QStash.Message> {
-        .call(.root, Delivery.Messages.Message.self, .init(id: .init(input.id.description))) { detail in
-            do throws(Delivery.Refusal) {
-                let detail = try detail()
+        Refusable<Delivery.Message.Detail>.call(.root, Delivery.Messages.Message.self, .init(id: .init(input.id.description)))
+            .failure(map: Upstash.QStash.Failure.init)
+            .flatMap { detail in
                 guard case .waiting = detail.standing else { return .failed(Upstash.QStash.Failure(.notFound)) }
                 return .done(Upstash.QStash.Message(detail.message))
-            } catch {
-                return .failed(Upstash.QStash.Failure(error))
             }
-        }
     }
 
     public static func cancel(_ input: Cancel.Input) -> Program<Upstash.QStash.Cancelled> {
-        .call(.root, Delivery.Messages.Cancel.self, .init(id: .init(input.id.description))) { detail in
-            do throws(Delivery.Refusal) {
-                _ = try detail()
-                return .done(Upstash.QStash.Cancelled())
-            } catch {
-                return .failed(Upstash.QStash.Failure(error))
-            }
-        }
+        Refusable<Delivery.Message.Detail>.call(.root, Delivery.Messages.Cancel.self, .init(id: .init(input.id.description)))
+            .map { _ in Upstash.QStash.Cancelled() }
+            .failure(map: Upstash.QStash.Failure.init)
     }
 }
 

@@ -19,22 +19,20 @@ extension Delivery.Dispatch {
     public static func program(limit: Cardinal) -> Program<[Delivery.Attempt]> {
         .call(queue, Delivery.Queue.Lease.self, .init(limit: limit)) { leased in
             do throws(Delivery.Refusal) {
-                return attempts(of: ArraySlice(try leased()), after: [])
+                return Program<Delivery.Attempt>.traverse(try leased(), attempt)
             } catch {
                 return .failed(error)
             }
         }
     }
 
-    static func attempts(of leased: ArraySlice<Delivery.Message.Leased>, after done: [Delivery.Attempt]) -> Program<[Delivery.Attempt]> {
-        guard let first = leased.first else { return .done(done) }
-        return .call(sender, Delivery.Sender.Send.self, .init(leased: first)) { outcome in
-            Program<Delivery.Attempt>.call(
+    static func attempt(of leased: Delivery.Message.Leased) -> Program<Delivery.Attempt> {
+        .call(sender, Delivery.Sender.Send.self, .init(leased: leased)) { outcome in
+            .call(
                 queue,
                 Delivery.Queue.Record.self,
-                .init(message: first.message.id, number: first.number, outcome: outcome())
+                .init(message: leased.message.id, number: leased.number, outcome: outcome())
             )
-            .flatMap { attempts(of: leased.dropFirst(), after: done + [$0]) }
         }
     }
 
