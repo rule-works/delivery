@@ -142,7 +142,7 @@ extension Delivery.Server.Command {
                 size: 0,
                 media: []
             ),
-            now: { Time.Instant(secondsSinceUnixEpoch: Time.Instant.realtime().seconds) },
+            now: { Time.Instant.realtime().floored(to: Time.Second.self) },
             make: {
                 var generator = Swift.SystemRandomNumberGenerator()
                 return Secret.Token(Secret(using: &generator).encoded)
