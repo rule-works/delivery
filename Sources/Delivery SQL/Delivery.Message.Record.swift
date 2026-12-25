@@ -66,12 +66,12 @@ extension Delivery.Message.Record: Lease.Attempted {
     public static var expiry: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { \.lease }
 
     public static var limit: KeyPath<Definition, SQL.Columns.Stored<Self, Cardinal>> { \.attempts }
+
+    public static var scheduled: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { \.due }
 }
 
 extension Delivery.Message.Record.Definition {
     package var open: some SQL.Query.Expression<Swift.Bool> { cancelled.is(nil) && !concluded }
-
-    package var next: some SQL.Query.Expression<Delivery.Stamp> { resumption ?? due }
 
     package var latest: some SQL.Query.Expression<Delivery.Stamp?> { attempted.select { $0.at.max() } }
 }
@@ -87,10 +87,6 @@ extension SQL.Where where From == Delivery.Message.Record {
 
     package func open() -> Self {
         self.where { $0.open }
-    }
-
-    package func due(at now: Time.Instant) -> Self {
-        open().where { $0.next <= Delivery.Stamp(now) }
     }
 
     package func cancel(at moment: Time.Instant) -> SQL.UpdateOf<From> {
@@ -112,17 +108,9 @@ extension SQL.Where where From == Delivery.Message.Record {
 }
 
 extension Delivery.Message.Record {
-    package static func leasing(at now: Time.Instant, until: Time.Instant, limit: Cardinal) -> SQL.UpdateOf<Self> {
-        Self.all.due(at: now).order { ($0.due, $0.id) }.take(at: now, until: until, limit: limit)
-    }
-
     package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
         Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }
             .limit(Swift.Int(clamping: limit))
-    }
-
-    package static func numbered(_ ids: [Swift.String]) -> some SQL.Statement<(Delivery.Message.Record, Cardinal)> {
-        Self.where { $0.id.in(ids) }.order { ($0.due, $0.id) }.select { ($0, $0.number) }
     }
 }
 

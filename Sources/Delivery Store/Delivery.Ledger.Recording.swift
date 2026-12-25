@@ -17,15 +17,6 @@ extension Delivery.Ledger {
     }
 }
 
-extension Delivery.Ledger.Recording {
-    var wait: Swift.Duration {
-        let (seconds, attoseconds) = backoff.delay(after: number).components
-        let whole = attoseconds > 0 && seconds < Swift.Int64.max ? seconds + 1 : seconds
-        let room = Swift.Int64.max.subtractingReportingOverflow(moment.seconds)
-        return .seconds(room.overflow ? whole : min(whole, room.partialValue))
-    }
-}
-
 extension Delivery.Ledger.Recording: SQL.Transaction {
     func run(_ connection: borrowing some ISO.`9075`.`3`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Delivery.Attempt {
         let kept: Delivery.Attempt.Record
@@ -34,7 +25,7 @@ extension Delivery.Ledger.Recording: SQL.Transaction {
                 number,
                 of: id.text,
                 verdict: Delivery.Attempt.Outcome.delivered(outcome) ? .accepted : .rejected,
-                delay: wait,
+                delay: backoff.delay(after: number),
                 at: moment,
                 on: connection
             ) { next in
