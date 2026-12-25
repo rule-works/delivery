@@ -211,7 +211,6 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 7519", package: "ietf-rfc-7519"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),

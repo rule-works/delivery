@@ -137,10 +137,10 @@ import Upstash_QStash
                     destination: "https://example.com/hook",
                     method: "POST",
                     header: ["X-Customer": ["c1", "c2"]],
-                    body: "{}",
+                    body: Self.bytes("{}"),
                     maxRetries: 2,
-                    notBefore: 1_000_000,
-                    createdAt: 1_000_000
+                    notBefore: Time.Instant(secondsSinceUnixEpoch: 1000),
+                    createdAt: Time.Instant(secondsSinceUnixEpoch: 1000)
                 )
         )
         #expect(try await client.messages.cancel(id: "msg_1") == Upstash.QStash.Cancelled(cancelled: 1))
