@@ -49,7 +49,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/throttle", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9075-3", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/iso-9075-11", branch: "main"),
-        .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
+        .package(url: "https://github.com/rule-codes/sqlite", branch: "main", traits: ["SQL"]),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
         .package(url: "https://github.com/rule-codes/lease", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
