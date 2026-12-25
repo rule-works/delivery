@@ -10,11 +10,7 @@ extension Delivery_Schema {
         for database: Database.Type = Database.self
     ) -> SQL.Migrator<Database> {
         var migrator = SQL.Migrator<Database>()
-        migrator.register("Delivery 1") { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
-            for statement in Delivery_Schema.Version1.statements {
-                _ = try connection.execute(statement.query)
-            }
-        }
+        migrator.register("Delivery 1", statements: Delivery_Schema.Version1.statements)
         migrator.register("Delivery 2") { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
             for statement in Delivery_Schema.Version2.before { try statement.execute(connection) }
             let ids = try Delivery_Schema.Version2.ids.fetch.all(connection, maximum: .max)
