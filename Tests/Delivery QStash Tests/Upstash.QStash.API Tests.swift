@@ -114,7 +114,7 @@ import Upstash_QStash
         for (name, value) in [("Upstash-Retries", "9223372036854775807"), ("Upstash-Delay", "9223372036854775807s"), ("Upstash-Delay", "400d"), ("Upstash-Not-Before", "9223372036854775807")] {
             #expect(await serve(try Self.publish("/v2/publish/https://example.com/hook", [(name, value)])).status == .badRequest)
         }
-        #expect(await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Delay", "10")])).status == .notFound)
+        #expect(await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Delay", "10")])).status == .badRequest)
         await #expect(throws: Delivery.Refusal.notFound) { try await messages.message(id: .init("msg_1")) }
     }
 
