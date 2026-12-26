@@ -61,8 +61,8 @@ extension Delivery.Attempt.Record.Definition {
 }
 
 extension SQL.Where where From == Delivery.Attempt.Record {
-    package func of(_ messages: some SQL.Statement<Swift.String>) -> Self {
-        self.where { $0.message.in(messages) }
+    package func of(_ owner: Delivery.Owner) -> Self {
+        self.where { $0.message.in(Delivery.Message.Record.all.of(owner).select { $0.id }) }
     }
 
     package func made(from start: Time.Instant, to end: Time.Instant) -> Self {

@@ -17,24 +17,15 @@ extension Delivery.Laws {
         let laws = SQL_Test_Support::Laws.Collector()
         let database = store.database
         guard await laws.attempt("the schema installs", { try await Delivery.Store.install(store) }) != nil else { return laws.violations }
-        let backoff: Throttle.Backoff
-        do throws(Throttle.Error) {
-            backoff = try Throttle.Backoff(first: .seconds(10), ceiling: .seconds(25))
-        } catch {
-            laws.record("a wait of ten seconds is a backoff", expected: "no error", actual: "\(error)")
-            return laws.violations
+        let waits = await laws.attempt("a wait of ten seconds is a backoff") { () throws(Throttle.Error) in
+            try Throttle.Backoff(first: .seconds(10), ceiling: .seconds(25))
         }
+        guard let backoff = waits else { return laws.violations }
         func messages(_ seconds: Swift.Int64, _ owner: Swift.String = "a", name: Swift.String = "") -> Delivery.Messages {
             Delivery.Messages(database, owner: .init(owner), now: { SQL_Test_Support::Laws.instant(seconds) }, name: { .init(name) })
         }
         func queue(_ seconds: Swift.Int64) -> Delivery.Queue { Delivery.Queue(database, backoff: backoff, now: { SQL_Test_Support::Laws.instant(seconds) }) }
-        let destination: Delivery.Destination
-        do throws(Delivery.Destination.Refusal) {
-            destination = try Delivery.Destination("https://example.com/hook")
-        } catch {
-            laws.record("a public https address is a destination", expected: "no error", actual: "\(error)")
-            return laws.violations
-        }
+        guard let destination = await destination(laws) else { return laws.violations }
         let headers: IETF.RFC.`9110`.Message.Headers = [
             IETF.RFC.`9110`.Field(name: .contentType, value: .init(unchecked: "application/json")),
             IETF.RFC.`9110`.Field(name: .init(unchecked: "X-Note"), value: .init(unchecked: "a: b")),
@@ -241,13 +232,7 @@ extension Delivery.Laws {
         }
         let admission = Delivery.Admission(database)
         let (first, second, nobody) = (Delivery.Owner("law_first"), Delivery.Owner("law_second"), Delivery.Owner("law_nobody"))
-        let destination: Delivery.Destination
-        do throws(Delivery.Destination.Refusal) {
-            destination = try Delivery.Destination("https://example.com/hook")
-        } catch {
-            laws.record("a public https address is a destination", expected: "no error", actual: "\(error)")
-            return laws.violations
-        }
+        guard let destination = await destination(laws) else { return laws.violations }
 
         let opened = try await accounts(day).open(owner: first, allowance: 1)
         let signing = Delivery.Account.Signing(current: .init("law_2"), next: .init("law_3"))
@@ -361,5 +346,13 @@ extension Delivery.Laws {
             ["no refusal", "exhausted"]
         )
         return laws.violations
+    }
+}
+
+extension Delivery.Laws {
+    private static func destination(_ laws: SQL_Test_Support::Laws.Collector) async -> Delivery.Destination? {
+        await laws.attempt("a public https address is a destination") { () throws(Delivery.Destination.Refusal) in
+            try Delivery.Destination("https://example.com/hook")
+        }
     }
 }

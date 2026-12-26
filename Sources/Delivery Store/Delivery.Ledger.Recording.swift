@@ -38,6 +38,6 @@ extension Delivery.Ledger.Recording: SQL.Transaction {
             case .unavailable: throw .unavailable
             }
         }
-        return Delivery.Attempt(message: id, number: number, at: moment, outcome: outcome, next: kept.next)
+        return .init(kept)
     }
 }
