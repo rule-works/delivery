@@ -28,7 +28,7 @@ extension Delivery.Store {
         try await Delivery_Schema.migrator(for: Database.self).migrate(store.database, before: "Delivery 2")
         do throws(ISO.`9075`.`3`.Error) {
             try await store.database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
-                for statement in statements { try statement.execute(connection) }
+                try statements.execute(connection)
             }
         } catch {
             throw .database(error)

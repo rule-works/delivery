@@ -56,7 +56,7 @@ extension Delivery.Attempt.Record.Definition {
     package var last: some SQL.Query.Expression<Swift.Bool> { next.is(nil) }
 
     package var refused: some SQL.Query.Expression<Swift.Bool> {
-        status.is(nil) || status < #bind(Delivery.Attempt.Outcome.successes.lowerBound) || status >= #bind(Delivery.Attempt.Outcome.successes.upperBound)
+        status.is(nil) || status < #bind(IETF.RFC.`9110`.Status.successfulCodes.lowerBound) || status >= #bind(IETF.RFC.`9110`.Status.successfulCodes.upperBound)
     }
 }
 
