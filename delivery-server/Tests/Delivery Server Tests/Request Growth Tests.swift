@@ -127,7 +127,7 @@
                 now: { Time.Instant(secondsSinceUnixEpoch: 3_600) },
                 make: {
                     var generator = Swift.SystemRandomNumberGenerator()
-                    return Secret.Token(Secret(using: &generator).encoded)
+                    return Secret.Token(Secret(using: &generator))
                 },
                 name: { .random() }
             )

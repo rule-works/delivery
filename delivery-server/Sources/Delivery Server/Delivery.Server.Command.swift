@@ -145,7 +145,7 @@ extension Delivery.Server.Command {
             now: { Time.Instant.realtime().floored(to: Time.Second.self) },
             make: {
                 var generator = Swift.SystemRandomNumberGenerator()
-                return Secret.Token(Secret(using: &generator).encoded)
+                return Secret.Token(Secret(using: &generator))
             },
             name: { .random() }
         )
