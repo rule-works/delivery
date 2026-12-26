@@ -106,7 +106,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             } catch {
                 throw .unserved("the database could not be opened: \(error.kind)")
             }
-            logging = database.log(over: PostgreSQL.Database.Bound()) { line in print(line) }
+            logging = database.log(over: .init()) { line in print(line) }
             served = try await Self.served(over: database, secret: secret)
         } else {
             let database: SQLite.Database
