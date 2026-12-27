@@ -295,6 +295,9 @@ let package = Package(
             name: "Delivery Store Tests",
             dependencies: [
                 .target(name: "Delivery"),
+                .target(name: "Delivery SQL"),
+                .product(name: "SQL", package: "sql"),
+                .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .target(name: "Delivery Store"),
                 .target(name: "Delivery Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),

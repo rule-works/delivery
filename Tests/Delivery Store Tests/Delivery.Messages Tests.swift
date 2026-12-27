@@ -1,6 +1,9 @@
 import Cardinal
 import Delivery
+import Delivery_SQL
 import Delivery_Store
+import ISO_9075_3
+import SQL
 import SQLite
 import SQLite_SQL
 import Testing
@@ -20,6 +23,10 @@ import Time
         )
         _ = try await queue.lease(limit: 1)
         _ = try await queue.record(message: .init("m1"), number: 1, outcome: .unreachable)
+        let numbers = try await database.read { (connection: borrowing SQLite.Database.Connection) throws(ISO.`9075`.`3`.Error) in
+            try Delivery.Attempt.Record.all.select { $0[keyPath: Delivery.Attempt.Record.number] }.fetch.all(connection, maximum: 10)
+        }
+        #expect(numbers == [1])
 
         let cancelled = try await messages.cancel(id: .init("m1"))
 
