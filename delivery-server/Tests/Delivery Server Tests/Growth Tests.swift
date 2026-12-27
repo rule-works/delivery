@@ -15,7 +15,7 @@ struct `Growth Tests` {
         // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
         private let counted = Mutex<Cardinal>(0)
 
-        func add(_ observation: SQL.Observation) { counted.withLock { $0 += observation.rows } }
+        func add(_ observation: SQL.Observation) { counted.withLock { $0 = $0.add.saturating(observation.rows) } }
 
         func read(_ ask: () async throws -> Void) async throws -> Cardinal {
             counted.withLock { $0 = 0 }

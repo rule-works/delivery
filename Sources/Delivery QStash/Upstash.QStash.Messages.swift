@@ -86,7 +86,7 @@ extension Upstash.QStash.Messages {
             headers: .init(type + input.forward),
             body: input.body,
             due: due,
-            limit: input.retries.map { $0 + .one } ?? Delivery.Message.Draft.limit
+            limit: input.retries.map { $0.add.saturating(.one) } ?? Delivery.Message.Draft.limit
         )
     }
 }

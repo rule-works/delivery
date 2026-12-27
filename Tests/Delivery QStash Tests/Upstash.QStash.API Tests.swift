@@ -77,6 +77,16 @@ import Upstash_QStash
         #expect(message.limit == 1)
     }
 
+    @Test func `the largest number of retries gives one attempt more, and the largest number there is is refused`() async throws {
+        let (messages, serve) = Self.service(on: try await Self.database())
+        let refused = await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Retries", "\(Swift.UInt.max)")]))
+        #expect(refused.status == .badRequest)
+        await #expect(throws: Delivery.Refusal.notFound) { try await messages.message(id: .init("msg_1")) }
+        let response = await serve(try Self.publish("/v2/publish/https://example.com/hook", [("Upstash-Retries", "100")]))
+        #expect(response.status == .ok)
+        #expect(try await messages.message(id: .init("msg_1")).message.limit == 101)
+    }
+
     @Test func `a feature that is not served is refused by name, and nothing is kept`() async throws {
         let (messages, serve) = Self.service(on: try await Self.database())
         for (name, value) in [("Upstash-Callback", "https://example.com/done"), ("Upstash-Deduplication-Id", "d1"), ("Upstash-Failure-Callback-Retries", "1")] {
