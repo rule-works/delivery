@@ -41,11 +41,7 @@ extension Delivery.Server.Served {
         make: @escaping @Sendable () throws(Delivery.Refusal) -> Secret.Token,
         name: @escaping @Sendable () throws(Delivery.Refusal) -> Delivery.Message.ID
     ) async throws(Delivery.Server.Failure) {
-        do throws(SQL.Migrator<Database>.Error) {
-            try await Delivery.Store.install(Delivery.Store(database))
-        } catch {
-            throw .unserved("the database could not be migrated: \(error)")
-        }
+        try await Self.migrate(database)
         let accounts = Delivery.Accounts(database, now: now, secret: make)
         let admission = Delivery.Admission(database)
         let sender = Delivery.Sender(over: client, signing: Upstash.QStash.Signature.signing(over: admission, now: now))
@@ -56,6 +52,16 @@ extension Delivery.Server.Served {
             publishing: Upstash.QStash.API.answer(over: admission, messages: { owner in Delivery.Messages(database, owner: owner, now: now, name: name) }, now: now),
             selling: Delivery.Accounts.answer(over: accounts, secret: secret)
         )
+    }
+}
+
+extension Delivery.Server.Served {
+    static func migrate<Database: ISO.`9075`.`3`.Database>(_ database: Database) async throws(Delivery.Server.Failure) {
+        do throws(SQL.Migrator<Database>.Error) {
+            try await Delivery.Store.install(Delivery.Store(database))
+        } catch {
+            throw .unserved("the database could not be migrated: \(error)")
+        }
     }
 }
 

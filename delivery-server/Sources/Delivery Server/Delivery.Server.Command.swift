@@ -26,6 +26,7 @@ extension Delivery.Server {
         var database: Swift.String?
         var local: Path::Path?
         var address = HTTP.Server.Address()
+        var migrating = false
 
         public init() {}
     }
@@ -59,7 +60,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
                 a mode of its own. With a PostgreSQL database DELIVERY_ACCOUNTS_SECRET must be set. \
                 Without a database address the server keeps everything in SQLite: in the file given with --local, \
                 else in memory, where it is lost when the process ends. \
-                The server migrates its database on start. \
+                The server migrates its database on start; with --migrate it does only that, sends nothing and needs no secret. \
                 The words of DELIVERY_FLAGS are read as more arguments, after those given.
                 """
         )
@@ -81,6 +82,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             ) { text throws(Command::Command.Error) in
                 do throws(Path::Path.Error) { return try Path::Path(validating: text) } catch { throw .validationFailed(reason: "\(text) is not a path") }
             }
+            Command::Command.Flag(\.migrating, name: .long(.literal("migrate")), help: .init(abstract: "Migrate the PostgreSQL database and stop: nothing is served or sent."))
             Command::Command.Group(\.address, schema: HTTP.Server.Address.schema)
         }
     }
@@ -97,6 +99,10 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
             case .given: throw .unreadable("--database")
             case .variable(let name): throw .unreadable(name)
             }
+        }
+        if migrating {
+            guard let configuration else { throw .missing(Self.variables.joined(separator: " or ")) }
+            return try await Self.migrate(configuration)
         }
         if let configuration {
             guard let secret else { throw .missing(Self.secret) }
@@ -131,6 +137,16 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
 }
 
 extension Delivery.Server.Command {
+    static func migrate(_ configuration: PostgreSQL.Configuration) async throws(Failure) {
+        let database: PostgreSQL.Database
+        do throws(PostgreSQL.Error) {
+            database = try PostgreSQL.Database(configuration: configuration)
+        } catch {
+            throw .unserved("the database could not be opened: \(error.kind)")
+        }
+        try await Delivery.Server.Served.migrate(database)
+    }
+
     static func served(over database: some ISO.`9075`.`3`.Database, secret: Swift.String) async throws(Failure) -> Delivery.Server.Served {
         try await Delivery.Server.Served(
             database: database,

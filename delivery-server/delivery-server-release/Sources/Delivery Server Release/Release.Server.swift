@@ -12,6 +12,7 @@ extension Release.Server {
                     health: try IETF.RFC.`3986`.URI("https://delivery.rule.codes/health"),
                     toolchain: try .static644,
                     platform: try OCI.Image.Platform("linux/amd64"),
+                    database: try .delivery,
                     folder: "delivery-server",
                     check: try .delivery
                 )

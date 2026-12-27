@@ -42,6 +42,13 @@ let package = Package(
                 .product(name: "Docker Release", package: "docker-api"),
             ]
         ),
+        .testTarget(
+            name: "Delivery Server Release Tests",
+            dependencies: [
+                .target(name: "Delivery Server Release"),
+                .product(name: "Release Server", package: "release"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
