@@ -114,6 +114,7 @@ let package = Package(
                 .product(name: "PostgreSQL Test Support", package: "postgresql"),
                 .product(name: "PostgreSQL Fill", package: "postgresql"),
                 .product(name: "Environment", package: "environment"),
+                .product(name: "Path", package: "path"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),

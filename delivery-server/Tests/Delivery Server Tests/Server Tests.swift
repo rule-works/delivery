@@ -3,6 +3,7 @@ import Cardinal
 import Delivery
 import Delivery_API
 import Domain_Name_System
+import File_System
 import HTTP
 import HTTP_Client
 import HTTP_Client_Public
@@ -13,8 +14,10 @@ import HTTP_Server_Socket
 import IETF_RFC_1035
 import IETF_RFC_9110
 import IP_Address
+import Path
 import PostgreSQL
 import PostgreSQL_SQL
+import SQL
 import SQLite
 import SQLite_SQL
 import Secret
@@ -63,7 +66,7 @@ struct World {
 
 @Suite(.timeLimit(.minutes(1)))
 struct `Server Tests` {
-    static func world() async throws -> World {
+    static func world(database: SQLite.Database? = nil) async throws -> World {
         let (arrivals, arrived) = AsyncStream<Void>.makeStream()
         let sent = World.Sent()
         // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
@@ -71,7 +74,7 @@ struct `Server Tests` {
         // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
         let named = Mutex(0)
         let served = try await Delivery.Server.Served(
-            database: try SQLite.Database(),
+            database: try database ?? SQLite.Database(),
             secret: .init(World.secret),
             client: HTTP.Client.Public(
                 connect: { _ in
@@ -103,11 +106,20 @@ struct `Server Tests` {
         return World(served: served, sent: sent, arrivals: arrivals)
     }
 
-    static func send(_ world: World, _ method: HTTP.Method, _ target: Swift.String, bearer: Swift.String? = nil, body: Swift.String? = nil) async throws -> HTTP.Router.Response {
+    static func text(of file: File.Path) throws -> Swift.String {
+        try File(file).read.full { view in
+            var bytes = [Swift.UInt8]()
+            for index in view.indices { bytes.append(view[index].bitPattern) }
+            return Swift.String(decoding: bytes, as: Swift.UTF8.self)
+        }
+    }
+
+    static func send(_ world: World, _ method: HTTP.Method, _ target: Swift.String, bearer: Swift.String? = nil, headers: [HTTP.Field] = [], body: Swift.String? = nil) async throws -> HTTP.Router.Response {
         var request = HTTP.Router.Request(method: method, target: try HTTP.Target(target), content: body.map { Swift.Array($0.utf8).map { Byte(bitPattern: $0) } })
         if let bearer {
             request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer \(bearer)")))
         }
+        for field in headers { request.headers.append(field) }
         return await Delivery.Server.Served.answer(world.served, request)
     }
 
@@ -152,6 +164,51 @@ struct `Server Tests` {
         let renewed = try await world.seller.renew(owner: owner)
         #expect(try await Self.send(world, .get, "/v2/keys", bearer: credentials.token.text).status == .unauthorized)
         #expect(try await Self.send(world, .get, "/v2/keys", bearer: renewed.token.text).status == .ok)
+    }
+
+    @Test
+    func `a publish with the SDK's telemetry headers leaves none of them in the database, its log or the delivery`() async throws {
+        let directory = try File.Path.Temporary.unique(prefix: "delivery-telemetry-")
+        try File.Directory(directory).create.recursive()
+        defer {
+            do throws(File.System.Delete.Error) {
+                try File.Directory(directory).delete.recursive()
+            } catch {
+                Issue.record("the database's directory was not deleted: \(error)")
+            }
+        }
+        let store = directory / "delivery.sqlite"
+        let database = try SQLite.Database(path: try Path::Path(validating: store.description))
+        // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.
+        let lines = Mutex<[Swift.String]>([])
+        let logging = database.log(over: .init(rows: 0, duration: .zero), database: "delivery") { line in lines.withLock { $0.append(line) } }
+        defer { logging.cancel() }
+        let world = try await Self.world(database: database)
+        let credentials = try await world.seller.open(owner: .init("acct_1"), allowance: nil)
+        let headers = [
+            ("Upstash-Telemetry-Sdk", "telemetry-sdk"),
+            ("Upstash-Telemetry-Runtime", "telemetry-runtime"),
+            ("Upstash-Telemetry-Platform", "telemetry-platform"),
+            ("Upstash-Forward-X-Kept", "kept-by-the-law"),
+        ].map { HTTP.Field(name: .init(unchecked: $0.0), value: .init(unchecked: $0.1)) }
+        let published = try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.token.text, headers: headers, body: "hello")
+        #expect(published.status == .ok)
+        #expect(try await world.served.dispatch.pass(limit: 10).count == 1)
+
+        var stored = try Self.text(of: store)
+        let journal = directory / "delivery.sqlite-wal"
+        if File(journal).stat.exists { stored += try Self.text(of: journal) }
+        #expect(stored.contains("kept-by-the-law"))
+        #expect(!stored.lowercased().contains("telemetry"))
+
+        let logged = lines.withLock { $0.joined(separator: "\n") }
+        #expect(logged.contains(#""messages""#))
+        #expect(!logged.lowercased().contains("telemetry"))
+
+        let request = try #require(world.sent.requests.withLock { $0.first })
+        let delivered = request.headers.map { "\($0.name.description): \($0.value.text)" }.joined(separator: "\n")
+        #expect(delivered.contains("kept-by-the-law"))
+        #expect(!delivered.lowercased().contains("telemetry"))
     }
 
     @Test
