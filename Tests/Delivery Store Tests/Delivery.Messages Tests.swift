@@ -32,4 +32,15 @@ import Time
 
         #expect(cancelled.attempts.map(\.outcome) == [.unreachable])
     }
+
+    @Test func `publishing at a moment whose day does not end is refused`() async throws {
+        let database = try SQLite.Database()
+        try await Delivery.Store.install(Delivery.Store(database))
+        let messages = Delivery.Messages(database, owner: .init("a"), now: { Time.Instant(secondsSinceUnixEpoch: .max) }, name: { .init("m1") })
+        let draft = Delivery.Message.Draft(destination: try Delivery.Destination("https://example.com/hook"), method: .post, headers: [], body: [], due: nil, limit: 3)
+
+        await #expect(throws: Delivery.Refusal.unreadable("the day of this moment ends past the last moment")) {
+            try await messages.publish(draft: draft)
+        }
+    }
 }

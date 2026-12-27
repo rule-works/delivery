@@ -15,8 +15,14 @@ extension Delivery.Ledger {
 
 extension Delivery.Ledger.Publishing: SQL.Transaction {
     func run(_ connection: borrowing some ISO.`9075`.`3`.Connection & ~Copyable & ~Escapable) throws(Delivery.Refusal) -> Delivery.Message {
+        let day: Swift.Range<Time.Instant>
+        do throws(Time.Instant.Error) {
+            day = try moment.day
+        } catch {
+            throw .unreadable("the day of this moment ends past the last moment")
+        }
         let exhausted = try Delivery.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
-            try Delivery.Ledger.Exhausted(owner: owner, moment: moment).run(connection)
+            try Delivery.Ledger.Exhausted(owner: owner, day: day).run(connection)
         }
         guard !exhausted else { throw .exhausted }
         let message = Delivery.Message(
