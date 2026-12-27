@@ -19,7 +19,11 @@ extension Release.Server.Check {
                             headers: [try IETF.RFC.`9110`.Field(name: "Authorization", value: "Bearer only-for-the-check-of-the-image")]
                         ),
                         .init(path: [], status: 404),
-                    ]
+                    ],
+                    replay: .init(
+                        census: try IETF.RFC.`3986`.URI("https://rule.codes/hooks/census/replay"),
+                        secret: .init(service: "census reading secret")
+                    )
                 )
             } catch {
                 throw Release.Server.Cause("\(error)")
