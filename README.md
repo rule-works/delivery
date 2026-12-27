@@ -72,6 +72,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Delivery.Queue` (struct)
 - `Delivery.Queue.Interface` (protocol)
 - `Delivery.Refusal` (enum)
+- `Delivery.SDK` (enum)
 - `Delivery.Sender` (struct)
 - `Delivery.Sender.Interface` (protocol)
 - `Delivery.Usage` (struct)

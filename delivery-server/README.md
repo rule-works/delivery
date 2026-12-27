@@ -21,6 +21,12 @@ Every other path is 404. A request body is at most 1 MiB.
 | --- | --- |
 | `Delivery Server` | The composition. `Delivery.Server.Command` reads the options and the environment and runs the server and the worker. `Delivery.Server.Served` migrates the database and holds the three answers and the dispatch. `Delivery.Message.ID.random()` makes a message id. |
 | `delivery-server` | The executable. |
+| `Delivery Server Check` | The server that the official QStash SDK is tried against: the composition over SQLite in memory, which writes each delivery to standard output instead of sending it; and the script that calls it with the SDK. |
+| `delivery-server-check` | Its executable. With `--script` it prints the script. Never in the image. |
+
+## The official SDK
+
+The workflow `QStash SDK` asks npm every day for the newest version of `@upstash/qstash`. Where it is new, `Delivery.Server.Check.script` runs publish, get, cancel and the check of a delivery's signature against `delivery-server-check`, with no Upstash account and no development server, and the package is installed without its install scripts. A pass writes the version and the day in `Delivery.SDK`; a failure opens an issue with the call that broke. By hand, a given version is tried and nothing is written: `gh workflow run qstash-sdk.yml -f version=2.13.0`.
 
 ## Environment
 

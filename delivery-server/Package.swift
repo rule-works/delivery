@@ -100,6 +100,40 @@ let package = Package(
             ],
             linkerSettings: [.unsafeFlags(["-Xlinker", "-z", "-Xlinker", "stack-size=2097152"], .when(platforms: [.linux]))]
         ),
+        // What the workflow "QStash SDK" runs the official SDK against. Never in the image of the server.
+        .target(
+            name: "Delivery Server Check",
+            dependencies: [
+                .target(name: "Delivery Server"),
+                .product(name: "Delivery", package: "delivery"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "HTTP Client Public", package: "http-client"),
+                .product(name: "HTTP Server", package: "http-server"),
+                .product(name: "HTTP Server Command", package: "http-server"),
+                .product(name: "HTTP Server Socket", package: "http-server"),
+                .product(name: "Domain Name System", package: "domain-name-system"),
+                .product(name: "IP Address", package: "ip-address"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "ISO 9945 Kernel Time", package: "iso-9945"),
+                .product(name: "Clock Concurrency", package: "clock"),
+                .product(name: "Environment", package: "environment"),
+                .product(name: "SQLite", package: "sqlite"),
+                .product(name: "SQLite SQL", package: "sqlite"),
+                .product(name: "Secret", package: "secret"),
+                .product(name: "Time", package: "time"),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+        .executableTarget(
+            name: "delivery-server-check",
+            dependencies: [
+                .target(name: "Delivery Server Check"),
+                .product(name: "Command", package: "command"),
+                .product(name: "Delivery", package: "delivery"),
+            ],
+            linkerSettings: [.unsafeFlags(["-Xlinker", "-z", "-Xlinker", "stack-size=2097152"], .when(platforms: [.linux]))]
+        ),
         .testTarget(
             name: "Delivery Server Tests",
             dependencies: [

@@ -1,0 +1,118 @@
+name: QStash SDK
+
+# Every day: where the npm package @upstash/qstash has a new version, it runs the calls we support against our own
+# server. A pass writes the version and the day in Sources/Delivery/Delivery.SDK.swift, which the site's page reads; a
+# failure opens an issue with the call that broke. A version given by hand is tried and changes nothing.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Try this version of @upstash/qstash, and change nothing
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: qstash-sdk-${{ github.ref }}
+
+jobs:
+  newest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.newest.outputs.version }}
+      try: ${{ steps.newest.outputs.try }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: newest
+        env:
+          GIVEN: ${{ inputs.version }}
+        run: |
+          tried=$(sed -n 's/.*static let version = "\(.*\)"$/\1/p' Sources/Delivery/Delivery.SDK.swift)
+          version=${GIVEN:-$(npm view @upstash/qstash version)}
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "not a version: $version"; exit 1; }
+          try=false
+          if [ -n "$GIVEN" ] || [ "$version" != "$tried" ]; then try=true; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "try=$try" >> "$GITHUB_OUTPUT"
+          echo "tried last: $tried, this run: $version, runs the calls: $try" >> "$GITHUB_STEP_SUMMARY"
+
+  try:
+    needs: newest
+    if: needs.newest.outputs.try == 'true'
+    runs-on: ubuntu-latest
+    container: mirror.gcr.io/library/swift:6.4
+    timeout-minutes: 75
+    # The new version's code runs here, so this job can write nothing.
+    permissions:
+      contents: read
+    outputs:
+      broke: ${{ steps.calls.outputs.broke }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # The committed pins are the last release's; this run is at the newest heads.
+      - run: rm -f delivery-server/Package.resolved
+      - uses: rule-codes/.github/.github/actions/install-system-deps@1d165acae2f828f8cd46d6e5be14f56671b9826f
+      - run: swift build --package-path delivery-server --product delivery-server-check
+      - id: calls
+        shell: bash
+        env:
+          VERSION: ${{ needs.newest.outputs.version }}
+        run: |
+          mkdir "$RUNNER_TEMP/sdk"
+          npm install --prefix "$RUNNER_TEMP/sdk" --ignore-scripts --no-audit --no-fund "@upstash/qstash@$VERSION"
+          server="$(swift build --package-path delivery-server --show-bin-path)/delivery-server-check"
+          "$server" --script > "$RUNNER_TEMP/qstash-sdk.mjs"
+          status=0
+          SDK="$RUNNER_TEMP/sdk" SERVER="$server" node "$RUNNER_TEMP/qstash-sdk.mjs" | tee "$RUNNER_TEMP/calls" || status=$?
+          echo "broke=$(sed -n 's/^broke: //p' "$RUNNER_TEMP/calls" | tail -n 1)" >> "$GITHUB_OUTPUT"
+          exit $status
+
+  record:
+    needs: [newest, try]
+    if: ${{ !cancelled() && !inputs.version && (needs.try.result == 'success' || needs.try.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      VERSION: ${{ needs.newest.outputs.version }}
+      BROKE: ${{ needs.try.outputs.broke }}
+      PASSED: ${{ needs.try.result == 'success' }}
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.PASSED == 'true'
+      - name: Name the version that passed
+        if: env.PASSED == 'true'
+        run: |
+          file=Sources/Delivery/Delivery.SDK.swift
+          sed -i \
+            -e "s/\(static let version = \)\".*\"/\1\"$VERSION\"/" \
+            -e "s/\(static let year = \).*/\1$(date -u +%Y)/" \
+            -e "s/\(static let month = \).*/\1$(date -u +%-m)/" \
+            -e "s/\(static let day = \).*/\1$(date -u +%-d)/" "$file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tried the QStash SDK $VERSION against our own server" -- "$file"
+          git push || { git pull --rebase && git push; }
+      - name: Open an issue with the call that broke
+        if: env.PASSED != 'true'
+        run: |
+          title="The QStash SDK $VERSION does not pass against our server"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[].title')
+          if grep -Fxq "$title" <<< "$open"; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" \
+            -f body="Broke: ${BROKE:-before the first call (the build or the installation failed)}"$'\n\n'"Run: $RUN" --silent
