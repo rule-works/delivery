@@ -20,7 +20,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["Command"]),
-        .package(url: "https://github.com/rule-interfaces/clever-cloud", branch: "main", traits: ["Release"]),
+        .package(url: "https://github.com/rule-interfaces/clever-cloud-api", branch: "main", traits: ["Release"]),
         .package(url: "https://github.com/rule-interfaces/docker-api", branch: "main", traits: ["Release"]),
     ],
     targets: [
@@ -28,7 +28,7 @@ let package = Package(
             name: "Delivery Server Release",
             dependencies: [
                 .product(name: "Release Server", package: "release"),
-                .product(name: "Clever Cloud", package: "clever-cloud"),
+                .product(name: "Clever Cloud", package: "clever-cloud-api"),
             ]
         ),
         .executableTarget(
@@ -36,8 +36,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery Server Release"),
                 .product(name: "Release Command", package: "release"),
-                .product(name: "Clever Cloud", package: "clever-cloud"),
-                .product(name: "Clever Cloud Release", package: "clever-cloud"),
+                .product(name: "Clever Cloud", package: "clever-cloud-api"),
+                .product(name: "Clever Cloud Release", package: "clever-cloud-api"),
                 .product(name: "Docker", package: "docker-api"),
                 .product(name: "Docker Release", package: "docker-api"),
             ]
