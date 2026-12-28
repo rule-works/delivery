@@ -5,12 +5,13 @@ The server leaf of delivery: one process that answers the QStash API and the acc
 | Path | Who may ask | What answers |
 | --- | --- | --- |
 | `/v2/…` | A customer, with the bearer token of an account. | `Upstash.QStash.API.answer(over:messages:now:)`: publish, get, cancel and keys, as Upstash QStash answers them. |
-| `/accounts/…` | The site that sells the service, with the shared secret as its bearer token. | `Delivery.Accounts.answer(over:secret:)`: open an account, renew its token, read its usage. Any other caller gets 401. |
+| `/accounts/…` | The site that sells the service, with the shared secret as its bearer token. | `Delivery.Accounts.answer(over:secret:)`: open an account, renew its token, read its usage, and close it. Any other caller gets 401. |
 | `/health` | Anyone. | 200 while the database can be read, 503 when it cannot. `/health/live` answers 200 without reading it. |
 
 Every other path is 404. A request body is at most 1 MiB.
 
 - **The worker.** The process runs `Delivery.Dispatch.pass` in a loop beside the server: up to 16 messages a pass, the next pass at once while a pass is full, else after one second. A pass that the database refuses is tried again after one second and writes nothing; `/health` shows a database that cannot be read. SIGTERM ends the server and the worker together.
+- **Deleting.** Once an hour the process deletes each message that was delivered, failed or cancelled 30 days ago (`Delivery.Queue.purge`), and closing an account deletes all its messages at once. A message goes with its body, headers, destination and attempts; of each attempt the owner and the moment stay, so the usage that is charged does not change.
 - **Sending.** A message goes out through http-client's public client over the network transport and the system's resolver: no redirect is followed, no address that is not globally reachable is sent to, and an exchange gets 30 seconds. Each attempt is signed with the current signing key of the message's owner.
 - **Secrets.** A token and a signing key are each a `Secret` of the package secret: 32 bytes from Swift's `SystemRandomNumberGenerator`, the operating system's random source, written as 43 characters of Base64url. A message id is `msg_` and 18 such bytes.
 - **The log.** No secret is printed or logged: the server writes one line per request, with the path and without its query, and a failure names a variable, never its value. The destination of a publish can hold a secret in its path, so that line shows `/v2/publish/<redacted>`.

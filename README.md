@@ -45,6 +45,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Delivery` (enum)
 - `Delivery.Account` (struct)
+- `Delivery.Account.Closure` (struct)
 - `Delivery.Account.Credentials` (struct)
 - `Delivery.Account.Limit` (struct)
 - `Delivery.Account.Signing` (struct)
@@ -102,6 +103,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Delivery.Account.Record` (struct)
 - `Delivery.Attempt.Record` (struct)
+- `Delivery.Attempt.Spent` (struct)
 - `Delivery.Message.Record` (struct)
 
 ### Delivery_Schema
@@ -125,6 +127,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `renew(owner:)`: `PUT /`
 - `limit(owner:allowance:)`: `PUT /`
 - `usage(owner:from:to:)`: `GET /`
+- `close(owner:)`: `DELETE /`
 
 ### `Delivery.Admission`
 
@@ -147,6 +150,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `lease(limit:)`
 - `record(message:number:outcome:)`
+- `purge(limit:)`
 
 ### `Delivery.Sender`
 
@@ -155,5 +159,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Laws
 
 - `Delivery.Laws.accounts(of:)`
+- `Delivery.Laws.retention(of:)`
 - `Delivery.Laws.violations(migrating:)`
 - `Delivery.Laws.violations(of:)`

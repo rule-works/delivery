@@ -73,6 +73,10 @@ extension Delivery.Message.Record: Lease.Attempted {
 extension Delivery.Message.Record.Definition {
     package var open: some SQL.Query.Expression<Swift.Bool> { cancelled.is(nil) && !concluded }
 
+    package func ended(by moment: Time.Instant) -> some SQL.Query.Expression<Swift.Bool> {
+        attempted.where { $0.last && $0.at <= Delivery.Stamp(moment) }.exists() || (!concluded && cancelled <= Delivery.Stamp?.some(Delivery.Stamp(moment)))
+    }
+
     package var latest: some SQL.Query.Expression<Delivery.Stamp?> { attempted.select { $0.at.max() } }
 }
 
@@ -93,6 +97,10 @@ extension SQL.Where where From == Delivery.Message.Record {
         update { $0.cancelled = #bind(moment) }
     }
 
+    package func ended(by moment: Time.Instant) -> Self {
+        self.where { $0.ended(by: moment) }
+    }
+
     package func failed() -> Self {
         self.where { $0.cancelled.is(nil) && $0.attempted.where { $0.last && $0.refused }.exists() }
     }
@@ -108,6 +116,15 @@ extension SQL.Where where From == Delivery.Message.Record {
 }
 
 extension Delivery.Message.Record {
+    package static var deleting: Time.Instant { .init(secondsSinceUnixEpoch: -1) }
+
+    package static func expire(by moment: Time.Instant, limit: Cardinal) -> SQL.UpdateOf<Self> {
+        let first = Self.all.ended(by: moment).order { $0.id }.limit(Swift.Int(clamping: limit)).select { $0.id }
+        return Self.where { $0.id.in(first) }.ended(by: moment).hold(until: Self.deleting)
+    }
+
+    package static var expired: SQL.Where<Self> { Self.where { $0.lease.eq(Delivery.Stamp(Self.deleting)) } }
+
     package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
         Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }
             .limit(Swift.Int(clamping: limit))

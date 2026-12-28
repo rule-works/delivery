@@ -23,3 +23,6 @@ TABLE "messages"
   "accepted" INT NOT NULL
   "cancelled" INT
   "lease" INT NOT NULL
+TABLE "spent"
+  "owner" TEXT NOT NULL
+  "at" INT NOT NULL

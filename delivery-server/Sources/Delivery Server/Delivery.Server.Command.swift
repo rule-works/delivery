@@ -127,7 +127,7 @@ extension Delivery.Server.Command: Command::Command.`Protocol` {
         }
         defer { logging?.cancel() }
         do throws(HTTP.Server.Responder.Error) {
-            try await served.responder.serve(host: address.bind, port: address.port, beside: [{ await served.work(on: Swift.ContinuousClock()) }])
+            try await served.responder.serve(host: address.bind, port: address.port, beside: [{ await served.work(on: Swift.ContinuousClock()) }, { await served.purge(on: Swift.ContinuousClock()) }])
         } catch .unbound(_, _, let reason) {
             throw .unserved(address.refusal(of: "delivery-server", reason: reason))
         } catch {

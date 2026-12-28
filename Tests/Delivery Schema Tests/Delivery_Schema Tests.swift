@@ -11,7 +11,7 @@ import Testing
 
 @Suite(.timeLimit(.minutes(1))) struct `Delivery_Schema Tests` {
     @Test func `the migrator holds one migration per version, in order`() {
-        #expect(Delivery_Schema.migrator(for: SQLite.Database.self).names == ["Delivery 1", "Delivery 2"])
+        #expect(Delivery_Schema.migrator(for: SQLite.Database.self).names == ["Delivery 1", "Delivery 2", "Delivery 3"])
     }
 
     @Test func `a fresh SQLite database holds the recorded schema`() async throws {

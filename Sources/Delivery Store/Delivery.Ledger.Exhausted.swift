@@ -17,6 +17,7 @@ extension Delivery.Ledger.Exhausted: SQL.Transaction {
         guard let allowance = try Delivery.Account.Record.all.of(owner).held().fetch.one(connection)?.allowance else { return false }
         let used = try Delivery.Attempt.Record.all.made(from: day.lowerBound, to: day.upperBound).of(owner).fetch.count(connection)
         let open = try Delivery.Message.Record.all.of(owner).open().fetch.count(connection)
-        return used.add.saturating(open) >= allowance
+        let deleted = try Delivery.Attempt.Spent.all.of(owner).made(from: day.lowerBound, to: day.upperBound).fetch.count(connection)
+        return Cardinal(Swift.UInt(used + deleted + open)) >= allowance
     }
 }

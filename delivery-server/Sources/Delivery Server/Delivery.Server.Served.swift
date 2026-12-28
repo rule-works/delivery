@@ -26,6 +26,7 @@ extension Delivery.Server {
     public struct Served: Swift.Sendable {
         public let accounts: Delivery.Accounts
         public let dispatch: Delivery.Dispatch
+        public let queue: Delivery.Queue
         public let health: HTTP.Server.Health
         let publishing: @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response
         let selling: @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response
@@ -44,10 +45,12 @@ extension Delivery.Server.Served {
         try await Self.migrate(database)
         let accounts = Delivery.Accounts(database, now: now, secret: make)
         let admission = Delivery.Admission(database)
+        let queue = Delivery.Queue(database, now: now)
         let sender = Delivery.Sender(over: client, signing: Upstash.QStash.Signature.signing(over: admission, now: now))
         self.init(
             accounts: accounts,
-            dispatch: Delivery.Dispatch(queue: Delivery.Queue(database, now: now), sender: sender),
+            dispatch: Delivery.Dispatch(queue: queue, sender: sender),
+            queue: queue,
             health: HTTP.Server.Health([HTTP.Server.Probe { await database.reachable }]),
             publishing: Upstash.QStash.API.answer(over: admission, messages: { owner in Delivery.Messages(database, owner: owner, now: now, name: name) }, now: now),
             selling: Delivery.Accounts.answer(over: accounts, secret: secret)
@@ -89,6 +92,17 @@ extension Delivery.Server.Served {
             log: { event in HTTP.Server.Responder.stderr(Self.redaction.redacted(event)) },
             answer: { request in await Self.answer(served, request) }
         )
+    }
+
+    /// Deletes what the retention time is over for, again at once while a round is full.
+    public func purge(limit: Cardinal = 500, every interval: Swift.Duration = .seconds(3600), on clock: some Clock.`Protocol`<Swift.Duration>) async {
+        await clock.run(every: interval) {
+            do throws(Delivery.Refusal) {
+                return try await queue.purge(limit: limit) >= limit
+            } catch {
+                return false
+            }
+        }
     }
 
     public func work(limit: Cardinal = 16, every interval: Swift.Duration = .seconds(1), on clock: some Clock.`Protocol`<Swift.Duration>) async {

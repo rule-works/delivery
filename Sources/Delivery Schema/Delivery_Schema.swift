@@ -22,6 +22,7 @@ extension Delivery_Schema {
             }
             try Delivery_Schema.Version2.after.execute(connection)
         }
+        migrator.register("Delivery 3", statements: Delivery_Schema.Version3.statements)
         return migrator
     }
 }

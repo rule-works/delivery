@@ -38,7 +38,8 @@ struct `Delivery.Dispatch Tests` {
             lease: { _ in [first, second] },
             record: { input in
                 Delivery.Attempt(message: input.message, number: input.number, at: Self.moment, outcome: input.outcome, next: nil)
-            }
+            },
+            purge: { _ in 0 }
         )
         let sender = Delivery.Sender(send: { input in input.leased == first ? .answered(status: 200) : .unreachable })
         // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
@@ -78,7 +79,8 @@ struct `Delivery.Dispatch Tests` {
     func `a pass that cannot lease sends nothing`() async {
         let queue = Delivery.Queue(
             lease: { _ throws(Delivery.Refusal) in throw .unavailable },
-            record: { _ throws(Delivery.Refusal) in throw .unavailable }
+            record: { _ throws(Delivery.Refusal) in throw .unavailable },
+            purge: { _ throws(Delivery.Refusal) in throw .unavailable }
         )
         let sender = Delivery.Sender(send: { _ in .unreachable })
         // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
@@ -104,7 +106,8 @@ struct `Delivery.Dispatch Tests` {
                 lease: { _ in [first] },
                 record: { input in
                     Delivery.Attempt(message: input.message, number: input.number, at: Self.moment, outcome: input.outcome, next: nil)
-                }
+                },
+                purge: { _ in 0 }
             ),
             sender: Delivery.Sender(send: { _ in .answered(status: 200) })
         )

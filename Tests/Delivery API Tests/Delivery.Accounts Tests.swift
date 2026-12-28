@@ -115,6 +115,11 @@ import Time
         }
         #expect(try await sent.usage(owner: first, from: Self.day, to: end) == Delivery.Usage(attempts: 1))
         #expect(try await sent.usage(owner: first, from: end, to: end + .seconds(86_400)) == Delivery.Usage(attempts: 0))
+        for owner in [first, nobody] {
+            let closed = await Self.result { () async throws(Delivery.Refusal) in try await direct.accounts.close(owner: owner) }
+            #expect(await Self.result { () async throws(Delivery.Refusal) in try await sent.close(owner: owner) } == closed)
+        }
+        #expect(try await sent.usage(owner: first, from: Self.day, to: end) == Delivery.Usage(attempts: 1))
     }
 
     @Test func `a call without the shared secret is refused with 401, and nothing is opened`() async throws {

@@ -31,7 +31,6 @@ extension Delivery.Laws {
             IETF.RFC.`9110`.Field(name: .init(unchecked: "X-Note"), value: .init(unchecked: "a: b")),
         ]
         let body: [Byte] = [Swift.UInt8]([0x7B, 0x7D, 0x00, 0xFF]).map { Byte(bitPattern: $0) }
-
         laws.expect("an owner with no messages has none that failed", try await messages(100).failed(limit: 10, after: nil), [])
         laws.expect("an empty queue leases nothing", try await queue(100).lease(limit: 10), [])
 
@@ -207,7 +206,7 @@ extension Delivery.Laws {
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(1102, "c").failed(limit: 10, after: first.id) },
             "notFound"
         )
-        return laws.violations + (try await accounts(of: store))
+        return laws.violations + (try await accounts(of: store)) + (try await retention(of: store))
     }
 }
 

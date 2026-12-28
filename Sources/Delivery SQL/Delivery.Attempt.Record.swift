@@ -65,8 +65,18 @@ extension SQL.Where where From == Delivery.Attempt.Record {
         self.where { $0.message.in(Delivery.Message.Record.all.of(owner).select { $0.id }) }
     }
 
+    package func of(_ messages: SQL.Where<Delivery.Message.Record>) -> Self {
+        self.where { $0.message.in(messages.select { $0.id }) }
+    }
+
     package func made(from start: Time.Instant, to end: Time.Instant) -> Self {
         self.where { $0.at >= Delivery.Stamp(start) && $0.at < Delivery.Stamp(end) }
+    }
+}
+
+extension Delivery.Attempt.Record {
+    package static func removal(of messages: SQL.Where<Delivery.Message.Record>) -> SQL.DeleteOf<Self> {
+        Self.all.of(messages).delete()
     }
 }
 
