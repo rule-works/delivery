@@ -28,7 +28,7 @@
             if: Environment.read("DELIVERY_GROWTH") != nil,
             "set POSTGRES_HOST and DELIVERY_GROWTH, and run in release, to measure the requests"
         ),
-        .postgreSQL(configuration: .test, setUp: []),
+        .postgreSQL(setUp: []),
         .serialized,
         .timeLimit(.minutes(10))
     )
@@ -85,7 +85,7 @@
 
         @Test func `every request is measured at two sizes of the store`() async throws {
             let path = try #require(Environment.read("DELIVERY_GROWTH"))
-            let database = PostgreSQL.Test.Database.database
+            let database = try #require(PostgreSQL.Test.Database.current)
             try await Delivery.Store.install(Delivery.Store(database))
             let served = try await Self.served(over: database)
 

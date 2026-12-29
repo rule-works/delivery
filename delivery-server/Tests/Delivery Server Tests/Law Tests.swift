@@ -1,9 +1,9 @@
-import Environment
 import Command
 import Delivery
 import Delivery_Schema
 import Delivery_Store
 import Delivery_Test_Support
+import Environment
 import ISO_9075_3
 import PostgreSQL
 import PostgreSQL_SQL
@@ -23,7 +23,8 @@ struct `Law Tests` {
 
     @Test
     func `the second migration keeps every stored message's body and headers on PostgreSQL`() async throws {
-        #expect(await Delivery.Laws.violations(migrating: Delivery.Store(PostgreSQL.Test.Database.database)) == [])
+        let database = try #require(PostgreSQL.Test.Database.current)
+        #expect(await Delivery.Laws.violations(migrating: Delivery.Store(database)) == [])
     }
 
     @Test
@@ -38,7 +39,7 @@ struct `Law Tests` {
 
     @Test
     func `with --migrate the server migrates the database and ends, without its secret, and refuses to without a database`() async throws {
-        let configuration = PostgreSQL.Test.Database.database.configuration
+        let configuration = try #require(PostgreSQL.Test.Database.current).configuration
         let address = "postgres://\(configuration.user)@\(configuration.host):\(configuration.port)/\(configuration.database)?sslmode=disable"
         for _ in 0..<2 {
             var command = try Command::Command.parse(Delivery.Server.Command.self, from: ["--migrate", "--database", address], initial: .init())
