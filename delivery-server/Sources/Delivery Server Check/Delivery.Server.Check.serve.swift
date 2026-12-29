@@ -55,9 +55,7 @@ extension Delivery.Server.Check {
     }
 
     static func written(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) -> IETF.RFC.`9110`.Message.Response<[Byte]> {
-        let field = { (name: HTTP.Field.Name) in request.headers.first { $0.name == name }?.value.text ?? "-" }
-        let body = (request.content ?? []).map { Swift.String(Swift.UInt16(Swift.UInt8(bitPattern: $0)) | 0x100, radix: 16).dropFirst() }.joined()
-        print("delivery \(field(.init(unchecked: "Upstash-Message-Id"))) \(field(.init(unchecked: "Upstash-Signature"))) \(body)")
+        print(Delivery.Server.Check.Line(request: request))
         return IETF.RFC.`9110`.Message.Response(status: .ok)
     }
 }

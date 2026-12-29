@@ -116,14 +116,10 @@ extension SQL.Where where From == Delivery.Message.Record {
 }
 
 extension Delivery.Message.Record {
-    package static var deleting: Time.Instant { .init(secondsSinceUnixEpoch: -1) }
-
     package static func expire(by moment: Time.Instant, limit: Cardinal) -> SQL.UpdateOf<Self> {
         let first = Self.all.ended(by: moment).order { $0.id }.limit(Swift.Int(clamping: limit)).select { $0.id }
-        return Self.where { $0.id.in(first) }.ended(by: moment).hold(until: Self.deleting)
+        return Self.where { $0.id.in(first) }.ended(by: moment).withdraw()
     }
-
-    package static var expired: SQL.Where<Self> { Self.where { $0.lease.eq(Delivery.Stamp(Self.deleting)) } }
 
     package static func failures(of owner: Delivery.Owner, after last: Delivery.Message.ID?, limit: Cardinal) -> SQL.SelectOf<Self> {
         Self.all.of(owner).failed().after(last, of: owner).order { ($0.latest.desc(), $0.id.desc()) }

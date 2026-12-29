@@ -114,6 +114,7 @@ let package = Package(
                 .product(name: "HTTP Server Socket", package: "http-server"),
                 .product(name: "Domain Name System", package: "domain-name-system"),
                 .product(name: "IP Address", package: "ip-address"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "ISO 9945 Kernel Time", package: "iso-9945"),
                 .product(name: "Clock Concurrency", package: "clock"),
@@ -138,6 +139,7 @@ let package = Package(
             name: "Delivery Server Tests",
             dependencies: [
                 .target(name: "Delivery Server"),
+                .target(name: "Delivery Server Check"),
                 .product(name: "Delivery", package: "delivery"),
                 .product(name: "Delivery API", package: "delivery"),
                 .product(name: "Delivery Store", package: "delivery"),
