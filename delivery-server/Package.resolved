@@ -1,5 +1,5 @@
 {
-  "originHash" : "3f3975cafbaf1ab45a9dda380b035d878992b4a7c996f7e71a302fae4a412c56",
+  "originHash" : "0a7e933448edcb524f0738e1a97623b6465f260094fbf3a8e5fdcf2603c92ed6",
   "pins" : [
     {
       "identity" : "addition",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/rule-codes/addition",
       "state" : {
         "branch" : "main",
-        "revision" : "814a91f71ed6a4cbd9f3210912eb8da856eea083"
+        "revision" : "642d4aa1bafadcaf63a9381a2449063f30ff5814"
       }
     },
     {
@@ -16,7 +16,7 @@
       "location" : "https://github.com/rule-codes/affine",
       "state" : {
         "branch" : "main",
-        "revision" : "453b74ab0d04184b8d25bf08ed1a6e53e138038b"
+        "revision" : "c5f153501f86417b088249dfbdbbc14e42e995f7"
       }
     },
     {
@@ -25,7 +25,7 @@
       "location" : "https://github.com/rule-codes/algebra",
       "state" : {
         "branch" : "main",
-        "revision" : "caafe6ec23de4a51843c1e6a98c931aed3f48ad2"
+        "revision" : "289ce7d4daf5464f75b4d07257ea7d5cf9067f94"
       }
     },
     {
@@ -34,7 +34,7 @@
       "location" : "https://github.com/rule-codes/always",
       "state" : {
         "branch" : "main",
-        "revision" : "b5e68940ad08dda9a90fdb50ef6eec12cfc924c1"
+        "revision" : "7217c658669541d425fb4622c886232bbd9c80df"
       }
     },
     {
@@ -43,7 +43,7 @@
       "location" : "https://github.com/rule-codes/angle",
       "state" : {
         "branch" : "main",
-        "revision" : "cbfe573398c33e5fbd6f5644c7f3417adee6aa4a"
+        "revision" : "25f907914531905e6a928921bc0f20d3d58a135c"
       }
     },
     {
@@ -52,7 +52,7 @@
       "location" : "https://github.com/rule-codes/append",
       "state" : {
         "branch" : "main",
-        "revision" : "73c72b9485f3352be1a35ad7362af2f67d015e9e"
+        "revision" : "3f2616d8787e5d3b087d88d47ec330c3af46f30f"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/rule-codes/apple-darwin",
       "state" : {
         "branch" : "main",
-        "revision" : "65c306993abf2f5167a8c87faaa595fa5aa0e7a2"
+        "revision" : "91a0502676467e9ea61d23ab2954fadfa81dadb4"
       }
     },
     {
@@ -70,7 +70,7 @@
       "location" : "https://github.com/rule-codes/apple-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "bfdc40debf290c3fe0d8ab11d34914091038ebfd"
+        "revision" : "7a3fc87ec4304b6bd6b9e8c5e7e5f61ad48962df"
       }
     },
     {
@@ -79,7 +79,7 @@
       "location" : "https://github.com/rule-codes/arc",
       "state" : {
         "branch" : "main",
-        "revision" : "f4444cd4206021c3310b1e302c6f057b14491dd3"
+        "revision" : "7d89b9ec090cde709b0b81a6c07339ee347201e9"
       }
     },
     {
@@ -88,7 +88,7 @@
       "location" : "https://github.com/rule-codes/argument",
       "state" : {
         "branch" : "main",
-        "revision" : "89b3ed89d803b0f613b497def5880c059429f4f7"
+        "revision" : "46c3483ec91bc9f13bd4cc841d26a96e2f236576"
       }
     },
     {
@@ -97,7 +97,7 @@
       "location" : "https://github.com/rule-codes/array",
       "state" : {
         "branch" : "main",
-        "revision" : "aa01f12f2f49f7cc24187888a34855f1961273a3"
+        "revision" : "239edb214e56cc6d28ae75511c38e5309ea4c5f8"
       }
     },
     {
@@ -106,7 +106,7 @@
       "location" : "https://github.com/rule-codes/ascii",
       "state" : {
         "branch" : "main",
-        "revision" : "3ef89e89a0032394ea22398788f43a4de9236e19"
+        "revision" : "34642847e04ba71a8a02dce291c9b3bb7f29409d"
       }
     },
     {
@@ -115,7 +115,7 @@
       "location" : "https://github.com/rule-codes/async",
       "state" : {
         "branch" : "main",
-        "revision" : "eacf244a01b586fcb5ad2e9bd54956e2c12383fd"
+        "revision" : "6db55cf397e1b9d2355f344ee8799550e1b7544c"
       }
     },
     {
@@ -124,7 +124,7 @@
       "location" : "https://github.com/rule-codes/axis",
       "state" : {
         "branch" : "main",
-        "revision" : "8d59e8e3a21f66aeb845068143c4651a6927ec36"
+        "revision" : "0ab389e58db77b75e43cc7128346c8a39ae43490"
       }
     },
     {
@@ -133,7 +133,7 @@
       "location" : "https://github.com/rule-codes/ball",
       "state" : {
         "branch" : "main",
-        "revision" : "4825fa36ebca73c5154a4c32c3504ac4618e6dd6"
+        "revision" : "5d6f45808c3b018c4b200698f695273c5d6169a1"
       }
     },
     {
@@ -142,7 +142,7 @@
       "location" : "https://github.com/rule-codes/bezier",
       "state" : {
         "branch" : "main",
-        "revision" : "e758567ea1475982d87e4dde91cbc49365d7a487"
+        "revision" : "e14645a5a87f6f364fdb3d7ab006129d75988438"
       }
     },
     {
@@ -151,7 +151,7 @@
       "location" : "https://github.com/rule-codes/binary",
       "state" : {
         "branch" : "main",
-        "revision" : "44d5c1660ea389590d431e1be0afb88961128148"
+        "revision" : "512ad7375e4bde58ce467cc501d430300aa88329"
       }
     },
     {
@@ -160,7 +160,7 @@
       "location" : "https://github.com/rule-codes/bit",
       "state" : {
         "branch" : "main",
-        "revision" : "de7bbbd4627838209863e979aecab4140b98697b"
+        "revision" : "bc52d94b1c86e500cae16082c5288d6f947b1778"
       }
     },
     {
@@ -169,7 +169,7 @@
       "location" : "https://github.com/rule-codes/bitset",
       "state" : {
         "branch" : "main",
-        "revision" : "d7487d4d8f1d82e38b7abb0fc9f8e906a9c36219"
+        "revision" : "226c828926e7b196e17987409e1949951394ca87"
       }
     },
     {
@@ -178,7 +178,7 @@
       "location" : "https://github.com/rule-codes/buffer",
       "state" : {
         "branch" : "main",
-        "revision" : "32fe39e1d5b73e70fe48de344e9a98a708af7771"
+        "revision" : "bc1ca72e8c1ad96e52b209fed8521b12c53f4924"
       }
     },
     {
@@ -187,7 +187,7 @@
       "location" : "https://github.com/rule-codes/byte",
       "state" : {
         "branch" : "main",
-        "revision" : "d19f6686626a974bcf8f03192824c1cbd5da4be7"
+        "revision" : "4aba160963c47f121a29cb3f34bd1d1a13861b15"
       }
     },
     {
@@ -196,7 +196,7 @@
       "location" : "https://github.com/rule-codes/cache",
       "state" : {
         "branch" : "main",
-        "revision" : "b48517441b868ae8c3a0753a370301df0cfed0b0"
+        "revision" : "ea5b71781673a997bbd49f48b43c716492efe78b"
       }
     },
     {
@@ -205,7 +205,7 @@
       "location" : "https://github.com/rule-codes/calendar",
       "state" : {
         "branch" : "main",
-        "revision" : "e81a2ce6ca646548d36b712b5b025c5215597cec"
+        "revision" : "bc8c3d834187b5d94f80d2799960093f73dc5825"
       }
     },
     {
@@ -214,7 +214,7 @@
       "location" : "https://github.com/rule-codes/cardinal",
       "state" : {
         "branch" : "main",
-        "revision" : "f9d14ca3d446e69301a81981a0d6dae41c278b46"
+        "revision" : "0a1dd82e6f724d6971a896167a8df81ee486d177"
       }
     },
     {
@@ -223,7 +223,7 @@
       "location" : "https://github.com/rule-codes/carrier",
       "state" : {
         "branch" : "main",
-        "revision" : "f2ea0abc7465c5547d639dd8e9608c88a97e6098"
+        "revision" : "8045c040b214bfd750eff8e1a3619e927dc05cb9"
       }
     },
     {
@@ -232,7 +232,7 @@
       "location" : "https://github.com/rule-codes/checkpoint",
       "state" : {
         "branch" : "main",
-        "revision" : "b1be67d6f6d9fc58f18da5851f148af0828a19f4"
+        "revision" : "953272002fdbefdc6c32e333b06dcd4cf8fe31c4"
       }
     },
     {
@@ -241,7 +241,7 @@
       "location" : "https://github.com/rule-codes/clock",
       "state" : {
         "branch" : "main",
-        "revision" : "0277d6c34c9c72aa85c0fe2bd622a995bc9d3eff"
+        "revision" : "d1f889d884b81c25ad3a3cf3c482588ae8e265f6"
       }
     },
     {
@@ -250,7 +250,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "a76704786dc862f9862e01dabe6e94a64ed1309c"
+        "revision" : "43d65c5ab39f874d376058d7c118cce8b7c891ee"
       }
     },
     {
@@ -259,7 +259,7 @@
       "location" : "https://github.com/rule-codes/collection",
       "state" : {
         "branch" : "main",
-        "revision" : "03a3c3d9320aa878c39fb33563597307cc5ef896"
+        "revision" : "6ed54d18a372b871c2924fd4ad3e6e9b13da8cd7"
       }
     },
     {
@@ -268,7 +268,7 @@
       "location" : "https://github.com/rule-codes/command",
       "state" : {
         "branch" : "main",
-        "revision" : "2c67d779b76f9a3ef54766043c637a0a92923a88"
+        "revision" : "634baf3c18bc65349e09f56bdda03c728203b579"
       }
     },
     {
@@ -277,7 +277,7 @@
       "location" : "https://github.com/rule-codes/console",
       "state" : {
         "branch" : "main",
-        "revision" : "a81a325cf630e3419768f35102c266d990d95d0a"
+        "revision" : "0253742a069d546da23b60d8cbb4bc298bb30ca4"
       }
     },
     {
@@ -286,7 +286,7 @@
       "location" : "https://github.com/rule-codes/coordinate",
       "state" : {
         "branch" : "main",
-        "revision" : "d05e3118478e061e0741348565e0479888345087"
+        "revision" : "352b5720857937fb7041efc87a97c8590a9c2f63"
       }
     },
     {
@@ -295,7 +295,7 @@
       "location" : "https://github.com/rule-codes/coproduct",
       "state" : {
         "branch" : "main",
-        "revision" : "45b8ab23d7f91923267d182ab807a0c232f36fe2"
+        "revision" : "dbecd5dcd5364a200056f21440b6be5f88211cc0"
       }
     },
     {
@@ -304,7 +304,7 @@
       "location" : "https://github.com/rule-codes/cpu",
       "state" : {
         "branch" : "main",
-        "revision" : "d36d395296b1b20688d09562db6fd18609958a66"
+        "revision" : "48f823a9e210e4f705da08f842a222b90979c28e"
       }
     },
     {
@@ -313,7 +313,7 @@
       "location" : "https://github.com/rule-codes/crc",
       "state" : {
         "branch" : "main",
-        "revision" : "8e5c55726cfd6d60a664073d791910c53741cd18"
+        "revision" : "42ea06c0d273b1732456584c2785869d0c7d1e63"
       }
     },
     {
@@ -322,7 +322,7 @@
       "location" : "https://github.com/rule-codes/cursor",
       "state" : {
         "branch" : "main",
-        "revision" : "ffcc24680c9ec0942ddf73d8236ca32b7c8790e4"
+        "revision" : "273127f586c38c12a313673628d41c86ebc02448"
       }
     },
     {
@@ -331,7 +331,7 @@
       "location" : "https://github.com/rule-codes/cyclic",
       "state" : {
         "branch" : "main",
-        "revision" : "0ae0cfa29f2f73745e036b5fb49bbcf5fb8a6fed"
+        "revision" : "b29bc823c47854e8aca9185b8fc39da2facf63df"
       }
     },
     {
@@ -340,7 +340,7 @@
       "location" : "https://github.com/rule-codes/darwin",
       "state" : {
         "branch" : "main",
-        "revision" : "c266952de8549039db59dfed3002cc4af2ee78de"
+        "revision" : "13fc16487bc94440b81a35152a729aafa3387bfe"
       }
     },
     {
@@ -349,7 +349,7 @@
       "location" : "https://github.com/rule-codes/deque",
       "state" : {
         "branch" : "main",
-        "revision" : "9c2ea7d4ae9d82521d34c9e531b9adf70fac639a"
+        "revision" : "9f0eb7f744eebec14331e2b0320391de68f7845d"
       }
     },
     {
@@ -358,7 +358,7 @@
       "location" : "https://github.com/rule-codes/diagnostic",
       "state" : {
         "branch" : "main",
-        "revision" : "0ac84b8571cd17aae86ad2c2282124dcc6704eca"
+        "revision" : "e4f14da15798791b526cfe04e8d61869a9c54e8c"
       }
     },
     {
@@ -367,7 +367,7 @@
       "location" : "https://github.com/rule-codes/dictionary",
       "state" : {
         "branch" : "main",
-        "revision" : "dfefcb7821837737ebc7dab819b693c94c13b5da"
+        "revision" : "3a67003158c7adedc5aa46d5a85b8e75660f33a9"
       }
     },
     {
@@ -376,7 +376,7 @@
       "location" : "https://github.com/rule-codes/difference",
       "state" : {
         "branch" : "main",
-        "revision" : "44bc62374773f106964894c1c98e827c11cef614"
+        "revision" : "67c4f154c276355398a862dee7f74ab312d6abbf"
       }
     },
     {
@@ -385,7 +385,7 @@
       "location" : "https://github.com/rule-codes/direction",
       "state" : {
         "branch" : "main",
-        "revision" : "ef4f760926e05eee21e24aac4f25819bb438f5e2"
+        "revision" : "359de2e4e0a0dc09f4d3b97327ffea4f8691cb0f"
       }
     },
     {
@@ -394,7 +394,7 @@
       "location" : "https://github.com/rule-codes/displacement",
       "state" : {
         "branch" : "main",
-        "revision" : "90e86ad62aeb227d48b95a5b3b060429ec667184"
+        "revision" : "293850f785f36501dcb4444faf1c60c40a0d7205"
       }
     },
     {
@@ -403,7 +403,7 @@
       "location" : "https://github.com/rule-codes/division",
       "state" : {
         "branch" : "main",
-        "revision" : "290f91e09b6ddf24be3dcb66484e1d7fd0525ce6"
+        "revision" : "a74161c959cb5615c7811afa7f60d1c759a4ba06"
       }
     },
     {
@@ -412,7 +412,7 @@
       "location" : "https://github.com/rule-codes/domain-name-system",
       "state" : {
         "branch" : "main",
-        "revision" : "5fb711d3ec74841e5d6bf9cf63101bf759bd0cdc"
+        "revision" : "102dad8a26bb9eddf94e20ace6590b546d3ed5dc"
       }
     },
     {
@@ -421,7 +421,7 @@
       "location" : "https://github.com/rule-codes/dwarf",
       "state" : {
         "branch" : "main",
-        "revision" : "e27fa3ed27035689a22e30eec614b97fc572d1d4"
+        "revision" : "59c1197dc3e38edd83d802eb84ea9248ecfe3eee"
       }
     },
     {
@@ -430,7 +430,7 @@
       "location" : "https://github.com/rule-codes/ecma",
       "state" : {
         "branch" : "main",
-        "revision" : "06e2506372ec82c88e6891aa3447d128e41fb77c"
+        "revision" : "8798015c8baf660d53224253fe6d2fad203ec2cd"
       }
     },
     {
@@ -439,7 +439,7 @@
       "location" : "https://github.com/rule-codes/ecma-48",
       "state" : {
         "branch" : "main",
-        "revision" : "8eb95d2e94c10307f9b66f75f032e0fd16066691"
+        "revision" : "2bb2e953cf59458589bb31f8e11726f508617b5b"
       }
     },
     {
@@ -448,7 +448,7 @@
       "location" : "https://github.com/rule-codes/effect",
       "state" : {
         "branch" : "main",
-        "revision" : "a640df805d187c86a4c150af7e3ff582a6e78f02"
+        "revision" : "5b1ab6e2e869b77e2c5a494caf809ebd34aeeff9"
       }
     },
     {
@@ -457,7 +457,7 @@
       "location" : "https://github.com/rule-codes/either",
       "state" : {
         "branch" : "main",
-        "revision" : "cfa4b8f0a25f47f0fef1e8e1410478f8cddec012"
+        "revision" : "6a5d00c0a3a6b05beff09bdca6320bb4eac46bce"
       }
     },
     {
@@ -466,7 +466,7 @@
       "location" : "https://github.com/rule-codes/ellipse",
       "state" : {
         "branch" : "main",
-        "revision" : "892b724b21af434470a6cb454667651a68ce68cb"
+        "revision" : "4a87d52e2e657562b9e42d0023700fdf92d40278"
       }
     },
     {
@@ -475,7 +475,7 @@
       "location" : "https://github.com/rule-codes/environment",
       "state" : {
         "branch" : "main",
-        "revision" : "facedf738c90c7ab2fae4c5937b4313348fa527b"
+        "revision" : "b0cff647a2b9f8ca1f90ac4875441e52284ec0f5"
       }
     },
     {
@@ -484,7 +484,7 @@
       "location" : "https://github.com/rule-codes/error",
       "state" : {
         "branch" : "main",
-        "revision" : "af6ded352aa199e3b7beeca934cd1ac07a76403b"
+        "revision" : "fb87facb8ef3bdd8914b80efe8a2d1dd6a36fa8e"
       }
     },
     {
@@ -493,7 +493,7 @@
       "location" : "https://github.com/rule-codes/executor",
       "state" : {
         "branch" : "main",
-        "revision" : "e9191953e916df92f25387808188223a1478f05a"
+        "revision" : "b0d9cc7ab29e2ed0bee4652698a5203d1ea492d3"
       }
     },
     {
@@ -502,7 +502,7 @@
       "location" : "https://github.com/rule-codes/exponential",
       "state" : {
         "branch" : "main",
-        "revision" : "dc5f9f48a0fab660db04c43973b203401d07c2e5"
+        "revision" : "e77ad04cf04059e5ad4cce501f7ecc2cd1400287"
       }
     },
     {
@@ -511,7 +511,7 @@
       "location" : "https://github.com/rule-codes/file",
       "state" : {
         "branch" : "main",
-        "revision" : "587aaaa95fd9a79187d7bfe9cc538ac7dafb7070"
+        "revision" : "2c5ca2d8f0943e10aa9e1e1a241551cb41d908c3"
       }
     },
     {
@@ -520,7 +520,7 @@
       "location" : "https://github.com/rule-codes/file-system",
       "state" : {
         "branch" : "main",
-        "revision" : "5fdd988e10c09ceb7a79f244797cfb8f5524b783"
+        "revision" : "91392b736071d83c42aa64298fb59530a4eb11e4"
       }
     },
     {
@@ -529,7 +529,7 @@
       "location" : "https://github.com/rule-codes/finite",
       "state" : {
         "branch" : "main",
-        "revision" : "b1f76410731142df6747bfeb553d958058895bcf"
+        "revision" : "d92b687d84a9b1d510a3629ad95365c86376c054"
       }
     },
     {
@@ -538,16 +538,7 @@
       "location" : "https://github.com/rule-codes/fixed",
       "state" : {
         "branch" : "main",
-        "revision" : "415f8f2916c3925b27d4010949ba6ae5233e1e7d"
-      }
-    },
-    {
-      "identity" : "flatmap",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rule-codes/flatmap",
-      "state" : {
-        "branch" : "main",
-        "revision" : "360097d715f3d1266e45349edd150bf2867ca226"
+        "revision" : "a0c0a55c210748fbbf17598ce7e529f75461e58b"
       }
     },
     {
@@ -556,7 +547,7 @@
       "location" : "https://github.com/rule-codes/formatter",
       "state" : {
         "branch" : "main",
-        "revision" : "ae0cd377fe96ec845a44efb029770da636b525da"
+        "revision" : "d5d78ceda6983e151aed0f0ce984c812b73f7d88"
       }
     },
     {
@@ -565,7 +556,7 @@
       "location" : "https://github.com/rule-codes/functor",
       "state" : {
         "branch" : "main",
-        "revision" : "6ba78c254ea5a1d25b5f37e7964469a76f0aed7b"
+        "revision" : "285afef634cd11ca8cd53663b970658d7b884d1c"
       }
     },
     {
@@ -574,7 +565,7 @@
       "location" : "https://github.com/rule-codes/geometry",
       "state" : {
         "branch" : "main",
-        "revision" : "f5a2f746b09d156b2202fa8d28cc9168c5fd2900"
+        "revision" : "350fdfd52ba4ae6f1a02abca00a68769d2757e3b"
       }
     },
     {
@@ -583,7 +574,7 @@
       "location" : "https://github.com/rule-codes/google-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "69fe69132bf69e37efa3303b879f14f27e2fac42"
+        "revision" : "3b3dad58e95bfc144e3c669c1101cbe62f4bbdf8"
       }
     },
     {
@@ -592,7 +583,7 @@
       "location" : "https://github.com/rule-codes/google-robots-meta-tag",
       "state" : {
         "branch" : "main",
-        "revision" : "3a67846d9d21ff3d1dc759fbf6072c6837da79a5"
+        "revision" : "71f0228e766ae18aeffe177392832ba965e37b79"
       }
     },
     {
@@ -601,7 +592,7 @@
       "location" : "https://github.com/rule-codes/graph",
       "state" : {
         "branch" : "main",
-        "revision" : "57f23454016cc902317bcdd885036769ababeb63"
+        "revision" : "f1440c54f4e5368801657e5a847976dc16ad4b96"
       }
     },
     {
@@ -610,7 +601,7 @@
       "location" : "https://github.com/rule-codes/hash",
       "state" : {
         "branch" : "main",
-        "revision" : "8ec9616d9558822865dfc914e9b8f99dc0aa755a"
+        "revision" : "e831306b26e02b24f84776e45a2c8ba3375718a6"
       }
     },
     {
@@ -619,7 +610,7 @@
       "location" : "https://github.com/rule-codes/hash-table",
       "state" : {
         "branch" : "main",
-        "revision" : "94c4e26be9235986c5fa51c2aa39b348dfe1760b"
+        "revision" : "ed8a982c010e91bdde3732c44ad2b88330b4b64b"
       }
     },
     {
@@ -628,7 +619,7 @@
       "location" : "https://github.com/rule-codes/heap",
       "state" : {
         "branch" : "main",
-        "revision" : "4c42b223edac92ed046a71002771e736b41e4d3c"
+        "revision" : "4def6ef69df71c5ea779bf416ba1d710f16003a2"
       }
     },
     {
@@ -637,7 +628,7 @@
       "location" : "https://github.com/rule-codes/http",
       "state" : {
         "branch" : "main",
-        "revision" : "f747d93fb5bbe9f466b1b34b3ddb12606df79b08"
+        "revision" : "6cc7278c514417f6a540c44068910945a0bc38ca"
       }
     },
     {
@@ -646,7 +637,7 @@
       "location" : "https://github.com/rule-codes/http-client",
       "state" : {
         "branch" : "main",
-        "revision" : "f31881f6bd010b6b2cbbdae79186bc15733ac368"
+        "revision" : "e62e9837ee626a639f61dcf3da6181a061183541"
       }
     },
     {
@@ -655,7 +646,7 @@
       "location" : "https://github.com/rule-codes/http-router",
       "state" : {
         "branch" : "main",
-        "revision" : "4bd5a71cbc49cc5fb9668e0b0b46ef4d4ff804fe"
+        "revision" : "3989151b64307cbbff4e7c705a75f6ec58cbf983"
       }
     },
     {
@@ -664,7 +655,7 @@
       "location" : "https://github.com/rule-codes/http-server",
       "state" : {
         "branch" : "main",
-        "revision" : "0f8e0d6902677d2e5e158bd0ac65e10b4337ad60"
+        "revision" : "98bfb9a1f9ebf1f1109ced6b675513114a7fa2cd"
       }
     },
     {
@@ -673,7 +664,7 @@
       "location" : "https://github.com/rule-codes/huffman",
       "state" : {
         "branch" : "main",
-        "revision" : "aeb92a9c5efa9a0c0d2ee61b2ad82c83d337ad33"
+        "revision" : "b09fb141271d0ebfdeafcde28cc1685479cf88d8"
       }
     },
     {
@@ -682,7 +673,7 @@
       "location" : "https://github.com/rule-codes/iana-media-types",
       "state" : {
         "branch" : "main",
-        "revision" : "9cb3b66fa4b88cd23d127018a1732b4077b404c3"
+        "revision" : "23014e8174978a2c1558d7019a32b7e51b10e134"
       }
     },
     {
@@ -691,7 +682,7 @@
       "location" : "https://github.com/rule-codes/iana-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "24bda8c15ec45ae5bdb43abe7f5c48b58ba61977"
+        "revision" : "955b1c12a6a7d3536374f7df6ca09801ea4d4d9d"
       }
     },
     {
@@ -700,7 +691,7 @@
       "location" : "https://github.com/rule-codes/ietf-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "0553fc1890256fab4ddf20f30917e1d022fc633a"
+        "revision" : "073aa5a1934c60d74a0dd9ac7cd23420984a69a1"
       }
     },
     {
@@ -709,7 +700,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc",
       "state" : {
         "branch" : "main",
-        "revision" : "15f031c915bb1fa3dc9b2bf95300203c6cb26299"
+        "revision" : "44d737d7582b0b665f0176cebedcbc1d19f8239d"
       }
     },
     {
@@ -718,7 +709,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-1035",
       "state" : {
         "branch" : "main",
-        "revision" : "a40b1bc8470ca2a092b1a1725891f27bf5f1fe97"
+        "revision" : "0d2746cb7dbb0d432951e3414533996831c0a36e"
       }
     },
     {
@@ -727,7 +718,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-1123",
       "state" : {
         "branch" : "main",
-        "revision" : "b3382bff680b25159ae52fd77f5efe1ac25d52d4"
+        "revision" : "809bfdbc30404f96d9354e49945af9e5cde87929"
       }
     },
     {
@@ -736,7 +727,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-1951",
       "state" : {
         "branch" : "main",
-        "revision" : "3349bd60d91f9ebc3c9f8aaf48a2a1776f08199b"
+        "revision" : "7dbe4b318e5cd5e8cda12e280bf6da63916dde28"
       }
     },
     {
@@ -745,7 +736,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-1952",
       "state" : {
         "branch" : "main",
-        "revision" : "59bcbd6c2ac1af8fc6f0d566410667ed2935dcd0"
+        "revision" : "90e719e38bca1d9ef399b041de56b9ae69bf6aac"
       }
     },
     {
@@ -754,7 +745,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-2045",
       "state" : {
         "branch" : "main",
-        "revision" : "7296592f13e19f339da0708ca95782ce57fc754e"
+        "revision" : "0c9035fdf6ecffedab6e124c8156d0419800cf95"
       }
     },
     {
@@ -763,7 +754,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-2104",
       "state" : {
         "branch" : "main",
-        "revision" : "84d56566e22145dd7e6942bab1fb1537b9475152"
+        "revision" : "a9f0643b0476b05f39bf04faa58f2a2de054f0b3"
       }
     },
     {
@@ -772,7 +763,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3279",
       "state" : {
         "branch" : "main",
-        "revision" : "0efa79bf477a2779b2b90176d6c716e7c1cf9a9b"
+        "revision" : "2d473786e1367bb51e3d65ba118e3ab5089c8bae"
       }
     },
     {
@@ -781,7 +772,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3339",
       "state" : {
         "branch" : "main",
-        "revision" : "afe87be1aca15e618366e3f802077ca77ea48af4"
+        "revision" : "e70766168edf644c978d0728976535a38def1be1"
       }
     },
     {
@@ -790,7 +781,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3454",
       "state" : {
         "branch" : "main",
-        "revision" : "66865b9f14e276b852670e4515cf2bea547fe35e"
+        "revision" : "df161dac509050e32c70dbcf6fa824c8e98e3be0"
       }
     },
     {
@@ -799,7 +790,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3492",
       "state" : {
         "branch" : "main",
-        "revision" : "f23e4b364c4f72ffbed9a4d8f15ee3ae64d25534"
+        "revision" : "99554d76e7dc094fdc2083890d1679e5eb45a3e2"
       }
     },
     {
@@ -808,7 +799,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3986",
       "state" : {
         "branch" : "main",
-        "revision" : "edc88ac50d466f7c87272acdb4415dcae603eed2"
+        "revision" : "4859ee9334d662033a506ace5cccdeb93c285771"
       }
     },
     {
@@ -817,7 +808,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3987",
       "state" : {
         "branch" : "main",
-        "revision" : "1968dea8c6bc7079819e702f25a851e1e7c5fe7c"
+        "revision" : "9d2009ac48672f75929724a6c4b6583d3113e5e8"
       }
     },
     {
@@ -826,7 +817,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-4007",
       "state" : {
         "branch" : "main",
-        "revision" : "a39ece1e4880410dfefcf7c557ceac08e14bb359"
+        "revision" : "0ef5f5b8da6458f1287db685612f05b766cc8e31"
       }
     },
     {
@@ -835,7 +826,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-4013",
       "state" : {
         "branch" : "main",
-        "revision" : "a2f7cf02385cff6bae192b84ea7521a9485616b6"
+        "revision" : "da643d68e03ef20476f2c6451954d10f4817553f"
       }
     },
     {
@@ -844,7 +835,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-4158",
       "state" : {
         "branch" : "main",
-        "revision" : "f31a2515e19dc417c55a27db62010203ddce3c63"
+        "revision" : "53fccd6df96ee7c9ea77a2d19594e932728ef0f1"
       }
     },
     {
@@ -853,7 +844,16 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-4291",
       "state" : {
         "branch" : "main",
-        "revision" : "26c36e70a67ee26ee6447d1e93b286d4d9235a15"
+        "revision" : "6712ada6a6c0a8ccabff8cc96d3bad9dfd89f5d8"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-4518",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-4518",
+      "state" : {
+        "branch" : "main",
+        "revision" : "18251e9809a732e99a3ed1d5a74f858a6ad91ebb"
       }
     },
     {
@@ -862,7 +862,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-4648",
       "state" : {
         "branch" : "main",
-        "revision" : "544ae5ae7cdb0896b07d514819ed58e848712a0d"
+        "revision" : "1b63ace10c8b3c8449c8ccce3973d2385a20ea5f"
       }
     },
     {
@@ -871,7 +871,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5246",
       "state" : {
         "branch" : "main",
-        "revision" : "1508020aa0b83196643a30cc70b50b7f7aeb3e19"
+        "revision" : "e151b0efaaad3bf926702105cc6a038bc69d14b2"
       }
     },
     {
@@ -880,7 +880,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5280",
       "state" : {
         "branch" : "main",
-        "revision" : "e26eb81692786dfb00ad49a6383b7fd0736c95aa"
+        "revision" : "73a28dfd19b21fdab7e3d1666334dc2ef7b9f071"
       }
     },
     {
@@ -898,7 +898,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5289",
       "state" : {
         "branch" : "main",
-        "revision" : "61aff47eeb9658b07ed1729e150ab42363ed265d"
+        "revision" : "3c30b6c71dae302862922abc04ff9d321f0fa5dd"
       }
     },
     {
@@ -907,7 +907,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5321",
       "state" : {
         "branch" : "main",
-        "revision" : "8758f7278b94c1a08521ff17e2af877abe5e981c"
+        "revision" : "a92855b2c6e98e0d46edac471b1d11cf64c6c4b5"
       }
     },
     {
@@ -916,7 +916,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5322",
       "state" : {
         "branch" : "main",
-        "revision" : "d1cca9d7623aac7045b85a236119a5dfc3b34e27"
+        "revision" : "3465e832bb2ff49859fee378c8a8330fd803a1ac"
       }
     },
     {
@@ -925,7 +925,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5480",
       "state" : {
         "branch" : "main",
-        "revision" : "291ae8bcce4b182b7e80c32d68e061ae1a847908"
+        "revision" : "f1537b33ec4010832be5502bfb724bf15c4acba9"
       }
     },
     {
@@ -934,7 +934,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5646",
       "state" : {
         "branch" : "main",
-        "revision" : "10a43ad46352158f0ba5ce4c505e0628f0b91e15"
+        "revision" : "edb16c388faab75a7bf64cdf92d040f284870749"
       }
     },
     {
@@ -943,7 +943,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5746",
       "state" : {
         "branch" : "main",
-        "revision" : "d545a44872617f3d241fe8e067137863a007626e"
+        "revision" : "b28082d99ae17d5a8f809d1b2a3b922221cc0f0d"
       }
     },
     {
@@ -952,7 +952,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5758",
       "state" : {
         "branch" : "main",
-        "revision" : "ed5f5bd2a8c7f098e2a88300eb0d787157eb5837"
+        "revision" : "f341f06d1f2a5900ef7a120dd6be7c5a67735544"
       }
     },
     {
@@ -961,7 +961,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5802",
       "state" : {
         "branch" : "main",
-        "revision" : "250051f26fb70e34244c311f5b100604c068fb69"
+        "revision" : "7cce9a6d709bd65e33fdd8cbb92b975d3d698de3"
       }
     },
     {
@@ -970,7 +970,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5869",
       "state" : {
         "branch" : "main",
-        "revision" : "535d800a90cda3c592730f4fdf2bf0cbd18a8aef"
+        "revision" : "af51b4177818b1b6acc3ce524d3e4264ea99ca65"
       }
     },
     {
@@ -979,7 +979,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5890",
       "state" : {
         "branch" : "main",
-        "revision" : "94f53f2ca43e36b8d73cc5e9a6e0248e557e6358"
+        "revision" : "db290ceb82d795cac19b5b4b386d1fcd9d9a11cd"
       }
     },
     {
@@ -988,7 +988,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5915",
       "state" : {
         "branch" : "main",
-        "revision" : "daf416641ffc27bb719cc522150172ab81f06a0e"
+        "revision" : "3eee72638cfeaa3528e357991e68a201c638db60"
       }
     },
     {
@@ -997,7 +997,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5952",
       "state" : {
         "branch" : "main",
-        "revision" : "bc442d695db56adbfa239dc3eb166884c4d9a3cb"
+        "revision" : "2a488da5b16ba2db4e930aec9887355aed76beac"
       }
     },
     {
@@ -1006,7 +1006,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5958",
       "state" : {
         "branch" : "main",
-        "revision" : "992a019bf313f753da0eb761072e9cd932521d93"
+        "revision" : "998ce0606e1e1c3f7511854de5c965fee2d1196d"
       }
     },
     {
@@ -1015,7 +1015,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6066",
       "state" : {
         "branch" : "main",
-        "revision" : "d229e0b88bae370ac727e48a821b0fe5a555d3d9"
+        "revision" : "84f045f451b24551f6982554b3416ab7ff594746"
       }
     },
     {
@@ -1024,7 +1024,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6265",
       "state" : {
         "branch" : "main",
-        "revision" : "1d610ece37748d18d1d4738bec791f51fae24fc7"
+        "revision" : "9bb12392e5220d3244ea2ce33a86553809725131"
       }
     },
     {
@@ -1033,7 +1033,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6454",
       "state" : {
         "branch" : "main",
-        "revision" : "bbb0ba2f8b47a89b468aff3f55429b8afb6a12a7"
+        "revision" : "36b43737cbae2a4026642f1ea4b94f2ecc866fdc"
       }
     },
     {
@@ -1042,7 +1042,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6531",
       "state" : {
         "branch" : "main",
-        "revision" : "45773b589801a4ffe2a2b1aab3335b44c7c6ab95"
+        "revision" : "0bb59bc185089e986c15ea9b52837fc5ae9dde58"
       }
     },
     {
@@ -1051,7 +1051,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6750",
       "state" : {
         "branch" : "main",
-        "revision" : "030c74d06a1fe4d3d0f5f9f73296b9429801d6a0"
+        "revision" : "46e26e355a187f0ed95544a6dd870d6f2709105b"
       }
     },
     {
@@ -1060,7 +1060,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6761",
       "state" : {
         "branch" : "main",
-        "revision" : "ff30dd9a4c880a037d9ec7ffc274a68849fcc9d2"
+        "revision" : "173d9d4bb13b3ca0daf29ebe6501bc55d888f339"
       }
     },
     {
@@ -1069,7 +1069,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6797",
       "state" : {
         "branch" : "main",
-        "revision" : "74f5df128f8aecfdd88819f1866d30d94bbe5436"
+        "revision" : "0ad4f4a12647a9593a534a8a1e6c4800cd2412ca"
       }
     },
     {
@@ -1078,7 +1078,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6838",
       "state" : {
         "branch" : "main",
-        "revision" : "d6373ce43243c40b75df24ff488b846a3d54e061"
+        "revision" : "7c60f52231d7fc7a5bf40dd9b3149e500f8501ae"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6890",
       "state" : {
         "branch" : "main",
-        "revision" : "da3832027ce1ab302b28c359c28523254192bd05"
+        "revision" : "3cb97875575c4cc08b2d3b6598d4eeccb764c5f9"
       }
     },
     {
@@ -1096,7 +1096,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7034",
       "state" : {
         "branch" : "main",
-        "revision" : "89d405efe56cabcb5a2c3082fc87181118a93a70"
+        "revision" : "01b88196bcd728b3a4663848e1fbca68f329ee3a"
       }
     },
     {
@@ -1105,7 +1105,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7301",
       "state" : {
         "branch" : "main",
-        "revision" : "51f3c523e4058dec9d6e253c382cd7e1a6eacd6e"
+        "revision" : "14ac713741e6fd9f0595a42232b041601be2930c"
       }
     },
     {
@@ -1114,7 +1114,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7468",
       "state" : {
         "branch" : "main",
-        "revision" : "10f1133867446b59a04bb0df44c006e449ca3727"
+        "revision" : "6b9848e6878d3d1eae18bea187a8ed978db6c256"
       }
     },
     {
@@ -1123,7 +1123,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7515",
       "state" : {
         "branch" : "main",
-        "revision" : "0a14d91205176899e0751cbc65e9766acecbf04e"
+        "revision" : "0c484ada85b35133c0d1f3fcbe4ba831fb62b964"
       }
     },
     {
@@ -1132,7 +1132,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7517",
       "state" : {
         "branch" : "main",
-        "revision" : "f7bc127eef148918ddabc2a178384367f6d4eb08"
+        "revision" : "49fa8731864d392be78a8266a38d141931aea72f"
       }
     },
     {
@@ -1141,7 +1141,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7518",
       "state" : {
         "branch" : "main",
-        "revision" : "d5de8682374ce5978bc76be25df5d726bce84148"
+        "revision" : "d74e7f7057753321b79c13dd1d2c0678aa537bc6"
       }
     },
     {
@@ -1150,7 +1150,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7519",
       "state" : {
         "branch" : "main",
-        "revision" : "af0480efa2dd062572c704641801daa2060d04c2"
+        "revision" : "092baf664575cf2e70479190e7d826697dd47cd4"
       }
     },
     {
@@ -1159,7 +1159,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7541",
       "state" : {
         "branch" : "main",
-        "revision" : "687831e235242826caffb020b3f465af0683d982"
+        "revision" : "c5a51c2d93af007ff928f26464130e51778764a7"
       }
     },
     {
@@ -1168,7 +1168,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7617",
       "state" : {
         "branch" : "main",
-        "revision" : "b7af6848dd847fd785fb0c4a6b19032eae337018"
+        "revision" : "2a2af93fc1ac76bf74bb929d3e9b3bf1cbd19312"
       }
     },
     {
@@ -1177,7 +1177,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7627",
       "state" : {
         "branch" : "main",
-        "revision" : "5f496372bf292ac0bc13a550800c7355bccda1a6"
+        "revision" : "46764d0bc4202626d051202b9aeea164ac0c60aa"
       }
     },
     {
@@ -1186,7 +1186,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7677",
       "state" : {
         "branch" : "main",
-        "revision" : "88d9e7206247352a9d57fe5a8e398d304f0f9b65"
+        "revision" : "f5e38dde20e18f82287d929ba81cd5bf3d0672ab"
       }
     },
     {
@@ -1195,7 +1195,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-768",
       "state" : {
         "branch" : "main",
-        "revision" : "508e424dd8e878929fcba04200e520453da2c370"
+        "revision" : "4e9ce208ce1f0f78fa063a53675baf2f86f002d4"
       }
     },
     {
@@ -1204,7 +1204,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-7748",
       "state" : {
         "branch" : "main",
-        "revision" : "b93991d2936b3e1acacef630585b1395877398e0"
+        "revision" : "76d15e831e56a0566ba94226be0a48065d705fb4"
       }
     },
     {
@@ -1213,7 +1213,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-791",
       "state" : {
         "branch" : "main",
-        "revision" : "d6746023968d614cbf830ad1f0eda68872dfd7f9"
+        "revision" : "5ff543fa49b8e8f4bd4391b7d348054c3678b765"
       }
     },
     {
@@ -1222,7 +1222,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8017",
       "state" : {
         "branch" : "main",
-        "revision" : "b7d5476a9a899b539af1c162a43afb45d24352f5"
+        "revision" : "dfe47dbb5fadfab123e615190a21ca77b150c2c7"
       }
     },
     {
@@ -1231,7 +1231,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8018",
       "state" : {
         "branch" : "main",
-        "revision" : "c8f47e367798dd158a4f19f135e7081d558f0f4b"
+        "revision" : "c9c8691853174be59666dd34d8147d591df1ecb1"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8032",
       "state" : {
         "branch" : "main",
-        "revision" : "d432e38d1b6b2e54b362f38da047d4b95325d898"
+        "revision" : "a32fc6f3ea385a86d2f4da4edb4ce5efd3a5c666"
       }
     },
     {
@@ -1249,7 +1249,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8259",
       "state" : {
         "branch" : "main",
-        "revision" : "72819f63ad840265f0c5e52a39f1f89be97fdae3"
+        "revision" : "1e85a8b4674fa1e360c129b0034fdde1b58d6302"
       }
     },
     {
@@ -1258,7 +1258,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8422",
       "state" : {
         "branch" : "main",
-        "revision" : "6230655a6aa75990643596da2c5932a6790c3cb9"
+        "revision" : "83fd0fab94751ce9ffef58535d8eed1da4cb1617"
       }
     },
     {
@@ -1267,7 +1267,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9110",
       "state" : {
         "branch" : "main",
-        "revision" : "803eb6a66db6b9a0afdc9eaf7f46f6bafef2df21"
+        "revision" : "aebf8706d9d3f0784fe0eecfc520dc91419ccd44"
       }
     },
     {
@@ -1276,7 +1276,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9111",
       "state" : {
         "branch" : "main",
-        "revision" : "d968e43e17c3d6c0c20e2795c66d1a61aa7d1da3"
+        "revision" : "481a6ce8a2dbeb30bfa23a016501a204fdbfd201"
       }
     },
     {
@@ -1285,7 +1285,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9112",
       "state" : {
         "branch" : "main",
-        "revision" : "b88a26f490b094df48a893d8220b7504ec87b676"
+        "revision" : "7df656838f5b6185dd7bfbdbc09ab3b296b0ef03"
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9113",
       "state" : {
         "branch" : "main",
-        "revision" : "c58dc7c578d27e58020f9b901ffe0cb4ec8c4927"
+        "revision" : "c29c34d61a465c62de18aad6078601dd3031a4b1"
       }
     },
     {
@@ -1303,7 +1303,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9309",
       "state" : {
         "branch" : "main",
-        "revision" : "c346f6a14a04bf822c46f6c85eaab2ef9831bfe1"
+        "revision" : "a650b1c2246669352d1eb81fbaba37fe371d9c59"
       }
     },
     {
@@ -1312,7 +1312,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9525",
       "state" : {
         "branch" : "main",
-        "revision" : "b5fe7b086f449efa43dc5b3fdefbe20f8a8dd9ad"
+        "revision" : "b85b458b609c2cefb02a42ae2e5ba065429f4132"
       }
     },
     {
@@ -1321,7 +1321,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9562",
       "state" : {
         "branch" : "main",
-        "revision" : "3f9f4ee7e6d10589d73f8eed060e14052a023023"
+        "revision" : "2c94c28defd3b94be8f3d376e5f9ea1b1e16bc7b"
       }
     },
     {
@@ -1330,7 +1330,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9846",
       "state" : {
         "branch" : "main",
-        "revision" : "ebc480bd6a3063f11ee129233b315538dde73e17"
+        "revision" : "e02fe29e1bd7b590a87f92e8478199fb680a92be"
       }
     },
     {
@@ -1339,7 +1339,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-9923",
       "state" : {
         "branch" : "main",
-        "revision" : "8866b7513c0e5fd1965ff6a5a4e8e2b4d9d09c43"
+        "revision" : "ab2c3af41ed29cb8b687868a23c700a240f0ea1f"
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "location" : "https://github.com/rule-codes/incits",
       "state" : {
         "branch" : "main",
-        "revision" : "cce8fc95254a9824219ffdd619383c29acc23faf"
+        "revision" : "d4a98fd2b73aa78bf174d06c30e6afbe920bbbb5"
       }
     },
     {
@@ -1357,7 +1357,7 @@
       "location" : "https://github.com/rule-codes/incits-4",
       "state" : {
         "branch" : "main",
-        "revision" : "a34b1ca3bcb242af5ec856fdbc3f063650772c62"
+        "revision" : "5303cdeaea51ea921b87087c7e102a006d204f68"
       }
     },
     {
@@ -1366,7 +1366,7 @@
       "location" : "https://github.com/rule-codes/index",
       "state" : {
         "branch" : "main",
-        "revision" : "abf1bdbfe4416632a04ad0c422c9c6d6895911a5"
+        "revision" : "5b897c0332bd0d08698d0521aae5b89a25fc6194"
       }
     },
     {
@@ -1375,7 +1375,7 @@
       "location" : "https://github.com/rule-codes/indexed",
       "state" : {
         "branch" : "main",
-        "revision" : "a9bffab8921fa344cd394a63db4e87f05a421ade"
+        "revision" : "942af21375c7e83ff445c6806b3c3f8016d20823"
       }
     },
     {
@@ -1384,7 +1384,7 @@
       "location" : "https://github.com/rule-codes/inset",
       "state" : {
         "branch" : "main",
-        "revision" : "e4ee12bdc148a476aff74a0553cddfc118ba2715"
+        "revision" : "51587912478a857e17f32eb4a5e92f8b81f6c08b"
       }
     },
     {
@@ -1393,7 +1393,7 @@
       "location" : "https://github.com/rule-codes/integer",
       "state" : {
         "branch" : "main",
-        "revision" : "896706c32c033a6e549df7160f4f6a7bc1b3aa45"
+        "revision" : "80caded1e1d3a9e67a994addd7cf655eaec2ff9b"
       }
     },
     {
@@ -1402,7 +1402,7 @@
       "location" : "https://github.com/rule-codes/interface",
       "state" : {
         "branch" : "main",
-        "revision" : "83f4eec086ffabc6424f8e82a59ffa0589d2851f"
+        "revision" : "bedc6a835a08e42d893be34a826267d3ede97de3"
       }
     },
     {
@@ -1411,7 +1411,7 @@
       "location" : "https://github.com/rule-codes/internet-protocol",
       "state" : {
         "branch" : "main",
-        "revision" : "f0d6e7b8d4622f06f9981cb08ad6fdb5abfe3d31"
+        "revision" : "4dc8f89a2073d42d135729abeb02fa4c61141762"
       }
     },
     {
@@ -1420,7 +1420,7 @@
       "location" : "https://github.com/rule-codes/interval",
       "state" : {
         "branch" : "main",
-        "revision" : "dfdbea7f9553560dd0dc230bdc96877827077e53"
+        "revision" : "e3e89fca84f43156e812795e7ec68b0f0705527b"
       }
     },
     {
@@ -1429,7 +1429,7 @@
       "location" : "https://github.com/rule-codes/io",
       "state" : {
         "branch" : "main",
-        "revision" : "4fd163d5c2ce22f95e83ebbc964a675559818acb"
+        "revision" : "81381116b5c5baa61eeef5db8b6df849a47f97ad"
       }
     },
     {
@@ -1438,7 +1438,7 @@
       "location" : "https://github.com/rule-codes/ip-address",
       "state" : {
         "branch" : "main",
-        "revision" : "156e843e23ca3be46537dc4425aec61f28bc94ea"
+        "revision" : "1bcb5ea6a2f800dc107594cc2163ce540629f123"
       }
     },
     {
@@ -1447,7 +1447,7 @@
       "location" : "https://github.com/rule-codes/iso",
       "state" : {
         "branch" : "main",
-        "revision" : "be0f994f506e5c6c9cdbd73f9b4f7eb0950a3f3d"
+        "revision" : "6079841abe23fea0f0349bbbb4e00e056dccbba4"
       }
     },
     {
@@ -1456,7 +1456,7 @@
       "location" : "https://github.com/rule-codes/iso-15924",
       "state" : {
         "branch" : "main",
-        "revision" : "b191bbc86586ba6918ce59c3d41ec7267b94c45c"
+        "revision" : "1a53173fa383f0361f44a2135be4a802d0d529f6"
       }
     },
     {
@@ -1465,7 +1465,7 @@
       "location" : "https://github.com/rule-codes/iso-3166",
       "state" : {
         "branch" : "main",
-        "revision" : "a6efa2927f8b25ed0d0f05b2b7434c7593bd6674"
+        "revision" : "48e7dd5fd99da0903efef1e037785fd215e2a7d6"
       }
     },
     {
@@ -1474,7 +1474,7 @@
       "location" : "https://github.com/rule-codes/iso-3166-1",
       "state" : {
         "branch" : "main",
-        "revision" : "119d173e2be9d3e7f9d82943242c2d0dddbeb8d0"
+        "revision" : "7ca87a35e5afaa2ae1f9f60e5ac111f2229e3ce4"
       }
     },
     {
@@ -1483,7 +1483,7 @@
       "location" : "https://github.com/rule-codes/iso-639",
       "state" : {
         "branch" : "main",
-        "revision" : "2052ade8f121ad0bf1b536b0c2133ab37abe6467"
+        "revision" : "c537f21f0ba6925e5aabcdbf30433d48d95614db"
       }
     },
     {
@@ -1492,7 +1492,7 @@
       "location" : "https://github.com/rule-codes/iso-8601",
       "state" : {
         "branch" : "main",
-        "revision" : "7b890e4f30961997926310f995769941ca206f41"
+        "revision" : "5ec51f82baadd4f3ddb1e3f45f148ed582254f8e"
       }
     },
     {
@@ -1501,7 +1501,7 @@
       "location" : "https://github.com/rule-codes/iso-8601-1",
       "state" : {
         "branch" : "main",
-        "revision" : "20499e0da546864295482b8ceaf51117c0f8ee40"
+        "revision" : "76536940eea481315469ed8cdb2a2d53df6f4fca"
       }
     },
     {
@@ -1510,7 +1510,7 @@
       "location" : "https://github.com/rule-codes/iso-8824",
       "state" : {
         "branch" : "main",
-        "revision" : "baff21d3ceb95888a8e0311dee2219fb98b0fec6"
+        "revision" : "9ce29d9792e902c9cfc2d9230505c96c1134bf7b"
       }
     },
     {
@@ -1519,7 +1519,7 @@
       "location" : "https://github.com/rule-codes/iso-8824-1",
       "state" : {
         "branch" : "main",
-        "revision" : "5efa1d667676e31275a798d01378320119100e0e"
+        "revision" : "ae758e754151e933cb1f387b253deebc883ce730"
       }
     },
     {
@@ -1528,7 +1528,7 @@
       "location" : "https://github.com/rule-codes/iso-8825",
       "state" : {
         "branch" : "main",
-        "revision" : "b0ee0ec15e7b72faf6862ca309f5e442ea160e88"
+        "revision" : "8e9855f23f77f9cffb931952b4bac93f663cbbf1"
       }
     },
     {
@@ -1537,7 +1537,7 @@
       "location" : "https://github.com/rule-codes/iso-8825-1",
       "state" : {
         "branch" : "main",
-        "revision" : "36f631cd6064feaef8b2519ea5cd4325617a0fc1"
+        "revision" : "26823fcdd69f1a2c0acb2569bbd807ef60e77404"
       }
     },
     {
@@ -1546,7 +1546,7 @@
       "location" : "https://github.com/rule-codes/iso-9075",
       "state" : {
         "branch" : "main",
-        "revision" : "83c3bc9cfe4f18c5d936c27a5685f0a5b7ed1afd"
+        "revision" : "2f6362d9db893cea6eef8baea8bea92504c5b668"
       }
     },
     {
@@ -1555,7 +1555,7 @@
       "location" : "https://github.com/rule-codes/iso-9075-11",
       "state" : {
         "branch" : "main",
-        "revision" : "967d235148c6737b2c581572df7c83948acdb7d0"
+        "revision" : "b85749a71f7ca32cdeaeabf6d316a439e1c08b35"
       }
     },
     {
@@ -1564,7 +1564,7 @@
       "location" : "https://github.com/rule-codes/iso-9075-2",
       "state" : {
         "branch" : "main",
-        "revision" : "614b569f8a108c32739a8eaec0bbabeef04ec5d1"
+        "revision" : "7e0b3a7859f70275374873b9bd9c5b4e8120118a"
       }
     },
     {
@@ -1573,7 +1573,7 @@
       "location" : "https://github.com/rule-codes/iso-9075-3",
       "state" : {
         "branch" : "main",
-        "revision" : "7555a49c82de8f342df58e4c789f0ddf61d5e34e"
+        "revision" : "ecb0de4f83cc261be2b377fcfaa1f4610254ad75"
       }
     },
     {
@@ -1582,7 +1582,7 @@
       "location" : "https://github.com/rule-codes/iso-9899",
       "state" : {
         "branch" : "main",
-        "revision" : "4326d19ded20bd74df981f41141fe0f7eee852e3"
+        "revision" : "0336fe65e863df2fed1f83d88af8fbf8a83c82a5"
       }
     },
     {
@@ -1591,7 +1591,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "f0639956231ac0b52f2651326234918fccec303f"
+        "revision" : "11bde128a54607e592f17283102af94128380e25"
       }
     },
     {
@@ -1600,7 +1600,7 @@
       "location" : "https://github.com/rule-codes/iterator",
       "state" : {
         "branch" : "main",
-        "revision" : "7ed1549b587561362e340ffe389fce811831b0c8"
+        "revision" : "04c26b2ba6327263608140602606e21227a882cc"
       }
     },
     {
@@ -1609,7 +1609,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "89bfa6505127d04f45ee94c1456a1c3494e19ced"
+        "revision" : "fcead8b3b7896014500c42a5838fb70d75094397"
       }
     },
     {
@@ -1618,7 +1618,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "002608fc45d045bf474f5edc5d8b99f7d12fcc85"
+        "revision" : "cb578e3369bf5de8992c73f23b78d50ebccc7be4"
       }
     },
     {
@@ -1627,7 +1627,7 @@
       "location" : "https://github.com/rule-codes/lease",
       "state" : {
         "branch" : "main",
-        "revision" : "5afc2d78afde20ac959b402a8bc5673092f56d20"
+        "revision" : "6ea75ffa29d552d59c7e89073be8d6fe57509321"
       }
     },
     {
@@ -1636,7 +1636,7 @@
       "location" : "https://github.com/rule-codes/lexer",
       "state" : {
         "branch" : "main",
-        "revision" : "f95e74221d8e557f1f59e07770dd365f9fb34be7"
+        "revision" : "7266d9559f70b4518c4d92013e615fb106cf5e48"
       }
     },
     {
@@ -1645,7 +1645,7 @@
       "location" : "https://github.com/rule-codes/line",
       "state" : {
         "branch" : "main",
-        "revision" : "d5aabae047d6df62a64075f74ba3bca24f1ef1aa"
+        "revision" : "bbaf9ef7c366c432d7eefab9b7c55f1799565468"
       }
     },
     {
@@ -1654,7 +1654,7 @@
       "location" : "https://github.com/rule-codes/linear",
       "state" : {
         "branch" : "main",
-        "revision" : "179e0520d278debf4a90b261ec42613ce735b3d3"
+        "revision" : "d5592153267990f7614b75a9888dd96ff50d5533"
       }
     },
     {
@@ -1663,7 +1663,7 @@
       "location" : "https://github.com/rule-codes/link",
       "state" : {
         "branch" : "main",
-        "revision" : "6f5068889f0cd219a2066cb0f8c037d15778b04c"
+        "revision" : "1c466526402c7309103d9181409bdcecf1d53106"
       }
     },
     {
@@ -1672,7 +1672,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "9295ebceba6c21b8214d1df53e5acc3988bd0e92"
+        "revision" : "22bc7a5e7ff2c4e0270604e612acf65ffbea7ac3"
       }
     },
     {
@@ -1681,7 +1681,7 @@
       "location" : "https://github.com/rule-codes/linux-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "a7e90ffdb2008fae9e93f0ebc8384002867af0bf"
+        "revision" : "8ae22c94b1b2c830e517c8c3dfaa943c37d20ddb"
       }
     },
     {
@@ -1690,7 +1690,7 @@
       "location" : "https://github.com/rule-codes/lock",
       "state" : {
         "branch" : "main",
-        "revision" : "6fb8345d7f3b8c11f3a8cab4665906fdc95ba152"
+        "revision" : "54f3a9ae8596ac49c69b3e8b24a0ff95e4e8a6f2"
       }
     },
     {
@@ -1699,7 +1699,7 @@
       "location" : "https://github.com/rule-codes/machine",
       "state" : {
         "branch" : "main",
-        "revision" : "4a6d467340f7698419f7f1e28c59961860ab75cd"
+        "revision" : "602fa1d404f5d2dce4822a25b8a0a9b8e32e065d"
       }
     },
     {
@@ -1708,7 +1708,7 @@
       "location" : "https://github.com/rule-codes/magnitude",
       "state" : {
         "branch" : "main",
-        "revision" : "aab53ec958e1fa7e3ea95afbbb115b546588b81e"
+        "revision" : "a683affb04a4c15224845fe9b90131261f558e8b"
       }
     },
     {
@@ -1717,7 +1717,7 @@
       "location" : "https://github.com/rule-codes/map",
       "state" : {
         "branch" : "main",
-        "revision" : "b20832a7c43b44dd632c7159f483190ae9ddd6dc"
+        "revision" : "bcf04d50a007985734c90873ca00526d8411e71f"
       }
     },
     {
@@ -1726,7 +1726,7 @@
       "location" : "https://github.com/rule-codes/matrix",
       "state" : {
         "branch" : "main",
-        "revision" : "4d6cb1be197fc2dd986adf7e2e385d1fc8cda8f7"
+        "revision" : "d4b4cb647b471e9e4a907dd1d23298706d1ed5e0"
       }
     },
     {
@@ -1735,7 +1735,7 @@
       "location" : "https://github.com/rule-codes/memory",
       "state" : {
         "branch" : "main",
-        "revision" : "8690ea2b4736ca42b53fedf3d482c0f9495764f1"
+        "revision" : "dcfd0f8d1c83c29216f2753335b328d9ddce3f30"
       }
     },
     {
@@ -1744,7 +1744,7 @@
       "location" : "https://github.com/rule-codes/microsoft-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "10a0a72662c21afc957d0274fe31a6b2a5d92056"
+        "revision" : "91b3ee8fda5708819babafaf8c0ef00982fa1fcb"
       }
     },
     {
@@ -1753,7 +1753,7 @@
       "location" : "https://github.com/rule-codes/microsoft-windows-32",
       "state" : {
         "branch" : "main",
-        "revision" : "61e14e7ac7f2ab9020566d07d94af69f7b40429f"
+        "revision" : "5b1ee7f5ac8019d8d4c6ac8956306f47755d47f5"
       }
     },
     {
@@ -1762,7 +1762,7 @@
       "location" : "https://github.com/rule-codes/multiplication",
       "state" : {
         "branch" : "main",
-        "revision" : "b3264b92fa07fb05c5b2ca8d2331760192d0ef43"
+        "revision" : "e1c3e32402200dc40ee5cf2f4a8324957bb3fc4c"
       }
     },
     {
@@ -1771,7 +1771,7 @@
       "location" : "https://github.com/rule-codes/nist-fips",
       "state" : {
         "branch" : "main",
-        "revision" : "616d66910422b382d42a2f58329f87e85c2c1035"
+        "revision" : "e702d51926c4bf263e2f61a3c194b4bafb71edf1"
       }
     },
     {
@@ -1780,7 +1780,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-180",
       "state" : {
         "branch" : "main",
-        "revision" : "1fc6bcb01b7b841bf400d231e7b1298851af7900"
+        "revision" : "22634ebe895808dd60d89ce23a08ec4490aa7096"
       }
     },
     {
@@ -1789,7 +1789,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-186",
       "state" : {
         "branch" : "main",
-        "revision" : "fd68010d0c433aed0f5c3fb6f06e064e1478680a"
+        "revision" : "8f203c445f170524fb817ff0f084141699ad11d9"
       }
     },
     {
@@ -1798,7 +1798,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-197",
       "state" : {
         "branch" : "main",
-        "revision" : "a601b9e1e18ac1b4852c8a1b9fe74cf4b4776b03"
+        "revision" : "3f865080140069c60bc1c13ef30cbf54b305a126"
       }
     },
     {
@@ -1807,7 +1807,7 @@
       "location" : "https://github.com/rule-codes/nist-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "f78093a051d8fa76a2df2789ba5e71a92ae22602"
+        "revision" : "971902da2963b3c6681f5b125062252af8ac0c5a"
       }
     },
     {
@@ -1816,7 +1816,7 @@
       "location" : "https://github.com/rule-codes/nist-sp",
       "state" : {
         "branch" : "main",
-        "revision" : "7b3572b6706da559bf4bfee394623a0e1218c431"
+        "revision" : "3d9176a00f604446c5c1b00425d35122da1ce7c2"
       }
     },
     {
@@ -1825,7 +1825,7 @@
       "location" : "https://github.com/rule-codes/nist-sp-800",
       "state" : {
         "branch" : "main",
-        "revision" : "004b8d8cbe5e68414a5c196626536ef508c3c985"
+        "revision" : "337cfe9e2c9d49007c5fcd1279ca2372d18f6925"
       }
     },
     {
@@ -1834,7 +1834,7 @@
       "location" : "https://github.com/rule-codes/nist-sp-800-38d",
       "state" : {
         "branch" : "main",
-        "revision" : "c28d0aa1342b417339b87cd9cd8640103321f27c"
+        "revision" : "7c74b975206d5112409e8fc7ae28a6c05f6e900f"
       }
     },
     {
@@ -1843,7 +1843,7 @@
       "location" : "https://github.com/rule-codes/nist-sp-800-56a",
       "state" : {
         "branch" : "main",
-        "revision" : "96b9b01e3ad695e7565284deccee46c067e20111"
+        "revision" : "e88d57558fe729f06f88c22f8d72c0bf97ed31c0"
       }
     },
     {
@@ -1852,7 +1852,7 @@
       "location" : "https://github.com/rule-codes/numeric",
       "state" : {
         "branch" : "main",
-        "revision" : "7a3a97203fd28dfeca6dc6d5a23eedb853a18ed6"
+        "revision" : "4eeca49625cbdf84b89ef0734ca565c20733e594"
       }
     },
     {
@@ -1861,7 +1861,7 @@
       "location" : "https://github.com/rule-codes/operation",
       "state" : {
         "branch" : "main",
-        "revision" : "74ba09e11fbc4ed133b15c41ca5fb9f8074eda6e"
+        "revision" : "52e0eb297c8c539a10cdc53bce4433417b49be1d"
       }
     },
     {
@@ -1870,7 +1870,7 @@
       "location" : "https://github.com/rule-codes/optic",
       "state" : {
         "branch" : "main",
-        "revision" : "7de65de8b4541e5878215ae8daa05c8b4eaeb1ff"
+        "revision" : "26519a073be9ff95674d1c44822fdf74a9ecb2ca"
       }
     },
     {
@@ -1888,7 +1888,7 @@
       "location" : "https://github.com/rule-codes/ordinal",
       "state" : {
         "branch" : "main",
-        "revision" : "a8dfbf05e19e75d57b73f1d28f4086301dafe88f"
+        "revision" : "e08e65741654fbd25ef74a4c95683c14563a1e09"
       }
     },
     {
@@ -1897,7 +1897,7 @@
       "location" : "https://github.com/rule-codes/orthotope",
       "state" : {
         "branch" : "main",
-        "revision" : "440eaff06a449505c21e11ec467a92c734191df8"
+        "revision" : "6d767079210821349ab8cf28cb41c2876c402bd2"
       }
     },
     {
@@ -1906,7 +1906,7 @@
       "location" : "https://github.com/rule-codes/ownership",
       "state" : {
         "branch" : "main",
-        "revision" : "d744fd57aad4d60bc761d1230a15ae91e5ea8213"
+        "revision" : "28d5fa23856c279d2c896bf8d43ea740ab59dbea"
       }
     },
     {
@@ -1915,7 +1915,7 @@
       "location" : "https://github.com/rule-codes/pair",
       "state" : {
         "branch" : "main",
-        "revision" : "aefd733a8c164135482fe2cd7f4b7ef67c759dd2"
+        "revision" : "62314a76b1ec078d90d289a88c1ad085293034b7"
       }
     },
     {
@@ -1924,7 +1924,7 @@
       "location" : "https://github.com/rule-codes/parity",
       "state" : {
         "branch" : "main",
-        "revision" : "3feec3e74caa5c2376ef32836c08e1f9e9425398"
+        "revision" : "92a31e86aa25056d22a65583c111c228aeb22cfd"
       }
     },
     {
@@ -1933,7 +1933,7 @@
       "location" : "https://github.com/rule-codes/parser",
       "state" : {
         "branch" : "main",
-        "revision" : "e3844aaa1d4e5f4fd5cadec9b0315eaafabfd1d6"
+        "revision" : "466d40d70816a0592b0314c6a94e1bcb77e7f007"
       }
     },
     {
@@ -1951,7 +1951,7 @@
       "location" : "https://github.com/rule-codes/plist",
       "state" : {
         "branch" : "main",
-        "revision" : "ca33516c2c8396949367b8c90bf5d440cd70a0f7"
+        "revision" : "9c1dbad5528b23003c3841035e3fcfccf5161100"
       }
     },
     {
@@ -1960,7 +1960,7 @@
       "location" : "https://github.com/rule-codes/point",
       "state" : {
         "branch" : "main",
-        "revision" : "8d9ff15c5a52b3b9248800e76a689f84f7c628f4"
+        "revision" : "a0aa2a02977234509cc709f85473c3b8a9709bfb"
       }
     },
     {
@@ -1969,7 +1969,7 @@
       "location" : "https://github.com/rule-codes/polarity",
       "state" : {
         "branch" : "main",
-        "revision" : "ec6eaca57ff34da9b8b0c78eb1a89bdad9ac0b68"
+        "revision" : "b30a2949aad3c6543916c4a0ae27e2de5b7ca927"
       }
     },
     {
@@ -1978,7 +1978,7 @@
       "location" : "https://github.com/rule-codes/polygon",
       "state" : {
         "branch" : "main",
-        "revision" : "8bb40ec700fbeebc3f9affa173659f24d99647e5"
+        "revision" : "2caac2cd9236b7d8cb8f5bce58451301f8fc2342"
       }
     },
     {
@@ -1987,7 +1987,7 @@
       "location" : "https://github.com/rule-codes/pool",
       "state" : {
         "branch" : "main",
-        "revision" : "5b0c2eafc445b4769c99284912256c7996c838d3"
+        "revision" : "96b6016a38e0e2f0ddffcfe8991d504479844727"
       }
     },
     {
@@ -1996,7 +1996,7 @@
       "location" : "https://github.com/rule-codes/posix",
       "state" : {
         "branch" : "main",
-        "revision" : "eea61b3d57ba85b025619f2108a2613032912c2c"
+        "revision" : "325127a082efedf0367c0314f079e85c0ad75e98"
       }
     },
     {
@@ -2005,7 +2005,7 @@
       "location" : "https://github.com/rule-codes/postgresql",
       "state" : {
         "branch" : "main",
-        "revision" : "83e45694521bcd3f894c8878575f9f392fa988ae"
+        "revision" : "7c91f5b8c0107203c9851da8266d0d5f46352cc4"
       }
     },
     {
@@ -2014,7 +2014,7 @@
       "location" : "https://github.com/rule-codes/predicate",
       "state" : {
         "branch" : "main",
-        "revision" : "56796bc96f51a9c60420e55b9cc19cf50c71ae5b"
+        "revision" : "2fe48830ea7365182a27aab8aef32d26a344131f"
       }
     },
     {
@@ -2023,7 +2023,7 @@
       "location" : "https://github.com/rule-codes/process",
       "state" : {
         "branch" : "main",
-        "revision" : "930a1e1fe2d2938a9a0c83b906f42fef6135847c"
+        "revision" : "fe273bf4ead0b575302b80da419e71855717f5ed"
       }
     },
     {
@@ -2032,7 +2032,7 @@
       "location" : "https://github.com/rule-codes/product",
       "state" : {
         "branch" : "main",
-        "revision" : "e486fdc05e9388446288f0b08a046cd550edf3b6"
+        "revision" : "542561e5e9709fe7ba5fb58fb0ca1dbd84009892"
       }
     },
     {
@@ -2050,7 +2050,7 @@
       "location" : "https://github.com/rule-codes/quantity",
       "state" : {
         "branch" : "main",
-        "revision" : "5acee0d658763edf2c8b645ccff053ba3a9037cf"
+        "revision" : "0e3392de2018ffed8389517f5a6e4017241ac930"
       }
     },
     {
@@ -2059,7 +2059,7 @@
       "location" : "https://github.com/rule-codes/quantizer",
       "state" : {
         "branch" : "main",
-        "revision" : "4269ec69200ee47f61396c079a6c7fe3314d9506"
+        "revision" : "4bd0981690b97bd4f8c89b19f76b5a3e8ed594e2"
       }
     },
     {
@@ -2068,7 +2068,7 @@
       "location" : "https://github.com/rule-codes/queue",
       "state" : {
         "branch" : "main",
-        "revision" : "e2e288a36f86d4ef8793e23f0faf9e23d60ac151"
+        "revision" : "118775fa5afef5e3dea724a333f54d3b01785c3c"
       }
     },
     {
@@ -2086,7 +2086,7 @@
       "location" : "https://github.com/rule-codes/random",
       "state" : {
         "branch" : "main",
-        "revision" : "23c8b46c726549ffbc96475ce0663d7fb1fab728"
+        "revision" : "f68d5059b41e6262646a825c21b3d73d1cb80f0b"
       }
     },
     {
@@ -2095,7 +2095,7 @@
       "location" : "https://github.com/rule-codes/ratio",
       "state" : {
         "branch" : "main",
-        "revision" : "bd2e0a93eec057b239ead8bfb4eb26bae6cc7c24"
+        "revision" : "999a4f1e790ffa4da76421275847e3021dc911c3"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/rational",
       "state" : {
         "branch" : "main",
-        "revision" : "766275f7b81694b36be7543f172ccb00fb607d0c"
+        "revision" : "5de349035a299f422a0aac57098929c01f3eaf33"
       }
     },
     {
@@ -2113,7 +2113,7 @@
       "location" : "https://github.com/rule-codes/ray",
       "state" : {
         "branch" : "main",
-        "revision" : "2c105249c7dd0a1bd1aef3e61102eaea6dfb329e"
+        "revision" : "8932410627821a347df17cf6b3ff088085336896"
       }
     },
     {
@@ -2122,7 +2122,7 @@
       "location" : "https://github.com/rule-codes/repetition",
       "state" : {
         "branch" : "main",
-        "revision" : "a44f55ad4efb96875c2071182f18f4e3c3ade1d6"
+        "revision" : "277227467187b0197d74c5f070582d03900c6072"
       }
     },
     {
@@ -2131,7 +2131,7 @@
       "location" : "https://github.com/rule-codes/residue",
       "state" : {
         "branch" : "main",
-        "revision" : "b8cb97e56e9b381366d111ba5178bf796e2d32ae"
+        "revision" : "508776ccea5d3cb9f5634d0c49bc9ea286e530c1"
       }
     },
     {
@@ -2140,7 +2140,7 @@
       "location" : "https://github.com/rule-codes/rotation",
       "state" : {
         "branch" : "main",
-        "revision" : "a918e485c21429b00dab0e6ddad6123d84d80074"
+        "revision" : "2e79b7f6e5777f51ab44390b3d26b1a461dd906d"
       }
     },
     {
@@ -2149,7 +2149,7 @@
       "location" : "https://github.com/rule-codes/rounding",
       "state" : {
         "branch" : "main",
-        "revision" : "3b233a9f527db2d5ba43af46164791f1e4d8458a"
+        "revision" : "71acdd8bc9635763cf3607b3c488c991f9742a58"
       }
     },
     {
@@ -2158,7 +2158,7 @@
       "location" : "https://github.com/rule-codes/sample",
       "state" : {
         "branch" : "main",
-        "revision" : "5629e32d33f3ecea2d920528a927f9249d0a54c4"
+        "revision" : "a07dcb78eeb2ba4e78ce27b05bac38870473ee97"
       }
     },
     {
@@ -2167,7 +2167,7 @@
       "location" : "https://github.com/rule-codes/scale",
       "state" : {
         "branch" : "main",
-        "revision" : "59a30d6b8d47eb1cd044d11d602f0345812c1d2a"
+        "revision" : "28077ad0a8f640d020ef84ff98057adf781335c6"
       }
     },
     {
@@ -2176,7 +2176,7 @@
       "location" : "https://github.com/rule-codes/secret",
       "state" : {
         "branch" : "main",
-        "revision" : "df4afb0cbb5004533503c28d6fa17907a2f4bd32"
+        "revision" : "f9e3ee72a7a3f226a0b32608bf035f5d6b7b69a8"
       }
     },
     {
@@ -2185,7 +2185,7 @@
       "location" : "https://github.com/rule-codes/segment",
       "state" : {
         "branch" : "main",
-        "revision" : "50994fb777c58d78d50583a68ebf59f67f67f359"
+        "revision" : "4330e9ffd77676a42d920e63948d873bd8481e49"
       }
     },
     {
@@ -2194,7 +2194,7 @@
       "location" : "https://github.com/rule-codes/sendability",
       "state" : {
         "branch" : "main",
-        "revision" : "6b6003801202c675103d5e2ae75f153d6b3e5374"
+        "revision" : "bcdd099a5d79cc8eca7762d4d67242e0c5d61a45"
       }
     },
     {
@@ -2203,7 +2203,7 @@
       "location" : "https://github.com/rule-codes/sequence",
       "state" : {
         "branch" : "main",
-        "revision" : "6450e4219f083e5909b3976bba5bee95ce568a2b"
+        "revision" : "3bcff3669ae098cbe53861c92d1f98dbd3014019"
       }
     },
     {
@@ -2212,7 +2212,7 @@
       "location" : "https://github.com/rule-codes/serializer",
       "state" : {
         "branch" : "main",
-        "revision" : "2e85c74b0ad65d9c215b0dc98389169b74d1eaa2"
+        "revision" : "3142b2b7b506a5dff849b1552b2888bade1429dc"
       }
     },
     {
@@ -2221,7 +2221,7 @@
       "location" : "https://github.com/rule-codes/set",
       "state" : {
         "branch" : "main",
-        "revision" : "8695ec21d25265e7ed7b6ff2cfb3cad53cb62bc9"
+        "revision" : "d24b7326a9e6fb13d35659a0b61ee22b66c4d797"
       }
     },
     {
@@ -2230,7 +2230,7 @@
       "location" : "https://github.com/rule-codes/size",
       "state" : {
         "branch" : "main",
-        "revision" : "0a169c73f0dc95bbedc1e0ba13ccb5be363f59fb"
+        "revision" : "b8560739c8eae681c98f26ddb62970f2133aa119"
       }
     },
     {
@@ -2239,7 +2239,7 @@
       "location" : "https://github.com/rule-codes/skip",
       "state" : {
         "branch" : "main",
-        "revision" : "f79191e35b3fd3845503a7a37e5e8234e4611087"
+        "revision" : "09a909323c332f2f49b992260392af961776f6c7"
       }
     },
     {
@@ -2248,7 +2248,7 @@
       "location" : "https://github.com/rule-codes/snapshot",
       "state" : {
         "branch" : "main",
-        "revision" : "36d72f36d9da8a2f3fd0a0054bbb6f3830193140"
+        "revision" : "a73cb0e1a65ec732890e96a5d79f697dfd89847c"
       }
     },
     {
@@ -2257,7 +2257,7 @@
       "location" : "https://github.com/rule-codes/socket",
       "state" : {
         "branch" : "main",
-        "revision" : "530fd8d3e3f891b6cf754112e752f4cd97d6c6e5"
+        "revision" : "c49171c64e776ee3dc620d020b6f44c33567c4ae"
       }
     },
     {
@@ -2266,7 +2266,7 @@
       "location" : "https://github.com/rule-codes/source",
       "state" : {
         "branch" : "main",
-        "revision" : "e27f57af4b86398dc2b7ea6e5c584b923c2b02bf"
+        "revision" : "4a0533fa8df714344e70546bb9120e1167c7cf3c"
       }
     },
     {
@@ -2275,7 +2275,7 @@
       "location" : "https://github.com/rule-codes/space",
       "state" : {
         "branch" : "main",
-        "revision" : "248dc6130a5943a6fd22dfa9a8687df2c1c8ad6c"
+        "revision" : "0eff03b81bf0ad660e97b51e146ca78459d269f4"
       }
     },
     {
@@ -2284,7 +2284,7 @@
       "location" : "https://github.com/rule-codes/span",
       "state" : {
         "branch" : "main",
-        "revision" : "0da4550be50280c82bb9c475bfda970ed9f87a8a"
+        "revision" : "a82c3c2c33044a0d69f292f4ea8fb406a1123d7f"
       }
     },
     {
@@ -2293,7 +2293,7 @@
       "location" : "https://github.com/rule-codes/sql",
       "state" : {
         "branch" : "main",
-        "revision" : "f41b93c073a04b648754329af258325a1afdfbb1"
+        "revision" : "7ac0aac47a4bd3cc39ddcad334364683c9469738"
       }
     },
     {
@@ -2302,7 +2302,7 @@
       "location" : "https://github.com/rule-codes/sqlite",
       "state" : {
         "branch" : "main",
-        "revision" : "e058b5ab0f9fc528a6a9a3369ee30c88a91b60b2"
+        "revision" : "bd4e827d52773edea8aceaeb48978f416b7859c1"
       }
     },
     {
@@ -2311,7 +2311,7 @@
       "location" : "https://github.com/rule-codes/stack",
       "state" : {
         "branch" : "main",
-        "revision" : "2055c74b5b01f27571863bb6b84a4fd10e0e8403"
+        "revision" : "517c53d4cbaa56fea6d7816bcb890586da0e0ada"
       }
     },
     {
@@ -2320,7 +2320,7 @@
       "location" : "https://github.com/rule-codes/standard-library-extensions",
       "state" : {
         "branch" : "main",
-        "revision" : "ebff8bdfaaee97cf955c30e7337429f3f7d7ce48"
+        "revision" : "8de0ae91d32e86013965692065b97a721c0f7d6b"
       }
     },
     {
@@ -2329,7 +2329,7 @@
       "location" : "https://github.com/rule-codes/storage",
       "state" : {
         "branch" : "main",
-        "revision" : "16a39390c1714e42e7eaa6ff2996d25870e8fb6e"
+        "revision" : "c0018d7ede2a2c6b9effdcaf01b640081b2d54be"
       }
     },
     {
@@ -2338,7 +2338,7 @@
       "location" : "https://github.com/rule-codes/store",
       "state" : {
         "branch" : "main",
-        "revision" : "82790906c242453229aa5bb3709ade110f55c95d"
+        "revision" : "b4baf57fea9dfc9a4f0b4ff7877f86c198983a06"
       }
     },
     {
@@ -2347,7 +2347,7 @@
       "location" : "https://github.com/rule-codes/stream",
       "state" : {
         "branch" : "main",
-        "revision" : "af0ef862ccc285f7d3a16bf6946d716c558dca36"
+        "revision" : "3d5875b07c7de542adf1fe8264ce086c49ea37a6"
       }
     },
     {
@@ -2356,7 +2356,7 @@
       "location" : "https://github.com/rule-codes/string",
       "state" : {
         "branch" : "main",
-        "revision" : "a3084b6fdc0ffcb2353bbbcb848aab6cac830169"
+        "revision" : "31eba16451c6544b28f0c265df64b1ac3cf6f027"
       }
     },
     {
@@ -2365,7 +2365,7 @@
       "location" : "https://github.com/rule-codes/subtraction",
       "state" : {
         "branch" : "main",
-        "revision" : "cad9545ee1673014e296a69c5c28d5a476035283"
+        "revision" : "90944da1da42b26672c821675263d24d03ace266"
       }
     },
     {
@@ -2383,7 +2383,7 @@
       "location" : "https://github.com/rule-codes/synchronizer",
       "state" : {
         "branch" : "main",
-        "revision" : "bc5c41eea4a4cadf0b96aad25c009a4718a180a9"
+        "revision" : "915375e81022e2dc85d632cb032b1412a23ae40b"
       }
     },
     {
@@ -2392,7 +2392,7 @@
       "location" : "https://github.com/rule-codes/tagged",
       "state" : {
         "branch" : "main",
-        "revision" : "afe7b5487743ccb145a8a9606caaa0579307bae8"
+        "revision" : "5d2422ff84686be96913254a68c22b8e2574f598"
       }
     },
     {
@@ -2401,7 +2401,7 @@
       "location" : "https://github.com/rule-codes/terminal",
       "state" : {
         "branch" : "main",
-        "revision" : "15c8105163c80a435fc54d8b7429b04ac8d54c50"
+        "revision" : "1bbf1af8ae41e09c3d9470265139efe5addc2c3b"
       }
     },
     {
@@ -2410,7 +2410,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "6a5f82d3c924a8e1e93fecc9d7b4db28a6c273d1"
+        "revision" : "df09a1199cb1b1081f9b6e52d9b6eb7e08212afc"
       }
     },
     {
@@ -2428,7 +2428,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "57f9335c75c2ba2f655b68059d35780356eb68c5"
+        "revision" : "c93f2bfee5fa3ad6bc1b68b76e7a9378d4b3ace9"
       }
     },
     {
@@ -2437,7 +2437,7 @@
       "location" : "https://github.com/rule-codes/throttle",
       "state" : {
         "branch" : "main",
-        "revision" : "0b8a09f13c3c8f34ad565e0ffa5077c6b5ea74bf"
+        "revision" : "5ff993622e39d60fe03dff287f0c9022a8fe4436"
       }
     },
     {
@@ -2446,7 +2446,7 @@
       "location" : "https://github.com/rule-codes/time",
       "state" : {
         "branch" : "main",
-        "revision" : "fc38586b9684df4cf5750cc3c5e1bc9cd07259b8"
+        "revision" : "7757c822d17e8b3254ccf161b74cbc107ed460dd"
       }
     },
     {
@@ -2464,7 +2464,7 @@
       "location" : "https://github.com/rule-codes/tis-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "4bba2b41333a20e4221dbd60e496cbdfa2c55b36"
+        "revision" : "340fdbf3cbf7eb9367cb131440b63690a1349c30"
       }
     },
     {
@@ -2473,7 +2473,7 @@
       "location" : "https://github.com/rule-codes/tls",
       "state" : {
         "branch" : "main",
-        "revision" : "bb96e8e3e8ed6ef8f31b04634a9f1682976e8956"
+        "revision" : "fe1cc90b0e609ffe40eeaf6919a8fde662756e2b"
       }
     },
     {
@@ -2482,7 +2482,7 @@
       "location" : "https://github.com/rule-codes/trigonometry",
       "state" : {
         "branch" : "main",
-        "revision" : "bbef312f2aa2f7380f2ef222a3d6e25ce25f7e98"
+        "revision" : "069c98e517881de899d52b1ad77371025fbe8439"
       }
     },
     {
@@ -2491,7 +2491,7 @@
       "location" : "https://github.com/rule-codes/unicode-normalization",
       "state" : {
         "branch" : "main",
-        "revision" : "7995f9e8982188b152067bbc48f30ac3e4b7764c"
+        "revision" : "bd005aba96b707c2dc479d3b9f7ff08f9cee45aa"
       }
     },
     {
@@ -2500,7 +2500,7 @@
       "location" : "https://github.com/rule-codes/unicode-ucd",
       "state" : {
         "branch" : "main",
-        "revision" : "9534694c604d9b09c9119a5a2b43dbd892c08fe4"
+        "revision" : "acc337eced5faf8ef68f7517947ccc0e8ffbd06e"
       }
     },
     {
@@ -2527,7 +2527,7 @@
       "location" : "https://github.com/rule-codes/vector",
       "state" : {
         "branch" : "main",
-        "revision" : "a6cd56408e99897c2fe37f8f8e0da7d83a1e0590"
+        "revision" : "91937250051ab32a9cf2faa6a6dff50cd8444b20"
       }
     },
     {
@@ -2536,7 +2536,7 @@
       "location" : "https://github.com/rule-codes/version",
       "state" : {
         "branch" : "main",
-        "revision" : "6c501a415ad6d5beea7070bfd96f0a9dd84832e5"
+        "revision" : "285a20dfa7090c424361d1061dab0011cd535731"
       }
     },
     {
@@ -2545,7 +2545,7 @@
       "location" : "https://github.com/rule-codes/w3c",
       "state" : {
         "branch" : "main",
-        "revision" : "cf36f3816fedd1e9776f47573ad11b0bbe2bc627"
+        "revision" : "e7d561f390650f3407b07c0361674d8c7c2b2e8a"
       }
     },
     {
@@ -2554,7 +2554,7 @@
       "location" : "https://github.com/rule-codes/w3c-csp",
       "state" : {
         "branch" : "main",
-        "revision" : "ee730bce7a66b6a49418c5f995e6a748768909f1"
+        "revision" : "e4e73fc92f5b06e946d9484c7cac6b4564e26834"
       }
     },
     {
@@ -2563,7 +2563,7 @@
       "location" : "https://github.com/rule-codes/w3c-referrer-policy",
       "state" : {
         "branch" : "main",
-        "revision" : "97613cad1581ad5f4745546a31a081b3b5f0c2e7"
+        "revision" : "7727be7281c599088bcd8580dbf86806cbcbc2bf"
       }
     },
     {
@@ -2572,7 +2572,7 @@
       "location" : "https://github.com/rule-codes/w3c-xml",
       "state" : {
         "branch" : "main",
-        "revision" : "9ebee5cb19b83db74f567779e5b93692a5788bdc"
+        "revision" : "ad319694885aced4c28a77b891f6c8717b80bdef"
       }
     },
     {
@@ -2581,7 +2581,7 @@
       "location" : "https://github.com/rule-codes/whatwg-fetch",
       "state" : {
         "branch" : "main",
-        "revision" : "5f3698ea1452577bc8fe1908096c496377006b3c"
+        "revision" : "68a03cb867bf16c96c14832920def7dbdb5c7e25"
       }
     },
     {
@@ -2590,7 +2590,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "ae63d399b1c2701db453f917e1a2eb1c47eb6430"
+        "revision" : "709fcbea6f458b3697cf43fc44a30b46e9a56673"
       }
     },
     {
@@ -2599,7 +2599,7 @@
       "location" : "https://github.com/rule-codes/whatwg-infra",
       "state" : {
         "branch" : "main",
-        "revision" : "9d89326b24457a09f7be91e408036a29028cc696"
+        "revision" : "03d3d53cbfc00a369947e2d9a591acc52a478933"
       }
     },
     {
@@ -2608,7 +2608,7 @@
       "location" : "https://github.com/rule-codes/whatwg-mimesniff",
       "state" : {
         "branch" : "main",
-        "revision" : "7cf2f5c3f30ebb860edd131203e93338855ccdd3"
+        "revision" : "ecb3096b6af028df5a6037246b7b6c2c882b84c9"
       }
     },
     {
@@ -2617,7 +2617,7 @@
       "location" : "https://github.com/rule-codes/whatwg-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "fb9e2a41d2dd362fea23bf060b579f83f288097c"
+        "revision" : "b306505e2521c85e8981a2f4d197c45833024c1d"
       }
     },
     {
@@ -2626,7 +2626,7 @@
       "location" : "https://github.com/rule-codes/whatwg-url",
       "state" : {
         "branch" : "main",
-        "revision" : "1c419beb28a8c4ab074a6572db09486baa234fe7"
+        "revision" : "2bd4b4180b176bf6369690140eecf8a4e33aa399"
       }
     },
     {
@@ -2635,7 +2635,7 @@
       "location" : "https://github.com/rule-codes/windows",
       "state" : {
         "branch" : "main",
-        "revision" : "dc7420f324fe8867f51b94210089048fbf48d3f9"
+        "revision" : "7985cb50dc744d81865b1c34f7214bedccfc9001"
       }
     },
     {
@@ -2644,7 +2644,7 @@
       "location" : "https://github.com/rule-codes/xml",
       "state" : {
         "branch" : "main",
-        "revision" : "045841695e81ee9dbc98c64b49b25e2c36cfa059"
+        "revision" : "9bef79be6927d9db4fddcb2cc0458d672fd9a48d"
       }
     }
   ],
