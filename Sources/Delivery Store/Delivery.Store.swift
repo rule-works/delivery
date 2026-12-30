@@ -35,3 +35,6 @@ extension Delivery.Store {
         }
     }
 }
+
+extension Delivery.Store: Swift.Equatable where Database: Swift.Equatable {}
+extension Delivery.Store: Swift.Hashable where Database: Swift.Hashable {}

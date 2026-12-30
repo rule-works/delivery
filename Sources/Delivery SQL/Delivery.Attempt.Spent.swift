@@ -31,3 +31,5 @@ extension Delivery.Attempt.Spent {
         }
     }
 }
+
+extension Delivery.Attempt.Spent: Swift.Hashable {}
