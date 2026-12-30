@@ -1,10 +1,11 @@
 public import Cardinal
 public import Interface
+internal import Time
 
 extension Delivery {
     @Interface(inputConformances: ["Swift.Equatable", "Swift.Sendable"])
     public struct Queue: Queue.Interface, Sendable {
-        public static var retention: Swift.Duration { .seconds(30 * 86_400) }
+        public static var retention: Swift.Duration { .seconds(30 * Time.Conversion.Seconds.day) }
 
         public protocol Interface {
             func lease(limit: Cardinal) async throws(Delivery.Refusal) -> [Delivery.Message.Leased]
