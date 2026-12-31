@@ -8,7 +8,7 @@ public import Time
 
 extension Delivery.Attempt {
     @Table("attempts")
-    public struct Record: SQL::SQL.Table, Swift.Equatable, Swift.Sendable {
+    public struct Record: SQL::SQL.Table, Swift.Equatable {
         public let message: Swift.String
         public let number: Cardinal
         @Column(as: Time.Instant.Offset<Time.Epoch.Unix, Time.Second>.self)

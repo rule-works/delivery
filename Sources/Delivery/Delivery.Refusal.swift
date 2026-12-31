@@ -1,5 +1,5 @@
 extension Delivery {
-    public enum Refusal: Swift.Error, Swift.Hashable, Swift.Sendable {
+    public enum Refusal: Swift.Error, Swift.Hashable {
         case notFound
         case unreadable(Swift.String)
         case settled
