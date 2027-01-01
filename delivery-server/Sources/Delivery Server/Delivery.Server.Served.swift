@@ -28,6 +28,7 @@ extension Delivery.Server {
         public let dispatch: Delivery.Dispatch
         public let queue: Delivery.Queue
         public let health: HTTP.Server.Health
+        let base: Delivery.Dispatch.Base
         let publishing: @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response
         let selling: @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response
     }
@@ -47,11 +48,13 @@ extension Delivery.Server.Served {
         let admission = Delivery.Admission(database)
         let queue = Delivery.Queue(database, now: now)
         let sender = Delivery.Sender(over: client, signing: Upstash.QStash.Signature.signing(over: admission, now: now))
+        let base = Delivery.Dispatch.Base(queue: queue, sender: sender)
         self.init(
             accounts: accounts,
-            dispatch: Delivery.Dispatch(queue: queue, sender: sender),
+            dispatch: Delivery.Dispatch(over: base),
             queue: queue,
             health: HTTP.Server.Health([HTTP.Server.Probe { await database.reachable }]),
+            base: base,
             publishing: Upstash.QStash.API.answer(over: admission, messages: { owner in Delivery.Messages(database, owner: owner, now: now, name: name) }, now: now),
             selling: Delivery.Accounts.answer(over: accounts, secret: secret)
         )
@@ -94,7 +97,6 @@ extension Delivery.Server.Served {
         )
     }
 
-    /// Deletes what the retention time is over for, again at once while a round is full.
     public func purge(limit: Cardinal = 500, every interval: Swift.Duration = .seconds(3600), on clock: some Clock.`Protocol`<Swift.Duration>) async {
         await clock.run(every: interval) {
             do throws(Delivery.Refusal) {
@@ -105,13 +107,7 @@ extension Delivery.Server.Served {
         }
     }
 
-    public func work(limit: Cardinal = 16, every interval: Swift.Duration = .seconds(1), on clock: some Clock.`Protocol`<Swift.Duration>) async {
-        await clock.run(every: interval) {
-            do throws(Delivery.Refusal) {
-                return Cardinal(Swift.UInt(try await dispatch.pass(limit: limit).count)) >= limit
-            } catch {
-                return false
-            }
-        }
+    public func work(every interval: Swift.Duration = .seconds(1), on clock: some Clock.`Protocol`<Swift.Duration>) async {
+        await base.work(every: interval, on: clock)
     }
 }

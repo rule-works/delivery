@@ -40,7 +40,7 @@ import Time
         await #expect(throws: Delivery.Refusal.unavailable) { _ = try await messages.cancel(id: id) }
         await #expect(throws: Delivery.Refusal.unavailable) { _ = try await messages.failed(limit: 10, after: nil) }
         await #expect(throws: Delivery.Refusal.unavailable) { _ = try await messages.resend(id: id) }
-        await #expect(throws: Delivery.Refusal.unavailable) { _ = try await queue.lease(limit: 1) }
+        await #expect(throws: Delivery.Refusal.unavailable) { _ = try await queue.lease(limit: 1, excluding: []) }
         await #expect(throws: Delivery.Refusal.unavailable) { _ = try await queue.record(message: id, number: 1, outcome: .unreachable) }
     }
 }

@@ -40,7 +40,7 @@ struct `Growth Tests` {
         func fail(_ owner: Swift.String, _ name: Swift.String, at seconds: Swift.Int64) async throws {
             _ = try await messages(seconds, owner, name).publish(draft: .init(destination: destination, due: Self.moment(seconds), limit: 1))
             let queue = Delivery.Queue(database, now: { Self.moment(seconds) })
-            for leased in try await queue.lease(limit: 1_000) {
+            for leased in try await queue.lease(limit: 1_000, excluding: []) {
                 _ = try await queue.record(message: leased.message.id, number: leased.number, outcome: .unreachable)
             }
         }

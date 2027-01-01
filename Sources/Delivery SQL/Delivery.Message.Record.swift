@@ -89,6 +89,16 @@ extension SQL.Where where From == Delivery.Message.Record {
         self.where { $0.owner.eq(owner.name) }
     }
 
+    package func apart(from origins: [Delivery.Destination.Origin]) -> Self {
+        origins.reduce(self) { kept, origin in
+            kept.where {
+                let address = SQL.Expression("\($0.destination)", as: Swift.String.self)
+                let length = origin.text.count
+                !(address.substr(1, length).lower().eq(origin.text) && address.substr(length + 1, 1).in(["", "/", "?", "#"]))
+            }
+        }
+    }
+
     package func open() -> Self {
         self.where { $0.open }
     }

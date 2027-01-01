@@ -106,7 +106,7 @@ import Time
 
         for side in [direct, served] {
             let message = try await side.messages.publish(draft: .init(destination: try Delivery.Destination("https://example.com/hook"), limit: 1))
-            _ = try await side.queue.lease(limit: 1)
+            _ = try await side.queue.lease(limit: 1, excluding: [])
             _ = try await side.queue.record(message: message.id, number: 1, outcome: .answered(status: 200))
         }
         let end = Self.day + .seconds(86_400)

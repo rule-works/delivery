@@ -56,6 +56,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Delivery.Attempt` (struct)
 - `Delivery.Attempt.Outcome` (enum)
 - `Delivery.Destination` (struct)
+- `Delivery.Destination.Origin` (struct)
 - `Delivery.Destination.Refusal` (enum)
 - `Delivery.Dispatch` (struct)
 - `Delivery.Dispatch.Interface` (protocol)
@@ -92,7 +93,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Delivery.Dispatch.Base` (struct)
 - `Delivery.Dispatch.Base.Interface` (protocol)
-- `Delivery.Dispatch.Program` (typealias)
 
 ### Delivery_QStash
 
@@ -148,7 +148,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Delivery.Queue`
 
-- `lease(limit:)`
+- `lease(limit:excluding:)`
 - `record(message:number:outcome:)`
 - `purge(limit:)`
 

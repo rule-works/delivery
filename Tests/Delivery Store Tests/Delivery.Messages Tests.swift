@@ -22,7 +22,7 @@ import Time
         _ = try await messages.publish(
             draft: .init(destination: try Delivery.Destination("https://example.com/hook"), method: .post, headers: [], body: [], due: nil, limit: 3)
         )
-        _ = try await queue.lease(limit: 1)
+        _ = try await queue.lease(limit: 1, excluding: [])
         _ = try await queue.record(message: .init("m1"), number: 1, outcome: .unreachable)
         let numbers = try await database.read { (connection: borrowing SQLite.Database.Connection) throws(ISO.`9075`.`3`.Error) in
             try Delivery.Attempt.Record.all.select { $0[keyPath: Delivery.Attempt.Record.number] }.fetch.all(connection, maximum: 10)

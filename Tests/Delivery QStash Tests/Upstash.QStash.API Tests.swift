@@ -186,7 +186,7 @@ import Upstash_QStash
         let response = await serve(try Self.publish("/v2/publish/" + address, [("Upstash-Forward-Upstash-Signature", "forged")], body: "hello"))
         #expect(response.status == .ok)
         let moment = Time.Instant(secondsSinceUnixEpoch: 1000)
-        let leased = try await Delivery.Queue(database, now: { moment }).lease(limit: 1)
+        let leased = try await Delivery.Queue(database, now: { moment }).lease(limit: 1, excluding: [])
         #expect(leased.map(\.owner) == [Delivery.Owner("a")])
         let headers = try #require(leased.first.flatMap { Upstash.QStash.Signature.headers(for: $0, key: Self.keys.current, moment: moment) })
         let claims = try Upstash.QStash.Signature.claims(destination: address, body: Self.bytes("hello"), moment: 1000, id: "msg_1.1")

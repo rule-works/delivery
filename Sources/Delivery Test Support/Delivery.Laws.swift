@@ -32,7 +32,7 @@ extension Delivery.Laws {
         ]
         let body: [Byte] = [Swift.UInt8]([0x7B, 0x7D, 0x00, 0xFF]).map { Byte(bitPattern: $0) }
         laws.expect("an owner with no messages has none that failed", try await messages(100).failed(limit: 10, after: nil), [])
-        laws.expect("an empty queue leases nothing", try await queue(100).lease(limit: 10), [])
+        laws.expect("an empty queue leases nothing", try await queue(100).lease(limit: 10, excluding: []), [])
 
         let first = try await messages(100, name: "m1").publish(draft: .init(destination: destination, headers: headers, body: body, limit: 3))
         laws.expect(
@@ -71,9 +71,9 @@ extension Delivery.Laws {
 
         let later = try await messages(102, name: "m2").publish(draft: .init(destination: destination, due: SQL_Test_Support::Laws.instant(500), limit: 1))
         laws.expect("a message with a later moment is due then", later.due, SQL_Test_Support::Laws.instant(500))
-        laws.expect("a message that is not due is not leased", try await queue(110).lease(limit: 10).map(\.message.id), [first.id])
-        laws.expect("a leased message is not leased again while it is held", try await queue(120).lease(limit: 10), [])
-        laws.expect("a hold ends by itself, and the attempt keeps its number", try await queue(170).lease(limit: 10), [.init(message: first, owner: .init("a"), number: 1)])
+        laws.expect("a message that is not due is not leased", try await queue(110).lease(limit: 10, excluding: []).map(\.message.id), [first.id])
+        laws.expect("a leased message is not leased again while it is held", try await queue(120).lease(limit: 10, excluding: []), [])
+        laws.expect("a hold ends by itself, and the attempt keeps its number", try await queue(170).lease(limit: 10, excluding: []), [.init(message: first, owner: .init("a"), number: 1)])
 
         laws.expect(
             "an attempt that is not the next one is refused",
@@ -94,17 +94,17 @@ extension Delivery.Laws {
             .init(message: first.id, number: 1, at: SQL_Test_Support::Laws.instant(180), outcome: .unreachable, next: SQL_Test_Support::Laws.instant(190))
         )
         laws.expect("a message whose attempt failed waits until the next moment", try await messages(181).message(id: first.id).standing, .waiting(due: SQL_Test_Support::Laws.instant(190)))
-        laws.expect("a recorded attempt lets the message go, but not before its next moment", try await queue(189).lease(limit: 10), [])
-        laws.expect("a message is leased again from its next moment, for the next attempt", try await queue(190).lease(limit: 10), [.init(message: first, owner: .init("a"), number: 2)])
+        laws.expect("a recorded attempt lets the message go, but not before its next moment", try await queue(189).lease(limit: 10, excluding: []), [])
+        laws.expect("a message is leased again from its next moment, for the next attempt", try await queue(190).lease(limit: 10, excluding: []), [.init(message: first, owner: .init("a"), number: 2)])
         let two = try await queue(191).record(message: first.id, number: 2, outcome: .answered(status: 503))
         laws.expect("the next moment follows the wait after the attempt's number", two.next, SQL_Test_Support::Laws.instant(211))
-        laws.expect("no message is leased beyond the limit asked", try await queue(600).lease(limit: 1).map(\.message.id), [first.id])
+        laws.expect("no message is leased beyond the limit asked", try await queue(600).lease(limit: 1, excluding: []).map(\.message.id), [first.id])
         let three = try await queue(601).record(message: first.id, number: 3, outcome: .answered(status: 500))
         laws.expect("the last attempt allowed sets no next moment", three.next, nil)
         laws.expect("a message whose last attempt failed has failed", try await messages(602).message(id: first.id).standing, .failed(at: SQL_Test_Support::Laws.instant(601)))
         laws.expect("a failed message is listed with its attempts, oldest first", try await messages(602).failed(limit: 10, after: nil).map(\.attempts), [[one, two, three]])
         laws.expect("another owner's failed messages are not listed", try await messages(602, "b").failed(limit: 10, after: nil), [])
-        laws.expect("a failed message is not leased", try await queue(700).lease(limit: 10).map(\.message.id), [later.id])
+        laws.expect("a failed message is not leased", try await queue(700).lease(limit: 10, excluding: []).map(\.message.id), [later.id])
         laws.expect("a failed list holds no more than the limit asked", try await messages(602).failed(limit: 0, after: nil), [])
         laws.expect("a failed list starts after the message asked", try await messages(602).failed(limit: 10, after: first.id), [])
         laws.expect("a failed message cannot be cancelled", await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(700).cancel(id: first.id) }, "settled")
@@ -147,7 +147,7 @@ extension Delivery.Laws {
         )
         let cancelled = try await messages(810).cancel(id: copy.id)
         laws.expect("a cancelled message stands as cancelled", cancelled.standing, .cancelled(at: SQL_Test_Support::Laws.instant(810)))
-        laws.expect("a cancelled message is not leased", try await queue(900).lease(limit: 10), [])
+        laws.expect("a cancelled message is not leased", try await queue(900).lease(limit: 10, excluding: []), [])
         laws.expect(
             "a cancelled message cannot be cancelled again",
             await SQL_Test_Support::Laws.refusal { () async throws(Delivery.Refusal) in _ = try await messages(900).cancel(id: copy.id) },
@@ -155,7 +155,7 @@ extension Delivery.Laws {
         )
 
         let ended = try await messages(910, name: "m6").publish(draft: .init(destination: destination, limit: 1))
-        _ = try await queue(910).lease(limit: 10)
+        _ = try await queue(910).lease(limit: 10, excluding: [])
         _ = try await messages(911).cancel(id: ended.id)
         _ = try await queue(912).record(message: ended.id, number: 1, outcome: .unreachable)
         laws.expect(
@@ -189,6 +189,25 @@ extension Delivery.Laws {
             ]
         )
         laws.expect("a pass with nothing due makes no attempt", try await Delivery.Dispatch(queue: queue(1011), sender: sender).pass(limit: 10), [])
+
+        for (name, address) in [
+            ("d1", "https://example.com/other"), ("d2", "https://EXAMPLE.com?a=b"), ("d3", "https://example.com"),
+            ("d4", "https://example.com:443/hook"), ("d5", "https://example.com.example.org/hook"), ("d6", "http://example.com/hook"),
+        ] as [(Swift.String, Swift.String)] {
+            let address = await laws.attempt("\(address) is a destination") { () throws(Delivery.Destination.Refusal) in try Delivery.Destination(address) }
+            guard let address else { continue }
+            _ = try await messages(1030, "d", name: name).publish(draft: .init(destination: address, limit: 1))
+        }
+        laws.expect(
+            "a lease passes over the messages to an origin it excludes, and no other",
+            try await queue(1030).lease(limit: 10, excluding: [destination.origin]).map(\.message.id.text),
+            ["d4", "d5", "d6"]
+        )
+        laws.expect(
+            "a message that was passed over is still due",
+            try await queue(1030).lease(limit: 10, excluding: []).map(\.message.id.text),
+            [fifth.id.text, "d1", "d2", "d3"]
+        )
 
         for (name, at) in [("c1", 1100), ("c2", 1101), ("c3", 1101)] as [(Swift.String, Swift.Int64)] {
             let message = try await messages(at, "c", name: name).publish(draft: .init(destination: destination, limit: 1))
@@ -303,7 +322,7 @@ extension Delivery.Laws {
         laws.expect("an account with no attempt has used nothing", try await accounts(day + 2).usage(owner: first, from: span.from, to: span.to) == .init(attempts: 0), true)
         let message = try await messages(day + 10, first, name: "law_m1").publish(draft: .init(destination: destination, limit: 1))
         let queue = Delivery.Queue(database, now: { SQL_Test_Support::Laws.instant(day + 20) })
-        _ = try await queue.lease(limit: 100)
+        _ = try await queue.lease(limit: 100, excluding: [])
         _ = try await queue.record(message: message.id, number: 1, outcome: .unreachable)
         laws.expect("one attempt is one unit of usage, a failed one included", try await accounts(day + 30).usage(owner: first, from: span.from, to: span.to) == .init(attempts: 1), true)
         laws.expect(

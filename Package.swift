@@ -26,6 +26,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/operation", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -164,8 +166,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Delivery"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Clock Concurrency", package: "clock"),
                 .product(name: "Interface", package: "interface"),
-                .product(name: "Operation", package: "operation"),
             ]
         ),
         .target(
@@ -229,6 +231,8 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Clock Concurrency", package: "clock"),
+                .product(name: "Executor", package: "executor"),
                 .product(name: "Time", package: "time"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
