@@ -170,6 +170,22 @@ struct `Delivery.Dispatch Tests` {
     }
 
     @Test
+    func `a pass gives its attempts in the order the messages were leased`() async throws {
+        let leased = try (1...4).map { try Self.leased("m\($0)") }
+        let queue = Delivery.Queue(
+            lease: { _ in leased },
+            record: { input in Delivery.Attempt(message: input.message, number: input.number, at: Self.moment, outcome: input.outcome, next: nil) },
+            purge: { _ in 0 }
+        )
+        let dispatch = Delivery.Dispatch(queue: queue, sender: Delivery.Sender(send: { _ in .answered(status: 200) }))
+
+        for _ in 1...100 {
+            let attempts = try await dispatch.pass(limit: 4)
+            try #require(attempts.map(\.message) == leased.map(\.message.id))
+        }
+    }
+
+    @Test
     func `a pass that cannot lease sends nothing`() async {
         let queue = Delivery.Queue(
             lease: { _ throws(Delivery.Refusal) in throw .unavailable },
