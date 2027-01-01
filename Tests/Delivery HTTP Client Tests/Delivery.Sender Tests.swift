@@ -9,10 +9,11 @@ import IETF_RFC_1035
 import IETF_RFC_3986
 import IETF_RFC_9110
 import IP_Address
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery.Sender Tests` {
+@Suite(.hang) struct `Delivery.Sender Tests` {
     struct Stub: DNS.Resolver.`Protocol` {
         struct Unknown: Swift.Error {}
 

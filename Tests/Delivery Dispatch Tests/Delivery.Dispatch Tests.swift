@@ -4,11 +4,12 @@ import Delivery_Dispatch
 import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Delivery.Dispatch Tests` {
     static let moment = Time.Instant(secondsSinceUnixEpoch: 0)
 

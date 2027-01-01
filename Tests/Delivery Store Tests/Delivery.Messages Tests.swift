@@ -6,10 +6,11 @@ import ISO_9075_3
 import SQL
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery.Messages Tests` {
+@Suite(.hang) struct `Delivery.Messages Tests` {
     @Test func `cancelling a message that was tried keeps its attempts`() async throws {
         let database = try SQLite.Database()
         try await Delivery.Store.install(Delivery.Store(database))

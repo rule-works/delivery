@@ -18,13 +18,14 @@ import IP_Address
 import SQLite
 import SQLite_SQL
 import Secret
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
 import Upstash
 import Upstash_QStash
 
-@Suite(.timeLimit(.minutes(1))) struct `Upstash.QStash.Account Tests` {
+@Suite(.hang) struct `Upstash.QStash.Account Tests` {
     struct Stub: DNS.Resolver.`Protocol` {
         struct Unknown: Swift.Error {}
 

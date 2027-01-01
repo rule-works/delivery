@@ -10,10 +10,11 @@ import IETF_RFC_9110
 import SQLite
 import SQLite_SQL
 import Secret
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery.Refusal Tests` {
+@Suite(.hang) struct `Delivery.Refusal Tests` {
     @Test func `a database that fails is told as an unavailable service`() async throws {
         let accounts = Delivery.Accounts(
             try SQLite.Database(),

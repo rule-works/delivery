@@ -11,11 +11,12 @@ import IETF_RFC_9110
 import SQLite
 import SQLite_SQL
 import Secret
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery.Accounts Tests` {
+@Suite(.hang) struct `Delivery.Accounts Tests` {
     static let moment = Time.Instant(secondsSinceUnixEpoch: 86_400 * 20_000 + 50)
 
     static let day = Time.Instant(secondsSinceUnixEpoch: 86_400 * 20_000)

@@ -1,5 +1,6 @@
 import Byte
 import Cardinal
+import Clock_Concurrency
 import Delivery
 import Delivery_API
 import Domain_Name_System
@@ -21,6 +22,7 @@ import SQL
 import SQLite
 import SQLite_SQL
 import Secret
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
@@ -64,7 +66,7 @@ struct World {
     }
 }
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Server Tests` {
     static func world(database: SQLite.Database? = nil) async throws -> World {
         let (arrivals, arrived) = AsyncStream<Void>.makeStream()
@@ -114,7 +116,14 @@ struct `Server Tests` {
         }
     }
 
-    static func send(_ world: World, _ method: HTTP.Method, _ target: Swift.String, bearer: Swift.String? = nil, headers: [HTTP.Field] = [], body: Swift.String? = nil) async throws -> HTTP.Router.Response {
+    static func send(
+        _ world: World,
+        _ method: HTTP.Method,
+        _ target: Swift.String,
+        bearer: Swift.String? = nil,
+        headers: [HTTP.Field] = [],
+        body: Swift.String? = nil
+    ) async throws -> HTTP.Router.Response {
         var request = HTTP.Router.Request(method: method, target: try HTTP.Target(target), content: body.map { Swift.Array($0.utf8).map { Byte(bitPattern: $0) } })
         if let bearer {
             request.headers.append(HTTP.Field(name: .init(unchecked: "Authorization"), value: .init(unchecked: "Bearer \(bearer)")))
@@ -218,7 +227,7 @@ struct `Server Tests` {
         let credentials = try await world.seller.open(owner: owner, allowance: nil)
         #expect(try await Self.send(world, .post, "/v2/publish/https://example.com/hook", bearer: credentials.token.text, body: "hello").status == .ok)
         let served = world.served
-        let worker = Task { await served.work(every: .milliseconds(1), on: ContinuousClock()) }
+        let worker = Task { await served.work(every: .milliseconds(1), on: Clock.Test()) }
         for await _ in world.arrivals { break }
         worker.cancel()
         await worker.value

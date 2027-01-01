@@ -44,6 +44,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -174,6 +175,7 @@ let package = Package(
                 .product(name: "SQL Test Support", package: "sql"),
                 .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .product(name: "Secret", package: "secret"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

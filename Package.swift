@@ -53,6 +53,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Threads"]),
         .package(url: "https://github.com/rule-codes/lease", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -109,6 +110,7 @@ let package = Package(
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "Secret", package: "secret"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -193,6 +195,7 @@ let package = Package(
                 .product(name: "Domain Name System", package: "domain-name-system"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -227,6 +230,7 @@ let package = Package(
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -257,6 +261,7 @@ let package = Package(
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(
@@ -288,6 +293,7 @@ let package = Package(
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "ISO 9075-11", package: "iso-9075-11"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             exclude: ["__Snapshots__"]
         ),
@@ -305,6 +311,7 @@ let package = Package(
                 .product(name: "Time", package: "time"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

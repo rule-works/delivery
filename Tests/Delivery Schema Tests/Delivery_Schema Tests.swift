@@ -7,9 +7,10 @@ import SQL_Migrations
 import SQL_Test_Support
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery_Schema Tests` {
+@Suite(.hang) struct `Delivery_Schema Tests` {
     @Test func `the migrator holds one migration per version, in order`() {
         #expect(Delivery_Schema.migrator(for: SQLite.Database.self).names == ["Delivery 1", "Delivery 2", "Delivery 3"])
     }

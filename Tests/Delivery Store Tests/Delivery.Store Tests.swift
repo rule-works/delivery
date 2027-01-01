@@ -3,10 +3,11 @@ import Delivery_Store
 import Delivery_Test_Support
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1))) struct `Delivery.Store Tests` {
+@Suite(.hang) struct `Delivery.Store Tests` {
     @Test func `delivery keeps its laws on SQLite`() async throws {
         let violations = try await Delivery.Laws.violations(of: Delivery.Store(try SQLite.Database()))
         #expect(violations == [])

@@ -9,11 +9,12 @@ import PostgreSQL
 import PostgreSQL_SQL
 import PostgreSQL_Test_Support
 import SQL_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Delivery_Server
 
-@Suite(.postgreSQL(), .timeLimit(.minutes(2)))
+@Suite(.postgreSQL(), .hang)
 struct `Law Tests` {
     @Test
     func `delivery keeps its laws on PostgreSQL`() async throws {

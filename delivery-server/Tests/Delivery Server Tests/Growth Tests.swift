@@ -5,11 +5,12 @@ import PostgreSQL
 import PostgreSQL_SQL
 import PostgreSQL_Test_Support
 import SQL
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
 
-@Suite(.postgreSQL(), .timeLimit(.minutes(2)))
+@Suite(.postgreSQL(), .hang)
 struct `Growth Tests` {
     final class Rows: Sendable {
         // SAFETY: a Mutex, not an actor: it guards only short reads and writes from synchronous closures, none across an await.

@@ -2,12 +2,13 @@ import Delivery
 import Delivery_QStash
 import Interface
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 import Upstash
 import Upstash_QStash
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Upstash.QStash.Messages Tests` {
     static let unavailable = Delivery.Messages(
         publish: { _ throws(Delivery.Refusal) in throw .unavailable },

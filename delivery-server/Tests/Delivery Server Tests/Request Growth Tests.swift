@@ -20,6 +20,7 @@
     import PostgreSQL_SQL
     import PostgreSQL_Test_Support
     import Secret
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
 
@@ -30,7 +31,7 @@
         ),
         .postgreSQL(setUp: []),
         .serialized,
-        .timeLimit(.minutes(10))
+        .hang
     )
     struct `Request Growth Tests` {
         actor Prepared {

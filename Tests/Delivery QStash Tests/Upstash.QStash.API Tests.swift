@@ -9,12 +9,13 @@ import IETF_RFC_3986
 import IETF_RFC_9110
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Time
 import Upstash
 import Upstash_QStash
 
-@Suite(.timeLimit(.minutes(1))) struct `Upstash.QStash.API Tests` {
+@Suite(.hang) struct `Upstash.QStash.API Tests` {
     static func bytes(_ text: Swift.String) -> [Byte] { Swift.Array(text.utf8).map { Byte(bitPattern: $0) } }
 
     static func field(_ name: Swift.String, _ value: Swift.String) -> HTTP.Field {

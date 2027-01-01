@@ -3,6 +3,7 @@ import Delivery
 import Delivery_Store
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Throttle
 import Time
@@ -28,17 +29,17 @@ import Time
         #expect(Delivery.Queue.backoff.delay(after: 40) == .seconds(3600))
     }
 
-    @Test(.timeLimit(.minutes(1))) func `the next moment is now plus a wait that doubles up to the ceiling`() async throws {
+    @Test(.hang) func `the next moment is now plus a wait that doubles up to the ceiling`() async throws {
         let backoff = try Throttle.Backoff(first: .seconds(10), ceiling: .seconds(70))
         #expect(try await Self.waits(after: 100, by: backoff, attempts: 6) == [10, 20, 40, 70, 70, 70])
     }
 
-    @Test(.timeLimit(.minutes(1))) func `a wait with a fraction of a second is rounded up to the next whole second`() async throws {
+    @Test(.hang) func `a wait with a fraction of a second is rounded up to the next whole second`() async throws {
         let backoff = try Throttle.Backoff(first: .milliseconds(1500), ceiling: .seconds(70))
         #expect(try await Self.waits(after: 100, by: backoff, attempts: 2) == [2, 3])
     }
 
-    @Test(.timeLimit(.minutes(1))) func `a wait past the last moment the ledger counts ends at that moment`() async throws {
+    @Test(.hang) func `a wait past the last moment the ledger counts ends at that moment`() async throws {
         let backoff = try Throttle.Backoff(first: .seconds(Swift.Int64.max), ceiling: .seconds(Swift.Int64.max))
         #expect(try await Self.waits(after: 100, by: backoff, attempts: 1) == [Swift.Int64.max - 100])
     }
