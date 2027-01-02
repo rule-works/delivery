@@ -309,6 +309,7 @@ let package = Package(
                 .product(name: "SQL", package: "sql"),
                 .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .target(name: "Delivery Store"),
+                .target(name: "Delivery Dispatch"),
                 .target(name: "Delivery Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Throttle", package: "throttle"),

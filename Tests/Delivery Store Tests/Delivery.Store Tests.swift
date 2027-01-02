@@ -1,9 +1,11 @@
 import Delivery
+import Delivery_Dispatch
 import Delivery_Store
 import Delivery_Test_Support
 import SQLite
 import SQLite_SQL
 import Standard_Library_Extensions_Test_Support
+import Synchronization
 import Testing
 import Time
 
@@ -11,6 +13,25 @@ import Time
     @Test func `delivery keeps its laws on SQLite`() async throws {
         let violations = try await Delivery.Laws.violations(of: Delivery.Store(try SQLite.Database()))
         #expect(violations == [])
+    }
+
+    @Test func `the contracts over a SQLite store keep their laws`() async throws {
+        let database = try SQLite.Database()
+        try await Delivery.Store.install(Delivery.Store(database))
+        let now: @Sendable () -> Time.Instant = { .init(secondsSinceUnixEpoch: 86_400) }
+        let made = Atomic(0)
+        let destination = try Delivery.Destination("https://example.com/hook")
+        let messages = Delivery.Messages(database, owner: .init("a"), now: now, name: { .init("m\(made.add(1, ordering: .relaxed).newValue)") })
+        let queue = Delivery.Queue(database, now: now)
+        let accounts = Delivery.Accounts(database, now: now, secret: { .init("s\(made.add(1, ordering: .relaxed).newValue)") })
+        let sender = Delivery.Sender(send: { _ in .answered(status: 200) })
+        let base = Delivery.Dispatch.Base(queue: queue, sender: sender)
+
+        #expect(try await Delivery.Laws.violations(of: messages, to: destination) == [])
+        #expect(try await Delivery.Laws.violations(of: queue, messages: messages, to: destination) == [])
+        #expect(try await Delivery.Laws.violations(of: accounts, admission: Delivery.Admission(database), owner: .init("b")) == [])
+        #expect(try await Delivery.Laws.violations(of: Delivery.Dispatch(over: base), messages: messages, to: destination) == [])
+        #expect(try await Delivery.Laws.violations(of: base, messages: messages, to: destination) == [])
     }
 
     @Test func `the second migration keeps every stored message's body and headers on SQLite`() async throws {
